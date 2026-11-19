@@ -1724,14 +1724,14 @@ function formatearFechaLocal(valorFecha) {
 }
 
 async function cargarDesdeDrive() {
-  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('TU_URL')) return;[cite: 6]
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('TU_URL')) return;
 
   try {
-    const res = await fetch(GOOGLE_SCRIPT_URL + '?t=' + new Date().getTime());[cite: 6]
+    const res = await fetch(GOOGLE_SCRIPT_URL + '?t=' + new Date().getTime());
     const datos = await res.json();
 
     if (Array.isArray(datos) && datos.length > 0) {
-      const locales = cargarDatos();[cite: 6]
+      const locales = cargarDatos();
       const mapa = new Map();
 
       [...locales, ...datos].forEach(r => {
@@ -1744,7 +1744,7 @@ async function cargarDesdeDrive() {
         mapa.set(key, r);
       });
 
-      guardarDatos(Array.from(mapa.values()));[cite: 6]
+      guardarDatos(Array.from(mapa.values()));
     }
   } catch (err) {
     console.warn('No se pudo cargar desde Drive:', err);
