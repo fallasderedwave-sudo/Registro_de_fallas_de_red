@@ -1694,11 +1694,7 @@ function limpiarTodo(){
   toast('Registros locales eliminados');
 }
 
-async function cargarDesdeDrive() {
-  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('TU_URL')) return;
-  
-  try {
-    function formatearHoraLocal(valorHora) {
+function formatearHoraLocal(valorHora) {
   if (!valorHora) return '';
   const str = String(valorHora).trim();
   if (/^\d{2}:\d{2}$/.test(str)) return str;
@@ -1752,7 +1748,7 @@ async function cargarDesdeDrive() {
     }
   } catch (err) {
     console.warn('No se pudo cargar desde Drive:', err);
-  }}}
+  }
 }
 
 (async function inicializarFormulario() {
