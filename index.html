@@ -465,7 +465,10 @@ const STORAGE_KEY = 'fallasRedData';
 const PREFIX = 'EV';
 
 const $ = id => document.getElementById(id);
-const hoy = () => new Date().toISOString().slice(0,10);
+const hoy = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 const ahora = () => {
   const d = new Date();
   return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
@@ -813,13 +816,13 @@ function alCambiarEstado() {
 }
 
 function calcularTiempoFormulario() {
-  const fecha = $('fecha').value;
+  const fecha = $('fecha').value || hoy();
   const horaInicio = $('hora').value;
   const horaAccion = $('horaAccion').value;
-  const hoyStr = hoy(); 
-  
-  if(fecha && horaInicio && horaAccion) {
-    $('tiempoAfectacion').value = calcularTiempoTranscurrido(fecha, horaInicio, hoyStr, horaAccion);
+  const fechaFin = hoy();
+
+  if (fecha && horaInicio && horaAccion) {
+    $('tiempoAfectacion').value = calcularTiempoTranscurrido(fecha, horaInicio, fechaFin, horaAccion);
   }
 }
 
@@ -1695,33 +1698,61 @@ async function cargarDesdeDrive() {
   if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('TU_URL')) return;
   
   try {
-    const res = await fetch(GOOGLE_SCRIPT_URL + '?t=' + new Date().getTime());
+    function formatearHoraLocal(valorHora) {
+  if (!valorHora) return '';
+  const str = String(valorHora).trim();
+  if (/^\d{2}:\d{2}$/.test(str)) return str;
+
+  const fechaObj = new Date(str);
+  if (!isNaN(fechaObj.getTime()) && str.includes('T')) {
+    const hh = String(fechaObj.getHours()).padStart(2, '0');
+    const mm = String(fechaObj.getMinutes()).padStart(2, '0');
+    return `${hh}:${mm}`;
+  }
+  return str.slice(0, 5);
+}
+
+function formatearFechaLocal(valorFecha) {
+  if (!valorFecha) return '';
+  const str = String(valorFecha).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+
+  const fechaObj = new Date(str);
+  if (!isNaN(fechaObj.getTime())) {
+    const yyyy = fechaObj.getFullYear();
+    const mm = String(fechaObj.getMonth() + 1).padStart(2, '0');
+    const dd = String(fechaObj.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+  return str.split('T')[0];
+}
+
+async function cargarDesdeDrive() {
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('TU_URL')) return;[cite: 6]
+
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL + '?t=' + new Date().getTime());[cite: 6]
     const datos = await res.json();
-    
+
     if (Array.isArray(datos) && datos.length > 0) {
-      const locales = cargarDatos();
+      const locales = cargarDatos();[cite: 6]
       const mapa = new Map();
-      
+
       [...locales, ...datos].forEach(r => {
-        if (r.fecha && r.fecha.includes('T')) {
-          r.fecha = r.fecha.split('T')[0]; 
-        }
-        if (r.hora && r.hora.includes('T')) {
-          const partes = r.hora.split('T');
-          if (partes.length > 1) {
-             r.hora = partes[1].slice(0, 5); 
-          }
-        }
+        if (r.fecha) r.fecha = formatearFechaLocal(r.fecha);
+        if (r.fechaAccion) r.fechaAccion = formatearFechaLocal(r.fechaAccion);
+        if (r.hora) r.hora = formatearHoraLocal(r.hora);
+        if (r.horaAccion) r.horaAccion = formatearHoraLocal(r.horaAccion);
 
         const key = `${r.id}|${r.tipoRegistro}|${r.timestamp}`;
         mapa.set(key, r);
       });
-      
-      guardarDatos(Array.from(mapa.values()));
+
+      guardarDatos(Array.from(mapa.values()));[cite: 6]
     }
   } catch (err) {
     console.warn('No se pudo cargar desde Drive:', err);
-  }
+  }}}
 }
 
 (async function inicializarFormulario() {
