@@ -465,7 +465,10 @@ const STORAGE_KEY = 'fallasRedData';
 const PREFIX = 'EV';
 
 const $ = id => document.getElementById(id);
-const hoy = () => new Date().toISOString().slice(0,10);
+const hoy = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 const ahora = () => {
   const d = new Date();
   return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
@@ -813,13 +816,13 @@ function alCambiarEstado() {
 }
 
 function calcularTiempoFormulario() {
-  const fecha = $('fecha').value;
+  const fecha = $('fecha').value || hoy();
   const horaInicio = $('hora').value;
   const horaAccion = $('horaAccion').value;
-  const hoyStr = hoy(); 
-  
-  if(fecha && horaInicio && horaAccion) {
-    $('tiempoAfectacion').value = calcularTiempoTranscurrido(fecha, horaInicio, hoyStr, horaAccion);
+  const fechaFin = hoy();
+
+  if (fecha && horaInicio && horaAccion) {
+    $('tiempoAfectacion').value = calcularTiempoTranscurrido(fecha, horaInicio, fechaFin, horaAccion);
   }
 }
 
@@ -1107,7 +1110,7 @@ function renderTabla(){
   });
 
   const fechasOrdenadas = Object.keys(gruposPorFecha).sort((a, b) => new Date(b) - new Date(a));
-  const hoyStr = new Date().toISOString().slice(0, 10);
+  const hoyStr = hoy();
 
   const generarFilaEvento = (r) => {
     const cls = r.estado === 'INICIO' ? 'tag-ini' : r.estado === 'ACTUALIZACION' ? 'tag-act' : 'tag-fin';
