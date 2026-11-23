@@ -482,7 +482,6 @@
           <label>TURNO</label>
           <select id="cierreTurno" onchange="actualizarPreviewCierre()">
             <option value="Diurno">Diurno</option>
-            <option value="Vespertino">Vespertino</option>
             <option value="Nocturno" selected>Nocturno</option>
           </select>
         </div>
@@ -515,13 +514,8 @@
         </div>
 
         <div class="full">
-          <label>ADICIONAL</label>
-          <textarea id="cierreAdicional" rows="3" oninput="actualizarPreviewCierre()" placeholder="Ej: El departamento de Operaciones ha programado para el día de mañana..."></textarea>
-        </div>
-
-        <div class="full">
-          <label>PENDIENTES DE REVISIÓN DE PLAN UNLIMITED</label>
-          <input type="text" id="cierreUnlimited" oninput="actualizarPreviewCierre()" placeholder="Ej: 7.346">
+          <label>ADICIONAL (incluye aquí notas operativas o pendientes de plan unlimited)</label>
+          <textarea id="cierreAdicional" rows="4" oninput="actualizarPreviewCierre()" placeholder="Ej: El departamento de Operaciones ha programado para el día de mañana 21/11 mantenimiento en la MUFA 064 perteneciente a la zona Boca de Río. Se han notificado a los abonados asociados.&#10;Pendientes de revisión de plan unlimited: 7.346"></textarea>
         </div>
 
         <div class="full">
@@ -531,9 +525,8 @@
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn-cancel" onclick="cerrarModalCierre()">Cerrar</button>
-      <button class="btn-wa" style="color:#fff;" onclick="copiarSoloCierreWA()">📱 Solo Copiar WhatsApp</button>
-      <button class="btn-save" id="btnGuardarCierre" onclick="guardarYCopiarCierre()">💾 Guardar en Drive (Reportes_de_cierre_de_jornadas) y Copiar</button>
+      <button type="button" class="btn-cancel" onclick="cerrarModalCierre()">Cerrar</button>
+      <button type="button" class="btn-save" id="btnGuardarCierre" onclick="guardarYCopiarCierre()">⚡ Generar Reporte (Guardar en Drive y Copiar)</button>
     </div>
   </div>
 </div>
