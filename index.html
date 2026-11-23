@@ -29,6 +29,7 @@
   .btn-imp{background:#3B82F6}
   .btn-del{background:#c62828}
   .btn-wa{background:#25D366; color:#fff; font-weight:bold;}
+  .btn-cierre{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#FFD166;border:1px solid #3B82F6;margin-top:12px}
   
   .btn-sm{
     padding: 6px 10px; 
@@ -74,7 +75,7 @@
   .msg-footer {font-size: 12px; color: #15803D; text-align: center; margin-top: 15px; border-top: 1px dashed #BBF7D0; padding-top: 10px; font-style: italic;}
 
   @keyframes slide{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-  .toast{position:fixed;top:20px;right:20px;padding:14px 22px;border-radius:8px;color:#fff;font-weight:600;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transform:translateX(120%);transition:.4s;z-index:999}
+  .toast{position:fixed;top:20px;right:20px;padding:14px 22px;border-radius:8px;color:#fff;font-weight:600;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transform:translateX(120%);transition:.4s;z-index:1200}
   .toast.show{opacity:1;transform:translateX(0)}
   .toast.ok{background:#2E7D32}
   .toast.err{background:#c62828}
@@ -112,10 +113,11 @@
   .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
   .modal-overlay.show { display: flex; }
   .modal-content { background: #fff; padding: 25px; border-radius: 12px; width: 90%; max-width: 500px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); animation: slide .3s ease; max-height: 90vh; overflow-y: auto; }
-  .modal-header { font-size: 18px; font-weight: bold; color: #1F3864; margin-bottom: 15px; border-bottom: 2px solid #EAF1FB; padding-bottom: 10px; display: flex; justify-content: space-between; }
+  .modal-content.modal-lg { max-width: 780px; }
+  .modal-header { font-size: 18px; font-weight: bold; color: #1F3864; margin-bottom: 15px; border-bottom: 2px solid #EAF1FB; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
   .modal-close { cursor: pointer; color: #c62828; font-size: 20px; }
   .modal-body .form-group { margin-bottom: 15px; }
-  .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
   .modal-footer button { padding: 10px 15px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; }
   .btn-cancel { background: #E5E7EB; color: #374151; }
   .btn-save { background: #2E7D32; color: white; }
@@ -143,6 +145,14 @@
   .ms-option:hover{background:#EAF1FB}
   .ms-option input{accent-color:#1F3864;width:15px;height:15px;cursor:pointer;flex-shrink:0}
   .ms-option.hidden{display:none}
+
+  /* ===== SELECTOR DE EVENTOS PARA CIERRE ===== */
+  .ev-selector-box { border: 1.5px solid #B4C6E7; border-radius: 8px; background: #f8fafd; overflow: hidden; }
+  .ev-selector-list { max-height: 210px; overflow-y: auto; padding: 6px; }
+  .ev-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #E3EAF6; font-size: 12.5px; cursor: pointer; border-radius: 6px; }
+  .ev-item:hover { background: #EAF1FB; }
+  .ev-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: #1F3864; flex-shrink: 0; }
+  .preview-cierre { background: #0F1B36; color: #E3EAF6; font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; padding: 14px; border-radius: 8px; white-space: pre-wrap; max-height: 260px; overflow-y: auto; line-height: 1.5; border: 1px solid #2E5C9A; }
 
   @media(max-width:640px){
     .grid{grid-template-columns:1fr}
@@ -361,6 +371,7 @@
       <button class="btn btn-sec" onclick="exportarJSON()">💾 JSON</button>
       <button class="btn btn-del" onclick="limpiarTodo()">🗑️ Borrar</button>
     </div>
+    <button type="button" class="btn btn-cierre" onclick="abrirModalCierre()">📋 REPORTE DE CIERRE DE JORNADA</button>
     <input type="file" id="fileInput" accept=".xlsx, .xls" style="display:none;" onchange="importarExcel(event)">
 
     <h3 style="margin-top:30px;color:#1F3864;font-size:16px">📊 Registro consolidado</h3>
@@ -385,6 +396,7 @@
   </footer>
 </div>
 
+<!-- MODAL ACTUALIZAR / FINALIZAR -->
 <div id="modalUpdate" class="modal-overlay">
   <div class="modal-content">
     <div class="modal-header">
@@ -457,10 +469,79 @@
   </div>
 </div>
 
+<!-- MODAL REPORTE DE CIERRE DE JORNADA -->
+<div id="modalCierre" class="modal-overlay">
+  <div class="modal-content modal-lg">
+    <div class="modal-header">
+      <span>📋 REPORTE DE CIERRE DE JORNADA</span>
+      <span class="modal-close" onclick="cerrarModalCierre()">✕</span>
+    </div>
+    <div class="modal-body">
+      <div class="grid" style="gap:12px;">
+        <div>
+          <label>TURNO</label>
+          <select id="cierreTurno" onchange="actualizarPreviewCierre()">
+            <option value="Diurno">Diurno</option>
+            <option value="Vespertino">Vespertino</option>
+            <option value="Nocturno" selected>Nocturno</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <div style="flex:1;">
+            <label>FECHA (DD/MM/YYYY)</label>
+            <input type="text" id="cierreFecha" oninput="actualizarPreviewCierre()" placeholder="20/11/2026">
+          </div>
+          <div style="flex:1;">
+            <label>HORA</label>
+            <input type="text" id="cierreHora" oninput="actualizarPreviewCierre()" placeholder="00:00:00">
+          </div>
+        </div>
+
+        <div>
+          <label>PROVEEDOR DE SERVICIOS (ENLACE)</label>
+          <textarea id="cierreProveedor" rows="2" oninput="actualizarPreviewCierre()">Se continúa con problemas de proveedor.</textarea>
+        </div>
+        <div>
+          <label>AVERÍAS Y/O FALLAS DE RED - ANTENAS</label>
+          <textarea id="cierreAntenas" rows="2" oninput="actualizarPreviewCierre()" placeholder="Ej: Revisar Riomar"></textarea>
+        </div>
+
+        <div class="full">
+          <label>SELECCIONAR EVENTOS POR ID (Extraídos de Drive / Registro)</label>
+          <div class="ev-selector-box">
+            <input type="text" class="ms-search" id="buscarEventoCierre" placeholder="🔍 Filtrar por ID (ej: EV-A-0000156), HUB/OLT o fecha..." oninput="filtrarEventosCierre(this.value)">
+            <div class="ev-selector-list" id="listaEventosCierre"></div>
+          </div>
+        </div>
+
+        <div class="full">
+          <label>ADICIONAL</label>
+          <textarea id="cierreAdicional" rows="3" oninput="actualizarPreviewCierre()" placeholder="Ej: El departamento de Operaciones ha programado para el día de mañana..."></textarea>
+        </div>
+
+        <div class="full">
+          <label>PENDIENTES DE REVISIÓN DE PLAN UNLIMITED</label>
+          <input type="text" id="cierreUnlimited" oninput="actualizarPreviewCierre()" placeholder="Ej: 7.346">
+        </div>
+
+        <div class="full">
+          <label>VISTA PREVIA DEL REPORTE PARA WHATSAPP</label>
+          <div class="preview-cierre" id="previewCierreTexto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="cerrarModalCierre()">Cerrar</button>
+      <button class="btn-wa" style="color:#fff;" onclick="copiarSoloCierreWA()">📱 Solo Copiar WhatsApp</button>
+      <button class="btn-save" id="btnGuardarCierre" onclick="guardarYCopiarCierre()">💾 Guardar en Drive (Reportes_de_cierre_de_jornadas) y Copiar</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZ27i0mnsoIiF2UoToIAAT8-A6ap2IQv6fAPLPOBEZy6z0scCGSOz3qIazFAy6zCE4/exec'; 
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnmMGNTagaJElEkMD9XKNGMNeRPLaYjCyhNCdBHH9ANDDQj_Q9TKQrJF1dMcVj0Xzy/exec'; 
 const STORAGE_KEY = 'fallasRedData';
 const PREFIX = 'EV';
 
@@ -1069,7 +1150,7 @@ async function guardarActualizacion() {
   }
 }
 
-function renderTabla(){
+function obtenerEventosConsolidados() {
   const todosLosRegistros = cargarDatos();
   const eventosMap = new Map();
   
@@ -1084,11 +1165,14 @@ function renderTabla(){
     eventosMap.get(idBase).push(r);
   });
 
-  const eventosConsolidados = Array.from(eventosMap.values()).map(historial => {
+  return Array.from(eventosMap.values()).map(historial => {
     historial.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-    return historial[0]; 
+    return historial[0];
   });
+}
 
+function renderTabla(){
+  const eventosConsolidados = obtenerEventosConsolidados();
   const tbody = $('tbody');
 
   if (!eventosConsolidados.length) {
@@ -1213,16 +1297,13 @@ function visualizarEvento(id) {
   toast('Vista previa cargada. Usa el botón verde para copiar.');
 }
 
-// ===== LÓGICA DE CORRECCIÓN: CIERRA EL ORIGINAL Y CREA COPIA CON SUFIJO 'C' =====
 async function editarEvento(id) {
   const registros = cargarDatos();
-  // Buscar el registro original
   const baseHistorial = registros.filter(r => r.id === id && r.tipoRegistro === 'INICIO');
   if (!baseHistorial.length) return toast('Solo se puede corregir el registro INICIO', 'err');
 
   const base = baseHistorial[0];
 
-  // 1. CREAR EL REGISTRO DE CIERRE AUTOMÁTICO PARA EL ORIGINAL
   const correlativoBase = id.split('-')[2].replace('C', '');
   const idCierreOriginal = `EV-F-${correlativoBase}`;
   
@@ -1241,14 +1322,10 @@ async function editarEvento(id) {
     timestamp: new Date().toISOString()
   };
 
-  // Guardar el cierre del original
   registros.push(registroCierre);
   guardarDatos(registros);
-  
-  // Enviar el cierre a Drive en segundo plano
   enviarADrive(registroCierre);
 
-  // 2. PREPARAR EL NUEVO ID CON "C" Y CARGAR EL FORMULARIO
   const nuevoId = `EV-I-${correlativoBase}C`;
 
   $('estado').value = 'INICIO';
@@ -1268,7 +1345,6 @@ async function editarEvento(id) {
   $('observacion').value = base.observacion;
   setOltSeleccionados(base.olt);
 
-  // Actualizar la tabla para reflejar el cierre
   renderTabla();
   actualizarStats();
 
@@ -1457,6 +1533,207 @@ ${cierreWA}`;
   }).catch(err => {
     toast('Error al copiar. Intenta de nuevo.', 'err');
   });
+}
+
+// ===== LÓGICA DE REPORTE DE CIERRE DE JORNADA =====
+function abrirModalCierre() {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yyyy = d.getFullYear();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const min = String(d.getMinutes()).padStart(2, '0');
+  const ss = String(d.getSeconds()).padStart(2, '0');
+
+  $('cierreFecha').value = `${dd}/${mm}/${yyyy}`;
+  $('cierreHora').value = `${hh}:${min}:${ss}`;
+  $('buscarEventoCierre').value = '';
+
+  const eventos = obtenerEventosConsolidados().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  const lista = $('listaEventosCierre');
+  const hoyStr = hoy();
+
+  if (!eventos.length) {
+    lista.innerHTML = '<div style="padding:12px; color:#64748B; text-align:center;">No hay eventos cargados en memoria/Drive.</div>';
+  } else {
+    lista.innerHTML = eventos.map(ev => {
+      const icono = ev.estado === 'INICIO' ? '🟡' : ev.estado === 'ACTUALIZACION' ? '🔵' : '🟢';
+      // Preseleccionar automáticamente los eventos pendientes o los finalizados hoy
+      const checked = (ev.estado !== 'FINALIZACION' || ev.fecha === hoyStr) ? 'checked' : '';
+      return `
+        <label class="ev-item" data-search="${(ev.id + ' ' + ev.olt + ' ' + ev.tipoFalla + ' ' + ev.fecha).toLowerCase()}">
+          <input type="checkbox" value="${ev.id}" ${checked} onchange="actualizarPreviewCierre()">
+          <div>
+            <b>${ev.id}</b> · ${icono} ${ev.estado} · <span style="color:#607D8B">${ev.fecha} (${ev.hora})</span><br>
+            <span>${ev.tipoFalla} en <b>${ev.olt}</b></span>
+          </div>
+        </label>
+      `;
+    }).join('');
+  }
+
+  actualizarPreviewCierre();
+  $('modalCierre').classList.add('show');
+}
+
+function cerrarModalCierre() {
+  $('modalCierre').classList.remove('show');
+}
+
+function filtrarEventosCierre(texto) {
+  const q = texto.toLowerCase().trim();
+  document.querySelectorAll('#listaEventosCierre .ev-item').forEach(item => {
+    const data = item.getAttribute('data-search') || '';
+    item.style.display = (!q || data.includes(q)) ? 'flex' : 'none';
+  });
+}
+
+function esEventoNodoSectorial(ev) {
+  const tipo = (ev.tipoFalla || '').toLowerCase();
+  const olt = (ev.olt || '').toLowerCase();
+  return tipo.includes('sectorial') || tipo.includes('rf') || olt.includes('nodo ');
+}
+
+function formatearBloqueFinalizadoCierre(ev) {
+  let bloque = `${ev.tipoFalla} en ${ev.olt}\n`;
+  bloque += `HORA DE INICIO: ${ev.hora}\n`;
+  if (ev.horaAccion) bloque += `HORA FINALIZACION: ${ev.horaAccion}\n`;
+  if (ev.tiempoAfectacion) bloque += `T. AFECTACIÓN: ${ev.tiempoAfectacion}`;
+  return bloque.trim();
+}
+
+function formatearBloquePendienteCierre(ev) {
+  const icono = ev.estado === 'INICIO' ? '🟡 INICIO' : '🔵 ACTUALIZACION';
+  let bloque = `${ev.tipoFalla} en ${ev.olt}\n`;
+  bloque += `🔹 ID EVENTO: ${ev.id}\n`;
+  bloque += `🔹 FECHA DE INICIO: ${ev.fecha}\n`;
+  bloque += `🔹 HORA DE INICIO: ${ev.hora}\n`;
+  bloque += `🔹 ESTADO: ${icono}\n`;
+
+  if (ev.estado === 'ACTUALIZACION') {
+    if (ev.horaAccion) bloque += `🔹 HORA ACTUALIZACION: ${ev.horaAccion}\n`;
+    if (ev.tiempoAfectacion) bloque += `🔹 T. AFECTACIÓN: ${ev.tiempoAfectacion}`;
+  } else {
+    bloque += `🔹 TIPO DE FALLA: ${ev.tipoFalla}\n`;
+    bloque += `🔹 HUB / OLT: ${ev.olt}`;
+  }
+  return bloque.trim();
+}
+
+function generarTextoReporteCierre() {
+  const turno = $('cierreTurno').value;
+  const fecha = $('cierreFecha').value.trim();
+  const hora = $('cierreHora').value.trim();
+  const proveedor = $('cierreProveedor').value.trim();
+  const antenas = $('cierreAntenas').value.trim();
+  const adicional = $('cierreAdicional').value.trim();
+  const unlimited = $('cierreUnlimited').value.trim();
+
+  const idsSeleccionados = Array.from(document.querySelectorAll('#listaEventosCierre input[type="checkbox"]:checked'))
+    .map(cb => cb.value);
+
+  const todosConsolidados = obtenerEventosConsolidados();
+  const seleccionados = todosConsolidados.filter(ev => idsSeleccionados.includes(ev.id));
+
+  const hubFin = seleccionados.filter(ev => !esEventoNodoSectorial(ev) && ev.estado === 'FINALIZACION');
+  const hubPend = seleccionados.filter(ev => !esEventoNodoSectorial(ev) && ev.estado !== 'FINALIZACION');
+
+  const nodoFin = seleccionados.filter(ev => esEventoNodoSectorial(ev) && ev.estado === 'FINALIZACION');
+  const nodoPend = seleccionados.filter(ev => esEventoNodoSectorial(ev) && ev.estado !== 'FINALIZACION');
+
+  let txt = `REPORTE DE CIERRE DE JORNADA\n`;
+  txt += `Turno: ${turno}\n`;
+  txt += `Fecha: ${fecha}\n`;
+  txt += `Hora: ${hora}\n\n`;
+
+  txt += `PROVEEDOR DE SERVICIOS (ENLACE)\n`;
+  txt += `${proveedor || 'Sin novedades.'}\n\n`;
+
+  txt += `AVERÍAS Y/O FALLAS DE RED - ANTENAS\n`;
+  txt += `${antenas || 'Sin novedades.'}\n\n`;
+
+  txt += `AFECTACIÓN DE HUB/OLT\n\n`;
+  if (hubFin.length > 0) {
+    txt += hubFin.map(formatearBloqueFinalizadoCierre).join('\n\n') + '\n\n';
+  }
+  if (hubPend.length > 0) {
+    txt += `PENDIENTE \n\n` + hubPend.map(formatearBloquePendienteCierre).join('\n\n') + '\n\n';
+  }
+  if (hubFin.length === 0 && hubPend.length === 0) {
+    txt += `Sin afectaciones registradas.\n\n`;
+  }
+
+  txt += `AFECTACIÓN DE NODO/SECTORIAL\n\n`;
+  if (nodoFin.length > 0) {
+    txt += nodoFin.map(formatearBloqueFinalizadoCierre).join('\n\n') + '\n\n';
+  }
+  if (nodoPend.length > 0) {
+    txt += `PENDIENTE: \n` + nodoPend.map(formatearBloquePendienteCierre).join('\n\n') + '\n\n';
+  }
+  if (nodoFin.length === 0 && nodoPend.length === 0) {
+    txt += `Sin afectaciones registradas.\n\n`;
+  }
+
+  if (adicional) {
+    txt += `Adicional: ${adicional}\n`;
+  }
+  if (unlimited) {
+    txt += `Pendientes de revisión de plan unlimited: ${unlimited}`;
+  }
+
+  return { texto: txt.trim(), ids: idsSeleccionados };
+}
+
+function actualizarPreviewCierre() {
+  const { texto } = generarTextoReporteCierre();
+  $('previewCierreTexto').textContent = texto;
+}
+
+function copiarSoloCierreWA() {
+  const { texto } = generarTextoReporteCierre();
+  navigator.clipboard.writeText(texto).then(() => {
+    toast('📱 ¡Reporte de cierre copiado para WhatsApp!');
+  }).catch(() => {
+    toast('Error al copiar el reporte.', 'err');
+  });
+}
+
+async function guardarYCopiarCierre() {
+  const btn = $('btnGuardarCierre');
+  btn.disabled = true;
+  btn.textContent = '⏳ Guardando en Drive...';
+
+  const { texto, ids } = generarTextoReporteCierre();
+
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch (e) {}
+
+  const payload = {
+    action: 'cierre_jornada',
+    archivoDestino: 'Reportes_de_cierre_de_jornadas',
+    turno: $('cierreTurno').value,
+    fecha: $('cierreFecha').value.trim(),
+    hora: $('cierreHora').value.trim(),
+    proveedor: $('cierreProveedor').value.trim(),
+    averiasAntenas: $('cierreAntenas').value.trim(),
+    eventosIds: ids.join(', '),
+    adicional: $('cierreAdicional').value.trim(),
+    unlimited: $('cierreUnlimited').value.trim(),
+    mensajeCompleto: texto
+  };
+
+  const enviado = await enviarADrive(payload);
+
+  btn.disabled = false;
+  btn.textContent = '💾 Guardar en Drive (Reportes_de_cierre_de_jornadas) y Copiar';
+
+  if (enviado) {
+    toast('✅ Guardado en Reportes_de_cierre_de_jornadas y copiado para WhatsApp');
+    cerrarModalCierre();
+  } else {
+    toast('📱 Copiado al portapapeles (Verifica la URL de Google Script)', 'err');
+  }
 }
 
 function actualizarStats(){
