@@ -372,23 +372,23 @@
       <button class="btn btn-del" onclick="limpiarTodo()">🗑️ Borrar</button>
     </div>
     <button type="button" class="btn btn-cierre" onclick="abrirModalCierre()">📋 REPORTE DE CIERRE DE JORNADA</button>
-    <div id="cierreResultadoBox" style="display: none; margin-top: 15px;">
-      <div>
-        <strong>📋 Reporte de Cierre de Jornada Generado</strong>
+   <div id="cierreResultadoBox" class="msg">
+      <div class="title">✅ Reporte de Cierre de Jornada Generado Exitosamente</div>
+
+      <div id="cierreResumenFilas" class="msg-grid"></div>
+
+      <div id="cierreResumenAdicionalBox" class="msg-nap" style="display: none; border-color:#bfdbfe; background:#eff6ff;">
+        <span class="msg-label" style="color:#1e3a8a;"><span class="custom-icon">🔹</span> ADICIONAL:</span>
+        <div id="cierreResumenAdicionalTexto" style="margin-top:4px; font-size:13px; color:#1e3a8a; white-space:pre-line;"></div>
       </div>
 
-      <div id="cierreResumenFilas" style="margin-top: 8px;"></div>
+      <div class="msg-footer">👉 Presiona el botón verde de abajo para copiar el resumen y enviarlo por WhatsApp.</div>
 
-      <div id="cierreResumenAdicionalBox" style="display: none; margin-top: 8px;">
-        <div><strong>◆ ADICIONAL:</strong></div>
-        <div id="cierreResumenAdicionalTexto"></div>
-      </div>
-
-      <div style="margin-top: 10px;">
-        <button type="button" id="btnCopiarCierreWhatsApp" onclick="copiarResumenCierreWhatsApp()">
+      <div style="margin-top: 12px;">
+        <button type="button" id="btnCopiarCierreWhatsApp" class="btn btn-wa" style="margin-top:0;" onclick="copiarResumenCierreWhatsApp()">
           📱 Copiar Resumen para WhatsApp
         </button>
-        <span id="cierreCopiadoEstado" style="margin-left: 8px;"></span>
+        <span id="cierreCopiadoEstado" style="display:block; text-align:center; margin-top:6px; font-size:12px; font-weight:700; color:#15803D;"></span>
       </div>
     </div>
     <input type="file" id="fileInput" accept=".xlsx, .xls" style="display:none;" onchange="importarExcel(event)">
@@ -1712,16 +1712,17 @@ function mostrarResumenCierre(data, mensajeWhatsApp = '') {
   ultimoTextoWhatsAppCierre = mensajeWhatsApp || data.mensajeCompleto || '';
 
   const filas = [
-    { label: '◆ TURNO:', value: data.turno || '-' },
-    { label: '◆ FECHA:', value: data.fecha || '-' },
-    { label: '◆ HORA:', value: data.hora || '-' },
-    { label: '◆ PROVEEDOR:', value: data.proveedor || '-' },
-    { label: '◆ AVERÍAS / ANTENAS:', value: data.averiasAntenas || '-' },
-    { label: '◆ IDs EVENTOS:', value: data.eventosIds || '-' }
+    { label: 'TURNO:', value: data.turno || '-' },
+    { label: 'FECHA:', value: data.fecha || '-' },
+    { label: 'HORA:', value: data.hora || '-' },
+    { label: 'PROVEEDOR:', value: data.proveedor || '-' },
+    { label: 'AVERÍAS / ANTENAS:', value: data.averiasAntenas || '-' },
+    { label: 'IDs EVENTOS:', value: data.eventosIds || '-' }
   ];
 
   filasEl.innerHTML = filas.map(f => `
-    <div><strong>${f.label}</strong> <span>${f.value}</span></div>
+    <div class="msg-label"><span class="custom-icon">🔹</span> ${f.label}</div>
+    <div class="msg-value">${f.value}</div>
   `).join('');
 
   if (data.adicional && String(data.adicional).trim() !== '') {
@@ -1732,9 +1733,8 @@ function mostrarResumenCierre(data, mensajeWhatsApp = '') {
   }
 
   if (estadoEl) estadoEl.textContent = '';
-  box.style.display = 'block';
+  box.classList.add('show');
 }
-
 async function copiarResumenCierreWhatsApp() {
   const estadoEl = document.getElementById('cierreCopiadoEstado');
   const texto = ultimoTextoWhatsAppCierre;
