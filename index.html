@@ -1707,13 +1707,13 @@ async function guardarYCopiarCierre() {
   const enviado = await enviarADrive(payload);
 
   btn.disabled = false;
-  btn.textContent = '⚡ Generar Reporte (Guardar en Drive y Copiar)';
+  btn.textContent = '⚡ Generar Reporte';
 
   if (enviado) {
-    toast('✅ Reporte guardado en Reportes_de_cierre_de_jornadas y copiado para WhatsApp');
+    toast('✅ Reporte guardado en Reportes_de_cierre_de_jornadas y copiado');
     cerrarModalCierre();
   } else {
-    toast('📱 Copiado al portapapeles (Verifica la URL de Google Script)', 'err');
+    toast('📱 Copiado al portapapeles', 'err');
   }
 }
 
