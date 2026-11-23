@@ -372,6 +372,25 @@
       <button class="btn btn-del" onclick="limpiarTodo()">🗑️ Borrar</button>
     </div>
     <button type="button" class="btn btn-cierre" onclick="abrirModalCierre()">📋 REPORTE DE CIERRE DE JORNADA</button>
+    <div id="cierreResultadoBox" style="display: none; margin-top: 15px;">
+      <div>
+        <strong>📋 Reporte de Cierre de Jornada Generado</strong>
+      </div>
+
+      <div id="cierreResumenFilas" style="margin-top: 8px;"></div>
+
+      <div id="cierreResumenAdicionalBox" style="display: none; margin-top: 8px;">
+        <div><strong>◆ ADICIONAL:</strong></div>
+        <div id="cierreResumenAdicionalTexto"></div>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <button type="button" id="btnCopiarCierreWhatsApp" onclick="copiarResumenCierreWhatsApp()">
+          📱 Copiar Resumen para WhatsApp
+        </button>
+        <span id="cierreCopiadoEstado" style="margin-left: 8px;"></span>
+      </div>
+    </div>
     <input type="file" id="fileInput" accept=".xlsx, .xls" style="display:none;" onchange="importarExcel(event)">
 
     <h3 style="margin-top:30px;color:#1F3864;font-size:16px">📊 Registro consolidado</h3>
@@ -1679,14 +1698,72 @@ function actualizarPreviewCierre() {
   const { texto } = generarTextoReporteCierre();
   $('previewCierreTexto').textContent = texto;
 }
+let ultimoTextoWhatsAppCierre = '';
 
+function mostrarResumenCierre(data, mensajeWhatsApp = '') {
+  const box = document.getElementById('cierreResultadoBox');
+  const filasEl = document.getElementById('cierreResumenFilas');
+  const adicionalBox = document.getElementById('cierreResumenAdicionalBox');
+  const adicionalTexto = document.getElementById('cierreResumenAdicionalTexto');
+  const estadoEl = document.getElementById('cierreCopiadoEstado');
+
+  if (!box || !filasEl) return;
+
+  ultimoTextoWhatsAppCierre = mensajeWhatsApp || data.mensajeCompleto || '';
+
+  const filas = [
+    { label: '◆ TURNO:', value: data.turno || '-' },
+    { label: '◆ FECHA:', value: data.fecha || '-' },
+    { label: '◆ HORA:', value: data.hora || '-' },
+    { label: '◆ PROVEEDOR:', value: data.proveedor || '-' },
+    { label: '◆ AVERÍAS / ANTENAS:', value: data.averiasAntenas || '-' },
+    { label: '◆ IDs EVENTOS:', value: data.eventosIds || '-' }
+  ];
+
+  filasEl.innerHTML = filas.map(f => `
+    <div><strong>${f.label}</strong> <span>${f.value}</span></div>
+  `).join('');
+
+  if (data.adicional && String(data.adicional).trim() !== '') {
+    adicionalTexto.textContent = String(data.adicional).trim();
+    adicionalBox.style.display = 'block';
+  } else {
+    adicionalBox.style.display = 'none';
+  }
+
+  if (estadoEl) estadoEl.textContent = '';
+  box.style.display = 'block';
+}
+
+async function copiarResumenCierreWhatsApp() {
+  const estadoEl = document.getElementById('cierreCopiadoEstado');
+  const texto = ultimoTextoWhatsAppCierre;
+
+  if (!texto) {
+    if (estadoEl) estadoEl.textContent = 'No hay resumen generado para copiar.';
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(texto);
+    if (estadoEl) estadoEl.textContent = '¡Copiado al portapapeles!';
+  } catch (e) {
+    const temp = document.createElement('textarea');
+    temp.value = texto;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    if (estadoEl) estadoEl.textContent = '¡Copiado al portapapeles!';
+  }
+}
 async function guardarYCopiarCierre() {
   const btn = $('btnGuardarCierre');
   btn.disabled = true;
   btn.textContent = '⏳ Generando y guardando...';
 
   const { texto, ids } = generarTextoReporteCierre();
-
+  
   try {
     await navigator.clipboard.writeText(texto);
   } catch (e) {}
@@ -1703,7 +1780,16 @@ async function guardarYCopiarCierre() {
     adicional: $('cierreAdicional').value.trim(),
     mensajeCompleto: texto
   };
-
+  mostrarResumenCierre({
+    turno: $('cierreTurno').value,
+    fecha: $('cierreFecha').value.trim(),
+    hora: $('cierreHora').value.trim(),
+    proveedor: $('cierreProveedor').value.trim(),
+    averiasAntenas: $('cierreAntenas').value.trim(),
+    eventosIds: ids.join(', '),
+    adicional: $('cierreAdicional').value.trim(),
+    mensajeCompleto: texto
+  }, texto);
   const enviado = await enviarADrive(payload);
 
   btn.disabled = false;
