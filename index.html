@@ -1622,7 +1622,6 @@ function generarTextoReporteCierre() {
   const proveedor = $('cierreProveedor').value.trim();
   const antenas = $('cierreAntenas').value.trim();
   const adicional = $('cierreAdicional').value.trim();
-  const unlimited = $('cierreUnlimited').value.trim();
 
   const idsSeleccionados = Array.from(document.querySelectorAll('#listaEventosCierre input[type="checkbox"]:checked'))
     .map(cb => cb.value);
@@ -1670,10 +1669,7 @@ function generarTextoReporteCierre() {
   }
 
   if (adicional) {
-    txt += `Adicional: ${adicional}\n`;
-  }
-  if (unlimited) {
-    txt += `Pendientes de revisión de plan unlimited: ${unlimited}`;
+    txt += `Adicional: ${adicional}`;
   }
 
   return { texto: txt.trim(), ids: idsSeleccionados };
@@ -1684,19 +1680,10 @@ function actualizarPreviewCierre() {
   $('previewCierreTexto').textContent = texto;
 }
 
-function copiarSoloCierreWA() {
-  const { texto } = generarTextoReporteCierre();
-  navigator.clipboard.writeText(texto).then(() => {
-    toast('📱 ¡Reporte de cierre copiado para WhatsApp!');
-  }).catch(() => {
-    toast('Error al copiar el reporte.', 'err');
-  });
-}
-
 async function guardarYCopiarCierre() {
   const btn = $('btnGuardarCierre');
   btn.disabled = true;
-  btn.textContent = '⏳ Guardando en Drive...';
+  btn.textContent = '⏳ Generando y guardando...';
 
   const { texto, ids } = generarTextoReporteCierre();
 
@@ -1714,17 +1701,16 @@ async function guardarYCopiarCierre() {
     averiasAntenas: $('cierreAntenas').value.trim(),
     eventosIds: ids.join(', '),
     adicional: $('cierreAdicional').value.trim(),
-    unlimited: $('cierreUnlimited').value.trim(),
     mensajeCompleto: texto
   };
 
   const enviado = await enviarADrive(payload);
 
   btn.disabled = false;
-  btn.textContent = '💾 Guardar en Drive (Reportes_de_cierre_de_jornadas) y Copiar';
+  btn.textContent = '⚡ Generar Reporte (Guardar en Drive y Copiar)';
 
   if (enviado) {
-    toast('✅ Guardado en Reportes_de_cierre_de_jornadas y copiado para WhatsApp');
+    toast('✅ Reporte guardado en Reportes_de_cierre_de_jornadas y copiado para WhatsApp');
     cerrarModalCierre();
   } else {
     toast('📱 Copiado al portapapeles (Verifica la URL de Google Script)', 'err');
