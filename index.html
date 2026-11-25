@@ -499,7 +499,7 @@
       <div class="grid" style="gap:12px;">
         <div>
           <label>TURNO</label>
-          <select id="cierreTurno" onchange="actualizarPreviewCierre()">
+          <select id="cierreTurno" required onchange="actualizarPreviewCierre()">
             <option value="" selected disabled>-- Elegir turno --</option>
             <option value="Diurno">Diurno</option>
             <option value="Nocturno">Nocturno</option>
@@ -1615,21 +1615,24 @@ function abrirModalCierre() {
   $('buscarEventoCierre').value = '';
 
   const hoyStr = hoy();
-  const eventosDelDia = obtenerEventosConsolidados()
-    .filter(ev => normalizarFechaISO(ev.fecha) === hoyStr)
+  const eventosParaCierre = obtenerEventosConsolidados()
+    .filter(ev => {
+      const esPendiente = ev.estado === 'INICIO' || ev.estado === 'ACTUALIZACION';
+      const esFinalizadoHoy = ev.estado === 'FINALIZACION' && normalizarFechaISO(ev.fecha) === hoyStr;
+      return esPendiente || esFinalizadoHoy;
+    })
     .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
   const lista = $('listaEventosCierre');
 
-  if (!eventosDelDia.length) {
-    lista.innerHTML = `<div style="padding:12px; color:#64748B; text-align:center;">No hay eventos registrados el día de hoy (${hoyStr}).</div>`;
+  if (!eventosParaCierre.length) {
+    lista.innerHTML = `<div style="padding:12px; color:#64748B; text-align:center;">No hay eventos pendientes ni finalizados el día de hoy (${hoyStr}).</div>`;
   } else {
-    lista.innerHTML = eventosDelDia.map(ev => {
+    lista.innerHTML = eventosParaCierre.map(ev => {
       const icono = ev.estado === 'INICIO' ? '🟡' : ev.estado === 'ACTUALIZACION' ? '🔵' : '🟢';
-      const checked = (ev.estado === 'INICIO' || ev.estado === 'ACTUALIZACION' || ev.estado === 'FINALIZACION') ? 'checked' : '';
       return `
         <label class="ev-item" data-search="${(ev.id + ' ' + ev.olt + ' ' + ev.tipoFalla + ' ' + ev.fecha).toLowerCase()}">
-          <input type="checkbox" value="${ev.id}" ${checked} onchange="actualizarPreviewCierre()">
+          <input type="checkbox" value="${ev.id}" checked onchange="actualizarPreviewCierre()">
           <div>
             <b>${ev.id}</b> · ${icono} ${ev.estado} · <span style="color:#607D8B">${ev.fecha} (${ev.hora})</span><br>
             <span>${ev.tipoFalla} en <b>${ev.olt}</b></span>
@@ -1695,16 +1698,16 @@ function generarTextoReporteCierre() {
   const idsSeleccionados = Array.from(document.querySelectorAll('#listaEventosCierre input[type="checkbox"]:checked'))
     .map(cb => cb.value);
 
-  const eventosDiaSeleccionados = obtenerEventosConsolidados().filter(ev =>
-    normalizarFechaISO(ev.fecha) === hoyStr && idsSeleccionados.includes(ev.id)
+  const eventosSeleccionados = obtenerEventosConsolidados().filter(ev =>
+    idsSeleccionados.includes(ev.id)
   );
 
-  const eventosPendientes = eventosDiaSeleccionados.filter(ev =>
+  const eventosPendientes = eventosSeleccionados.filter(ev =>
     ev.estado === 'INICIO' || ev.estado === 'ACTUALIZACION'
   );
 
-  const eventosFinalizadosTurno = eventosDiaSeleccionados.filter(ev =>
-    ev.estado === 'FINALIZACION'
+  const eventosFinalizadosTurno = eventosSeleccionados.filter(ev =>
+    ev.estado === 'FINALIZACION' && normalizarFechaISO(ev.fecha) === hoyStr
   );
 
   let txt = `*REPORTE DE CIERRE DE JORNADA*\n`;
@@ -1736,7 +1739,7 @@ function generarTextoReporteCierre() {
     txt += `*Adicional:* ${adicional}`;
   }
 
-  return { texto: txt.trim(), ids: eventosDiaSeleccionados.map(e => e.id) };
+  return { texto: txt.trim(), ids: [...eventosPendientes, ...eventosFinalizadosTurno].map(e => e.id) };
 }
 
 function actualizarPreviewCierre() {
@@ -1803,12 +1806,20 @@ async function copiarResumenCierreWhatsApp() {
   }
 }
 async function guardarYCopiarCierre() {
-    const turno = $('cierreTurno').value;
-    if (!turno) {
-      btn.disabled = false;
-      btn.textContent = '⚡ Generar Reporte (Guardar en Drive y Copiar)';
-      return toast('Por favor, elige un turno antes de generar el reporte', 'err');
-    }
+    const selectTurno = $('cierreTurno');
+  const turno = selectTurno.value;
+
+  if (!turno) {
+    selectTurno.style.borderColor = '#c62828';
+    selectTurno.style.boxShadow = '0 0 0 3px rgba(198, 40, 40, 0.2)';
+    selectTurno.focus();
+    setTimeout(() => {
+      selectTurno.style.borderColor = '#B4C6E7';
+      selectTurno.style.boxShadow = '';
+    }, 2500);
+    return toast('⚠️ Debes elegir un turno (Diurno o Nocturno) para generar el reporte', 'err');
+  }
+
   const btn = $('btnGuardarCierre');
   btn.disabled = true;
   btn.textContent = '⏳ Generando y guardando...';
