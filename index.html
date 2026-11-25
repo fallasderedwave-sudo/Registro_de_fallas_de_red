@@ -498,12 +498,15 @@
     <div class="modal-body">
       <div class="grid" style="gap:12px;">
         <div>
-          <label>TURNO</label>
-          <select id="cierreTurno" required onchange="actualizarPreviewCierre()">
+          <label>TURNO <span class="req">*</span></label>
+          <select id="cierreTurno" required onchange="limpiarAvisoTurno(); actualizarPreviewCierre();">
             <option value="" selected disabled>-- Elegir turno --</option>
             <option value="Diurno">Diurno</option>
             <option value="Nocturno">Nocturno</option>
           </select>
+          <small id="avisoTurnoObligatorio" style="display:none; color:#c62828; font-weight:700; font-size:12px; margin-top:4px;">
+            ⚠️ Campo obligatorio: debes elegir un turno.
+          </small>
         </div>
         <div style="display:flex; gap:8px;">
           <div style="flex:1;">
@@ -1610,6 +1613,7 @@ function abrirModalCierre() {
   const min = String(d.getMinutes()).padStart(2, '0');
   const ss = String(d.getSeconds()).padStart(2, '0');
   $('cierreTurno').value = '';
+  limpiarAvisoTurno();
   $('cierreFecha').value = `${dd}/${mm}/${yyyy}`;
   $('cierreHora').value = `${hh}:${min}:${ss}`;
   $('buscarEventoCierre').value = '';
@@ -1805,6 +1809,37 @@ async function copiarResumenCierreWhatsApp() {
     if (estadoEl) estadoEl.textContent = '¡Copiado al portapapeles!';
   }
 }
+function limpiarAvisoTurno() {
+  const selectTurno = $('cierreTurno');
+  const aviso = $('avisoTurnoObligatorio');
+  if (selectTurno) {
+    selectTurno.style.borderColor = '';
+    selectTurno.style.boxShadow = '';
+  }
+  if (aviso) {
+    aviso.style.display = 'none';
+  }
+}
+
+async function guardarYCopiarCierre() {
+  const selectTurno = $('cierreTurno');
+  const aviso = $('avisoTurnoObligatorio');
+  const turno = selectTurno.value;
+
+  if (!turno) {
+    selectTurno.style.borderColor = '#c62828';
+    selectTurno.style.boxShadow = '0 0 0 3px rgba(198, 40, 40, 0.25)';
+    if (aviso) aviso.style.display = 'block';
+    selectTurno.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    selectTurno.focus();
+    return;
+  }
+
+  limpiarAvisoTurno();
+  const btn = $('btnGuardarCierre');
+  btn.disabled = true;
+  btn.textContent = '⏳ Generando y guardando...';
+
 async function guardarYCopiarCierre() {
   const selectTurno = $('cierreTurno');
   const turno = selectTurno.value;
