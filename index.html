@@ -235,17 +235,17 @@
 
         <div>
           <label>TIPO DE FALLA <span class="req">*</span></label>
-         <select id="tipoFalla" required>
- 	   <option value="">-- Seleccionar --</option>
-  	   <option>Falla eléctrica en el HUB</option>
-  	   <option>Falla de energía en sectorial (RF)</option>
-  	   <option>Mtto. de Red óptica</option>
-  	   <option>Avería de Red</option>
-  	   <option>Problemas en NAP</option>
-  	   <option>Afectación OLT</option>
-       <option>LOS Parcial-OLT</option>
-       <option>LOS Total-OLT</option>
-	 </select>
+          <select id="tipoFalla" required>
+            <option value="">-- Seleccionar --</option>
+            <option>Falla eléctrica en el HUB</option>
+            <option>Falla de energía en sectorial (RF)</option>
+            <option>Mtto. de Red óptica</option>
+            <option>Avería de Red</option>
+            <option>Problemas en NAP</option>
+            <option>Afectación OLT</option>
+            <option>LOS Parcial-OLT</option>
+            <option>LOS Total-OLT</option>
+          </select>
         </div>
 
         <div>
@@ -302,56 +302,56 @@
                 <label class="ms-option"><input type="checkbox" value="Hub VSol - La Isleta" onchange="actualizarSeleccionMulti()"> Hub VSol - La Isleta</label>
 
                 <div class="ms-group-title">SERVICIOS DE ANTENA</div>
-		<label class="ms-option"><input type="checkbox" value="Nodo Villamar" onchange="actualizarSeleccionMulti()"> Nodo Villamar</label>
-		<label class="ms-option"><input type="checkbox" value="Nodo Spartasuits" onchange="actualizarSeleccionMulti()"> Nodo Spartasuits</label>
-		<label class="ms-option"><input type="checkbox" value="Nodo Riomar" onchange="actualizarSeleccionMulti()"> Nodo Riomar</label>
-		<label class="ms-option"><input type="checkbox" value="Nodo Espartacus" onchange="actualizarSeleccionMulti()"> Nodo Espartacus</label>
-		<label class="ms-option"><input type="checkbox" value="Nodo Casa Alta" onchange="actualizarSeleccionMulti()"> Nodo Casa Alta</label>
-		<label class="ms-option"><input type="checkbox" value="Nodo Genoves" onchange="actualizarSeleccionMulti()"> Nodo Genoves</label>
+                <label class="ms-option"><input type="checkbox" value="Nodo Villamar" onchange="actualizarSeleccionMulti()"> Nodo Villamar</label>
+                <label class="ms-option"><input type="checkbox" value="Nodo Spartasuits" onchange="actualizarSeleccionMulti()"> Nodo Spartasuits</label>
+                <label class="ms-option"><input type="checkbox" value="Nodo Riomar" onchange="actualizarSeleccionMulti()"> Nodo Riomar</label>
+                <label class="ms-option"><input type="checkbox" value="Nodo Espartacus" onchange="actualizarSeleccionMulti()"> Nodo Espartacus</label>
+                <label class="ms-option"><input type="checkbox" value="Nodo Casa Alta" onchange="actualizarSeleccionMulti()"> Nodo Casa Alta</label>
+                <label class="ms-option"><input type="checkbox" value="Nodo Genoves" onchange="actualizarSeleccionMulti()"> Nodo Genoves</label>
               </div>
             </div>
           </div>
         </div>
 
         <div>
-      <label>Tarjeta</label>
-      <input type="text" id="tarjeta" placeholder="Ej: 1">
-    </div>
-    <div>
-      <label>Pon</label>
-      <input type="text" id="pon" placeholder="Ej: 5">
-    </div>
-    
-    <div>
-      <label>Caja NAP</label>
-      <input type="text" id="cajaNap" placeholder="Ej: NAP-045">
-    </div>
-    <div>
-      <label>Coordenadas de NAP/AFT</label>
-      <input type="text" id="coordenadasNap" placeholder="Ej: 10.9983, -63.8030">
-    </div>
+          <label>Tarjeta</label>
+          <input type="text" id="tarjeta" placeholder="Ej: 1">
+        </div>
+        <div>
+          <label>Pon</label>
+          <input type="text" id="pon" placeholder="Ej: 5">
+        </div>
+        
+        <div>
+          <label>Caja NAP</label>
+          <input type="text" id="cajaNap" placeholder="Ej: NAP-045">
+        </div>
+        <div>
+          <label>Coordenadas de NAP/AFT</label>
+          <input type="text" id="coordenadasNap" placeholder="Ej: 10.9983, -63.8030">
+        </div>
 
-    <div>
-      <label>USUARIOS ASOCIADOS <small style="color:#607D8B;font-weight:400">(opcional)</small></label>
-      <input type="number" id="usuarios" min="0" placeholder="Ej: 32">
-    </div>
-    <div>
-      <label>TICKET <small style="color:#607D8B;font-weight:400">(opcional)</small></label>
-      <input type="text" id="ticket" placeholder="Ej: TK-2026-0042">
-    </div>
+        <div>
+          <label>USUARIOS ASOCIADOS <small style="color:#607D8B;font-weight:400">(opcional)</small></label>
+          <input type="number" id="usuarios" min="0" placeholder="Ej: 32">
+        </div>
+        <div>
+          <label>TICKET <small style="color:#607D8B;font-weight:400">(opcional)</small></label>
+          <input type="text" id="ticket" placeholder="Ej: TK-2026-0042">
+        </div>
 
-    <div class="full">
-      <label>OBSERVACIÓN <span class="req">*</span></label>
-      <textarea id="observacion" placeholder="Detalles del evento, acciones realizadas, etc." required></textarea>
-    </div>
-    
-    <div class="full" id="divAcciones" style="display:none;">
-      <label>ACCIONES IMPLEMENTADAS (Opcional)</label>
-      <textarea id="acciones" placeholder="Ej: Se reinició el equipo, se cambiaron fusibles..."></textarea>
-    </div>
-  </div>
-  <button type="submit" class="btn">✅ REGISTRAR EVENTO</button>
-</form>
+        <div class="full">
+          <label>OBSERVACIÓN <span class="req">*</span></label>
+          <textarea id="observacion" placeholder="Detalles del evento, acciones realizadas, etc." required></textarea>
+        </div>
+        
+        <div class="full" id="divAcciones" style="display:none;">
+          <label>ACCIONES IMPLEMENTADAS (Opcional)</label>
+          <textarea id="acciones" placeholder="Ej: Se reinició el equipo, se cambiaron fusibles..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn">✅ REGISTRAR EVENTO</button>
+    </form>
 
     <div id="mensaje" class="msg"></div>
     
@@ -372,7 +372,7 @@
       <button class="btn btn-del" onclick="limpiarTodo()">🗑️ Borrar</button>
     </div>
     <button type="button" class="btn btn-cierre" onclick="abrirModalCierre()">📋 REPORTE DE CIERRE DE JORNADA</button>
-   <div id="cierreResultadoBox" class="msg">
+    <div id="cierreResultadoBox" class="msg">
       <div class="title">✅ Reporte de Cierre de Jornada Generado Exitosamente</div>
 
       <div id="cierreResumenFilas" class="msg-grid"></div>
@@ -489,8 +489,6 @@
 </div>
 
 <!-- MODAL REPORTE DE CIERRE DE JORNADA -->
- 
-<!-- MODAL REPORTE DE CIERRE DE JORNADA -->
 <div id="modalCierre" class="modal-overlay">
   <div class="modal-content modal-lg">
     <div class="modal-header">
@@ -527,15 +525,15 @@
         </div>
 
         <div class="full">
-          <label>SELECCIONAR EVENTOS POR ID (Extraídos de Drive / Registro)</label>
+          <label>SELECCIONAR EVENTOS DEL DÍA POR ID</label>
           <div class="ev-selector-box">
-            <input type="text" class="ms-search" id="buscarEventoCierre" placeholder="🔍 Filtrar por ID (ej: EV-A-0000156), HUB/OLT o fecha..." oninput="filtrarEventosCierre(this.value)">
+            <input type="text" class="ms-search" id="buscarEventoCierre" placeholder="🔍 Filtrar eventos del día por ID, HUB/OLT o tipo de falla..." oninput="filtrarEventosCierre(this.value)">
             <div class="ev-selector-list" id="listaEventosCierre"></div>
           </div>
         </div>
 
         <div class="full">
-          <label>ADICIONAL </label>
+          <label>ADICIONAL</label>
           <textarea id="cierreAdicional" rows="4" oninput="actualizarPreviewCierre()"></textarea>
         </div>
 
@@ -678,11 +676,11 @@ ${ico} HUB / OLT ......... ${datos.olt}`;
 
     bloqueDatos += `\n${ico} ESTADO ............ ${icono} ${datos.estado}`;
 
-const cierre = datos.estado === 'FINALIZACION'
-  ? 'Se finaliza evento. Para su información.'
-  : 'Se requiere su apoyo para gestionar las acciones necesarias para la atención de la incidencia reportada.';
+    const cierre = datos.estado === 'FINALIZACION'
+      ? 'Se finaliza evento. Para su información.'
+      : 'Se requiere su apoyo para gestionar las acciones necesarias para la atención de la incidencia reportada.';
 
-texto += bloqueDatos + `\n\n${cierre}`;
+    texto += bloqueDatos + `\n\n${cierre}`;
 
   } else {
     texto += `la presente tiene como finalidad informar...\n\nSin eventos registrados en esta sesión todavía. Complete el formulario y presione "REGISTRAR EVENTO" para generar el reporte.`;
@@ -1181,7 +1179,19 @@ function obtenerEventosConsolidados() {
 
   return Array.from(eventosMap.values()).map(historial => {
     historial.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-    return historial[0];
+    const ultimo = { ...historial[0] };
+    // Preservar campos del historial si el último registro quedó vacío
+    for (const item of historial) {
+      if (!ultimo.tarjeta && item.tarjeta) ultimo.tarjeta = item.tarjeta;
+      if (!ultimo.pon && item.pon) ultimo.pon = item.pon;
+      if (!ultimo.cajaNap && item.cajaNap) ultimo.cajaNap = item.cajaNap;
+      if ((ultimo.usuarios === '' || ultimo.usuarios === undefined || ultimo.usuarios === null) && (item.usuarios !== '' && item.usuarios !== undefined && item.usuarios !== null)) {
+        ultimo.usuarios = item.usuarios;
+      }
+      if (!ultimo.ticket && item.ticket) ultimo.ticket = item.ticket;
+      if (!ultimo.observacion && item.observacion) ultimo.observacion = item.observacion;
+    }
+    return ultimo;
   });
 }
 
@@ -1394,20 +1404,20 @@ function mostrarMensaje(d){
   }
 
   if(d.cajaNap) {
-  htmlExtra += `
-    <div class="msg-nap">
-      <span class="msg-label">${ico} CAJA NAP:</span>
-      <div style="margin-top:4px; font-size:13px;">${d.cajaNap}</div>
-    </div>`;
-}
+    htmlExtra += `
+      <div class="msg-nap">
+        <span class="msg-label">${ico} CAJA NAP:</span>
+        <div style="margin-top:4px; font-size:13px;">${d.cajaNap}</div>
+      </div>`;
+  }
 
-if(d.coordenadasNap) {
-  htmlExtra += `
-    <div class="msg-nap">
-      <span class="msg-label">${ico} COORDENADAS NAP/AFT:</span>
-      <div style="margin-top:4px; font-size:13px;">${d.coordenadasNap}</div>
-    </div>`;
-}
+  if(d.coordenadasNap) {
+    htmlExtra += `
+      <div class="msg-nap">
+        <span class="msg-label">${ico} COORDENADAS NAP/AFT:</span>
+        <div style="margin-top:4px; font-size:13px;">${d.coordenadasNap}</div>
+      </div>`;
+  }
 
   if(d.tiempoAfectacion) {
     htmlExtra += `<div class="msg-label">${ico} T. AFECTACIÓN:</div><div class="msg-value">${d.tiempoAfectacion}</div>`;
@@ -1520,17 +1530,17 @@ _${d.observacion}_`;
       bloqueDatos += `\n\n${icoWa} *ACCIONES IMPLEMENTADAS:*\n_${d.acciones}_`;
   }
 
-const cierreWA = d.estado === 'FINALIZACION'
-  ? 'Se finaliza evento. Para su información.'
-  : 'Se requiere su apoyo para gestionar las acciones necesarias para la atención de la incidencia reportada.';
+  const cierreWA = d.estado === 'FINALIZACION'
+    ? 'Se finaliza evento. Para su información.'
+    : 'Se requiere su apoyo para gestionar las acciones necesarias para la atención de la incidencia reportada.';
 
-const fraseIncidencia = obtenerFraseIncidencia(d.estado);
+  const fraseIncidencia = obtenerFraseIncidencia(d.estado);
 
-let textoWA = '';
-if (d.analista && d.analista.trim() !== '') {
-  textoWA += `${d.analista}\n`;
-}
-textoWA += 
+  let textoWA = '';
+  if (d.analista && d.analista.trim() !== '') {
+    textoWA += `${d.analista}\n`;
+  }
+  textoWA += 
 `*${saludo} estimados,*
 
 ${fraseIncidencia.charAt(0).toUpperCase() + fraseIncidencia.slice(1)}
@@ -1550,6 +1560,45 @@ ${cierreWA}`;
 }
 
 // ===== LÓGICA DE REPORTE DE CIERRE DE JORNADA =====
+function normalizarFechaISO(fechaStr) {
+  if (!fechaStr) return '';
+  const limp = String(fechaStr).split('T')[0].trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(limp)) return limp;
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(limp)) {
+    const [dd, mm, yyyy] = limp.split('/');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+  return limp;
+}
+
+function esFallaElectricaHub(ev) {
+  return (ev.tipoFalla || '').trim().toLowerCase() === 'falla eléctrica en el hub';
+}
+
+function obtenerCamposExtraFalla(ev) {
+  if (esFallaElectricaHub(ev)) return '';
+  const lineas = [];
+  if (ev.tarjeta && String(ev.tarjeta).trim() !== '') {
+    lineas.push(`🔹 *Tarjeta:* ${String(ev.tarjeta).trim()}`);
+  }
+  if (ev.pon && String(ev.pon).trim() !== '') {
+    lineas.push(`🔹 *PON:* ${String(ev.pon).trim()}`);
+  }
+  if (ev.cajaNap && String(ev.cajaNap).trim() !== '') {
+    lineas.push(`🔹 *Caja NAP:* ${String(ev.cajaNap).trim()}`);
+  }
+  if (ev.usuarios !== '' && ev.usuarios !== undefined && ev.usuarios !== null && String(ev.usuarios).trim() !== '') {
+    lineas.push(`🔹 *Usuarios asociados:* ${String(ev.usuarios).trim()}`);
+  }
+  if (ev.ticket && String(ev.ticket).trim() !== '') {
+    lineas.push(`🔹 *Ticket:* ${String(ev.ticket).trim()}`);
+  }
+  if (ev.observacion && String(ev.observacion).trim() !== '') {
+    lineas.push(`🔹 *Observación:* ${String(ev.observacion).trim()}`);
+  }
+  return lineas.length ? '\n' + lineas.join('\n') : '';
+}
+
 function abrirModalCierre() {
   const d = new Date();
   const dd = String(d.getDate()).padStart(2, '0');
@@ -1563,17 +1612,19 @@ function abrirModalCierre() {
   $('cierreHora').value = `${hh}:${min}:${ss}`;
   $('buscarEventoCierre').value = '';
 
-  const eventos = obtenerEventosConsolidados().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-  const lista = $('listaEventosCierre');
   const hoyStr = hoy();
+  const eventosDelDia = obtenerEventosConsolidados()
+    .filter(ev => normalizarFechaISO(ev.fecha) === hoyStr)
+    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
-  if (!eventos.length) {
-    lista.innerHTML = '<div style="padding:12px; color:#64748B; text-align:center;">No hay eventos cargados en memoria/Drive.</div>';
+  const lista = $('listaEventosCierre');
+
+  if (!eventosDelDia.length) {
+    lista.innerHTML = `<div style="padding:12px; color:#64748B; text-align:center;">No hay eventos registrados el día de hoy (${hoyStr}).</div>`;
   } else {
-    lista.innerHTML = eventos.map(ev => {
+    lista.innerHTML = eventosDelDia.map(ev => {
       const icono = ev.estado === 'INICIO' ? '🟡' : ev.estado === 'ACTUALIZACION' ? '🔵' : '🟢';
-      // Preseleccionar automáticamente los eventos pendientes o los finalizados hoy
-      const checked = (ev.estado !== 'FINALIZACION' || ev.fecha === hoyStr) ? 'checked' : '';
+      const checked = (ev.estado === 'INICIO' || ev.estado === 'ACTUALIZACION' || ev.estado === 'FINALIZACION') ? 'checked' : '';
       return `
         <label class="ev-item" data-search="${(ev.id + ' ' + ev.olt + ' ' + ev.tipoFalla + ' ' + ev.fecha).toLowerCase()}">
           <input type="checkbox" value="${ev.id}" ${checked} onchange="actualizarPreviewCierre()">
@@ -1602,35 +1653,31 @@ function filtrarEventosCierre(texto) {
   });
 }
 
-function esEventoNodoSectorial(ev) {
-  const tipo = (ev.tipoFalla || '').toLowerCase();
-  const olt = (ev.olt || '').toLowerCase();
-  return tipo.includes('sectorial') || tipo.includes('rf') || olt.includes('nodo ');
-}
+function formatearBloquePendienteCierre(ev) {
+  const icono = ev.estado === 'INICIO' ? '🟡 INICIO' : '🔵 ACTUALIZACION';
+  let bloque = `*${ev.tipoFalla} en ${ev.olt}*\n`;
+  bloque += `🔹 *ID EVENTO:* ${ev.id}\n`;
+  bloque += `🔹 *FECHA DE INICIO:* ${ev.fecha}\n`;
+  bloque += `🔹 *HORA DE INICIO:* ${ev.hora}\n`;
+  bloque += `🔹 *ESTADO:* ${icono}`;
 
-function formatearBloqueFinalizadoCierre(ev) {
-  let bloque = `${ev.tipoFalla} en ${ev.olt}\n`;
-  bloque += `HORA DE INICIO: ${ev.hora}\n`;
-  if (ev.horaAccion) bloque += `HORA FINALIZACION: ${ev.horaAccion}\n`;
-  if (ev.tiempoAfectacion) bloque += `T. AFECTACIÓN: ${ev.tiempoAfectacion}`;
+  if (ev.estado === 'ACTUALIZACION') {
+    if (ev.horaAccion) bloque += `\n🔹 *HORA ACTUALIZACION:* ${ev.horaAccion}`;
+    if (ev.tiempoAfectacion) bloque += `\n🔹 *T. AFECTACIÓN:* ${ev.tiempoAfectacion}`;
+  }
+
+  bloque += obtenerCamposExtraFalla(ev);
   return bloque.trim();
 }
 
-function formatearBloquePendienteCierre(ev) {
-  const icono = ev.estado === 'INICIO' ? '🟡 INICIO' : '🔵 ACTUALIZACION';
-  let bloque = `${ev.tipoFalla} en ${ev.olt}\n`;
-  bloque += `🔹 ID EVENTO: ${ev.id}\n`;
-  bloque += `🔹 FECHA DE INICIO: ${ev.fecha}\n`;
-  bloque += `🔹 HORA DE INICIO: ${ev.hora}\n`;
-  bloque += `🔹 ESTADO: ${icono}\n`;
+function formatearBloqueFinalizadoCierre(ev) {
+  let bloque = `*${ev.tipoFalla} en ${ev.olt}*\n`;
+  bloque += `🔹 *ID EVENTO:* ${ev.id}\n`;
+  bloque += `🔹 *HORA DE INICIO:* ${ev.hora}`;
+  if (ev.horaAccion) bloque += `\n🔹 *HORA FINALIZACION:* ${ev.horaAccion}`;
+  if (ev.tiempoAfectacion) bloque += `\n🔹 *T. AFECTACIÓN:* ${ev.tiempoAfectacion}`;
 
-  if (ev.estado === 'ACTUALIZACION') {
-    if (ev.horaAccion) bloque += `🔹 HORA ACTUALIZACION: ${ev.horaAccion}\n`;
-    if (ev.tiempoAfectacion) bloque += `🔹 T. AFECTACIÓN: ${ev.tiempoAfectacion}`;
-  } else {
-    bloque += `🔹 TIPO DE FALLA: ${ev.tipoFalla}\n`;
-    bloque += `🔹 HUB / OLT: ${ev.olt}`;
-  }
+  bloque += obtenerCamposExtraFalla(ev);
   return bloque.trim();
 }
 
@@ -1642,56 +1689,52 @@ function generarTextoReporteCierre() {
   const antenas = $('cierreAntenas').value.trim();
   const adicional = $('cierreAdicional').value.trim();
 
+  const hoyStr = hoy();
   const idsSeleccionados = Array.from(document.querySelectorAll('#listaEventosCierre input[type="checkbox"]:checked'))
     .map(cb => cb.value);
 
-  const todosConsolidados = obtenerEventosConsolidados();
-  const seleccionados = todosConsolidados.filter(ev => idsSeleccionados.includes(ev.id));
+  const eventosDiaSeleccionados = obtenerEventosConsolidados().filter(ev =>
+    normalizarFechaISO(ev.fecha) === hoyStr && idsSeleccionados.includes(ev.id)
+  );
 
-  const hubFin = seleccionados.filter(ev => !esEventoNodoSectorial(ev) && ev.estado === 'FINALIZACION');
-  const hubPend = seleccionados.filter(ev => !esEventoNodoSectorial(ev) && ev.estado !== 'FINALIZACION');
+  const eventosPendientes = eventosDiaSeleccionados.filter(ev =>
+    ev.estado === 'INICIO' || ev.estado === 'ACTUALIZACION'
+  );
 
-  const nodoFin = seleccionados.filter(ev => esEventoNodoSectorial(ev) && ev.estado === 'FINALIZACION');
-  const nodoPend = seleccionados.filter(ev => esEventoNodoSectorial(ev) && ev.estado !== 'FINALIZACION');
+  const eventosFinalizadosTurno = eventosDiaSeleccionados.filter(ev =>
+    ev.estado === 'FINALIZACION'
+  );
 
-  let txt = `REPORTE DE CIERRE DE JORNADA\n`;
-  txt += `Turno: ${turno}\n`;
-  txt += `Fecha: ${fecha}\n`;
-  txt += `Hora: ${hora}\n\n`;
+  let txt = `*REPORTE DE CIERRE DE JORNADA*\n`;
+  txt += `*Turno:* ${turno}\n`;
+  txt += `*Fecha:* ${fecha}\n`;
+  txt += `*Hora:* ${hora}\n\n`;
 
-  txt += `PROVEEDOR DE SERVICIOS (ENLACE)\n`;
+  txt += `*PROVEEDOR DE SERVICIOS (ENLACE)*\n`;
   txt += `${proveedor || 'Sin novedades.'}\n\n`;
 
-  txt += `AVERÍAS Y/O FALLAS DE RED - ANTENAS\n`;
+  txt += `*AVERÍAS Y/O FALLAS DE RED - ANTENAS*\n`;
   txt += `${antenas || 'Sin novedades.'}\n\n`;
 
-  txt += `AFECTACIÓN DE HUB/OLT\n\n`;
-  if (hubFin.length > 0) {
-    txt += hubFin.map(formatearBloqueFinalizadoCierre).join('\n\n') + '\n\n';
-  }
-  if (hubPend.length > 0) {
-    txt += `PENDIENTE \n\n` + hubPend.map(formatearBloquePendienteCierre).join('\n\n') + '\n\n';
-  }
-  if (hubFin.length === 0 && hubPend.length === 0) {
-    txt += `Sin afectaciones registradas.\n\n`;
+  txt += `*EVENTOS PENDIENTES:*\n`;
+  if (eventosPendientes.length > 0) {
+    txt += eventosPendientes.map(formatearBloquePendienteCierre).join('\n\n') + '\n\n';
+  } else {
+    txt += `Sin eventos pendientes.\n\n`;
   }
 
-  txt += `AFECTACIÓN DE NODO/SECTORIAL\n\n`;
-  if (nodoFin.length > 0) {
-    txt += nodoFin.map(formatearBloqueFinalizadoCierre).join('\n\n') + '\n\n';
-  }
-  if (nodoPend.length > 0) {
-    txt += `PENDIENTE: \n` + nodoPend.map(formatearBloquePendienteCierre).join('\n\n') + '\n\n';
-  }
-  if (nodoFin.length === 0 && nodoPend.length === 0) {
-    txt += `Sin afectaciones registradas.\n\n`;
+  txt += `*LISTA DE EVENTOS FINALIZADOS EN EL TURNO:*\n`;
+  if (eventosFinalizadosTurno.length > 0) {
+    txt += eventosFinalizadosTurno.map(formatearBloqueFinalizadoCierre).join('\n\n') + '\n\n';
+  } else {
+    txt += `Sin eventos finalizados seleccionados en el turno.\n\n`;
   }
 
   if (adicional) {
-    txt += `Adicional: ${adicional}`;
+    txt += `*Adicional:* ${adicional}`;
   }
 
-  return { texto: txt.trim(), ids: idsSeleccionados };
+  return { texto: txt.trim(), ids: eventosDiaSeleccionados.map(e => e.id) };
 }
 
 function actualizarPreviewCierre() {
@@ -1793,7 +1836,7 @@ async function guardarYCopiarCierre() {
   const enviado = await enviarADrive(payload);
 
   btn.disabled = false;
-  btn.textContent = '⚡ Generar Reporte';
+  btn.textContent = '⚡ Generar Reporte (Guardar en Drive y Copiar)';
 
   if (enviado) {
     toast('✅ Reporte guardado en Reportes_de_cierre_de_jornadas y copiado');
@@ -1963,8 +2006,8 @@ function importarExcel(event) {
           tarjeta: String(getVal(row, ['TARJETA'])).trim(),
           pon: String(getVal(row, ['PON'])).trim(),
           cajaNap: String(getVal(row, ['CAJA NAP', 'NAP'])).trim(),
-	  coordenadasNap: String(getVal(row, ['COORDENADAS NAP/AFT', 'COORDENADAS'])).trim(),
-	  usuarios: getVal(row, ['USUARIOS ASOCIADOS', 'USUARIOS']) !== "" ? Number(getVal(row, ['USUARIOS ASOCIADOS', 'USUARIOS'])) : '',
+          coordenadasNap: String(getVal(row, ['COORDENADAS NAP/AFT', 'COORDENADAS'])).trim(),
+          usuarios: getVal(row, ['USUARIOS ASOCIADOS', 'USUARIOS']) !== "" ? Number(getVal(row, ['USUARIOS ASOCIADOS', 'USUARIOS'])) : '',
           ticket: String(getVal(row, ['TICKET'])).trim(),
           tiempoAfectacion: String(getVal(row, ['TIEMPO DE AFECTACIÓN', 'T. AFECTACIÓN'])).trim(),
           observacion: String(getVal(row, ['OBSERVACION', 'OBSERVACIÓN'])).trim(),
