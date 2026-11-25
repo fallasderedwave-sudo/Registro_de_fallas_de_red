@@ -1601,6 +1601,7 @@ function obtenerCamposExtraFalla(ev) {
 }
 
 function abrirModalCierre() {
+
   const d = new Date();
   const dd = String(d.getDate()).padStart(2, '0');
   const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -1608,7 +1609,7 @@ function abrirModalCierre() {
   const hh = String(d.getHours()).padStart(2, '0');
   const min = String(d.getMinutes()).padStart(2, '0');
   const ss = String(d.getSeconds()).padStart(2, '0');
-
+  $('cierreTurno').value = '';
   $('cierreFecha').value = `${dd}/${mm}/${yyyy}`;
   $('cierreHora').value = `${hh}:${min}:${ss}`;
   $('buscarEventoCierre').value = '';
@@ -1802,6 +1803,12 @@ async function copiarResumenCierreWhatsApp() {
   }
 }
 async function guardarYCopiarCierre() {
+    const turno = $('cierreTurno').value;
+    if (!turno) {
+      btn.disabled = false;
+      btn.textContent = '⚡ Generar Reporte (Guardar en Drive y Copiar)';
+      return toast('Por favor, elige un turno antes de generar el reporte', 'err');
+    }
   const btn = $('btnGuardarCierre');
   btn.disabled = true;
   btn.textContent = '⏳ Generando y guardando...';
