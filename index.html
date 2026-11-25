@@ -489,7 +489,7 @@
 </div>
 
 <!-- MODAL REPORTE DE CIERRE DE JORNADA -->
-<div id="modalCierre" class="modal-overlay">
+<div id="modalCierre" class="modal-overlay" onclick="if(event.target === this) cerrarModalCierre()">
   <div class="modal-content modal-lg">
     <div class="modal-header">
       <span>📋 REPORTE DE CIERRE DE JORNADA</span>
@@ -547,7 +547,7 @@
         </div>
       </div>
     </div>
-    <div class="modal-footer">
+    <div class="modal-footer" style="justify-content: center;">
       <button type="button" class="btn-cancel" onclick="cerrarModalCierre()">Cerrar</button>
       <button type="button" class="btn-save" id="btnGuardarCierre" onclick="guardarYCopiarCierre()">⚡ Generar Reporte</button>
     </div>
@@ -1823,20 +1823,19 @@ function limpiarAvisoTurno() {
 
 async function guardarYCopiarCierre() {
   const selectTurno = $('cierreTurno');
+  const aviso = $('avisoTurnoObligatorio');
   const turno = selectTurno.value;
 
   if (!turno) {
     selectTurno.style.borderColor = '#c62828';
-    selectTurno.style.boxShadow = '0 0 0 3px rgba(198, 40, 40, 0.2)';
-    alert('⚠️ Debes elegir un turno (Diurno o Nocturno) para generar el reporte de cierre.');
+    selectTurno.style.boxShadow = '0 0 0 3px rgba(198, 40, 40, 0.25)';
+    if (aviso) aviso.style.display = 'block';
+    selectTurno.scrollIntoView({ behavior: 'smooth', block: 'center' });
     selectTurno.focus();
-    setTimeout(() => {
-      selectTurno.style.borderColor = '#B4C6E7';
-      selectTurno.style.boxShadow = '';
-    }, 2500);
     return;
   }
 
+  limpiarAvisoTurno();
   const btn = $('btnGuardarCierre');
   btn.disabled = true;
   btn.textContent = '⏳ Generando y guardando...';
@@ -1859,6 +1858,7 @@ async function guardarYCopiarCierre() {
     adicional: $('cierreAdicional').value.trim(),
     mensajeCompleto: texto
   };
+
   mostrarResumenCierre({
     turno: $('cierreTurno').value,
     fecha: $('cierreFecha').value.trim(),
@@ -1869,6 +1869,7 @@ async function guardarYCopiarCierre() {
     adicional: $('cierreAdicional').value.trim(),
     mensajeCompleto: texto
   }, texto);
+
   const enviado = await enviarADrive(payload);
 
   btn.disabled = false;
