@@ -1806,18 +1806,19 @@ async function copiarResumenCierreWhatsApp() {
   }
 }
 async function guardarYCopiarCierre() {
-    const selectTurno = $('cierreTurno');
+  const selectTurno = $('cierreTurno');
   const turno = selectTurno.value;
 
   if (!turno) {
     selectTurno.style.borderColor = '#c62828';
     selectTurno.style.boxShadow = '0 0 0 3px rgba(198, 40, 40, 0.2)';
+    alert('⚠️ Debes elegir un turno (Diurno o Nocturno) para generar el reporte de cierre.');
     selectTurno.focus();
     setTimeout(() => {
       selectTurno.style.borderColor = '#B4C6E7';
       selectTurno.style.boxShadow = '';
     }, 2500);
-    return toast('⚠️ Debes elegir un turno (Diurno o Nocturno) para generar el reporte', 'err');
+    return;
   }
 
   const btn = $('btnGuardarCierre');
