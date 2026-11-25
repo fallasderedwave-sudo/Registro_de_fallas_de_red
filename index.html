@@ -1823,25 +1823,6 @@ function limpiarAvisoTurno() {
 
 async function guardarYCopiarCierre() {
   const selectTurno = $('cierreTurno');
-  const aviso = $('avisoTurnoObligatorio');
-  const turno = selectTurno.value;
-
-  if (!turno) {
-    selectTurno.style.borderColor = '#c62828';
-    selectTurno.style.boxShadow = '0 0 0 3px rgba(198, 40, 40, 0.25)';
-    if (aviso) aviso.style.display = 'block';
-    selectTurno.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    selectTurno.focus();
-    return;
-  }
-
-  limpiarAvisoTurno();
-  const btn = $('btnGuardarCierre');
-  btn.disabled = true;
-  btn.textContent = '⏳ Generando y guardando...';
-
-async function guardarYCopiarCierre() {
-  const selectTurno = $('cierreTurno');
   const turno = selectTurno.value;
 
   if (!turno) {
