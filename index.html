@@ -537,14 +537,14 @@
         </div>
 
         <div class="full">
-          <label>SELECCIONAR EVENTOS POR ID</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <label style="margin-bottom:0;">SELECCIONAR EVENTOS POR ID</label>
+            <button type="button" id="btnMostrarTodosCierre" onclick="alternarTodosEventosCierre()" style="padding:6px 12px; font-size:12px; font-weight:700; border:1px solid #B4C6E7; border-radius:6px; background:#EAF1FB; color:#1F3864; cursor:pointer;">
+              🌐 Mostrar todos
+            </button>
+          </div>
           <div class="ev-selector-box">
-            <div style="display:flex; align-items:center; border-bottom:1px solid #E3EAF6; background:#f8fafd;">
-              <input type="text" class="ms-search" style="border-bottom:none; flex:1;" id="buscarEventoCierre" placeholder="🔍 Filtrar eventos por ID, HUB/OLT o tipo de falla..." oninput="filtrarEventosCierre(this.value)">
-              <button type="button" id="btnMostrarTodosCierre" onclick="alternarTodosEventosCierre()" style="margin:4px 8px; padding:6px 10px; font-size:11.5px; font-weight:700; border:1px solid #B4C6E7; border-radius:6px; background:#EAF1FB; color:#1F3864; cursor:pointer; white-space:nowrap;">
-                🌐 Mostrar todos
-              </button>
-            </div>
+            <input type="text" class="ms-search" id="buscarEventoCierre" placeholder="🔍 Filtrar eventos por ID, HUB/OLT o tipo de falla..." oninput="filtrarEventosCierre(this.value)">
             <div class="ev-selector-list" id="listaEventosCierre"></div>
           </div>
         </div>
@@ -1594,9 +1594,17 @@ function normalizarFechaISO(fechaStr) {
   return limp;
 }
 
+function esHoy(fechaStr) {
+  return normalizarFechaISO(fechaStr) === hoy();
+}
+
 function esHoyOAyer(fechaStr) {
   const f = normalizarFechaISO(fechaStr);
   return f === hoy() || f === ayer();
+}
+
+function esFinalizadoDeHoy(ev) {
+  return ev.estado === 'FINALIZACION' && (esHoy(ev.fechaAccion) || esHoy(ev.fecha));
 }
 
 function esFallaElectricaHub(ev) {
@@ -1655,9 +1663,11 @@ function renderListaEventosCierre() {
 
   lista.innerHTML = eventosParaCierre.map(ev => {
     const icono = ev.estado === 'INICIO' ? '🟡' : ev.estado === 'ACTUALIZACION' ? '🔵' : '🟢';
+    const esPendiente = ev.estado === 'INICIO' || ev.estado === 'ACTUALIZACION';
+    const seleccionadoPorDefecto = esPendiente || esFinalizadoDeHoy(ev);
     return `
       <label class="ev-item" data-search="${(ev.id + ' ' + ev.olt + ' ' + ev.tipoFalla + ' ' + ev.fecha).toLowerCase()}">
-        <input type="checkbox" value="${ev.id}" checked onchange="actualizarPreviewCierre()">
+        <input type="checkbox" value="${ev.id}" ${seleccionadoPorDefecto ? 'checked' : ''} onchange="actualizarPreviewCierre()">
         <div>
           <b>${ev.id}</b> · ${icono} ${ev.estado} · <span style="color:#607D8B">${ev.fecha} (${ev.hora})</span><br>
           <span>${ev.tipoFalla} en <b>${ev.olt}</b></span>
@@ -1753,8 +1763,7 @@ function generarTextoReporteCierre() {
   );
 
   const eventosFinalizadosTurno = eventosSeleccionados.filter(ev =>
-    ev.estado === 'FINALIZACION' &&
-    (mostrarTodosEnCierre || esHoyOAyer(ev.fechaAccion) || esHoyOAyer(ev.fecha))
+    ev.estado === 'FINALIZACION'
   );
 
   let txt = `*REPORTE DE CIERRE DE JORNADA*\n`;
