@@ -536,9 +536,14 @@
         </div>
 
         <div class="full">
-          <label>SELECCIONAR EVENTOS DEL DÍA POR ID</label>
+          <label>SELECCIONAR EVENTOS POR ID</label>
           <div class="ev-selector-box">
-            <input type="text" class="ms-search" id="buscarEventoCierre" placeholder="🔍 Filtrar eventos del día por ID, HUB/OLT o tipo de falla..." oninput="filtrarEventosCierre(this.value)">
+            <div style="display:flex; align-items:center; border-bottom:1px solid #E3EAF6; background:#f8fafd;">
+              <input type="text" class="ms-search" style="border-bottom:none; flex:1;" id="buscarEventoCierre" placeholder="🔍 Filtrar eventos por ID, HUB/OLT o tipo de falla..." oninput="filtrarEventosCierre(this.value)">
+              <button type="button" id="btnMostrarTodosCierre" onclick="alternarTodosEventosCierre()" style="margin:4px 8px; padding:6px 10px; font-size:11.5px; font-weight:700; border:1px solid #B4C6E7; border-radius:6px; background:#EAF1FB; color:#1F3864; cursor:pointer; white-space:nowrap;">
+                🌐 Mostrar todos
+              </button>
+            </div>
             <div class="ev-selector-list" id="listaEventosCierre"></div>
           </div>
         </div>
@@ -570,12 +575,18 @@ const PREFIX = 'EV';
 
 const $ = id => document.getElementById(id);
 const hoy = () => new Date().toISOString().slice(0,10);
+const ayer = () => {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.toISOString().slice(0,10);
+};
 const ahora = () => {
   const d = new Date();
   return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 };
 
 let ultimoRegistroCargado = null;
+let mostrarTodosEnCierre = false;
 
 function toast(msg, tipo='ok'){
   const t = $('toast');
@@ -1582,6 +1593,11 @@ function normalizarFechaISO(fechaStr) {
   return limp;
 }
 
+function esHoyOAyer(fechaStr) {
+  const f = normalizarFechaISO(fechaStr);
+  return f === hoy() || f === ayer();
+}
+
 function esFallaElectricaHub(ev) {
   return (ev.tipoFalla || '').trim().toLowerCase() === 'falla eléctrica en el hub';
 }
@@ -1610,8 +1626,50 @@ function obtenerCamposExtraFalla(ev) {
   return lineas.length ? '\n' + lineas.join('\n') : '';
 }
 
-function abrirModalCierre() {
+function alternarTodosEventosCierre() {
+  mostrarTodosEnCierre = !mostrarTodosEnCierre;
+  const btn = $('btnMostrarTodosCierre');
+  if (btn) {
+    btn.textContent = mostrarTodosEnCierre ? '📅 Solo hoy y ayer' : '🌐 Mostrar todos';
+  }
+  renderListaEventosCierre();
+}
 
+function renderListaEventosCierre() {
+  const lista = $('listaEventosCierre');
+  const eventosParaCierre = obtenerEventosConsolidados()
+    .filter(ev => {
+      if (mostrarTodosEnCierre) return true;
+      const esPendiente = ev.estado === 'INICIO' || ev.estado === 'ACTUALIZACION';
+      const esFinalizadoReciente = ev.estado === 'FINALIZACION' && (esHoyOAyer(ev.fechaAccion) || esHoyOAyer(ev.fecha));
+      return esPendiente || esFinalizadoReciente;
+    })
+    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+  if (!eventosParaCierre.length) {
+    lista.innerHTML = `<div style="padding:12px; color:#64748B; text-align:center;">No hay eventos pendientes ni finalizados entre hoy (${hoy()}) y ayer (${ayer()}).</div>`;
+    actualizarPreviewCierre();
+    return;
+  }
+
+  lista.innerHTML = eventosParaCierre.map(ev => {
+    const icono = ev.estado === 'INICIO' ? '🟡' : ev.estado === 'ACTUALIZACION' ? '🔵' : '🟢';
+    return `
+      <label class="ev-item" data-search="${(ev.id + ' ' + ev.olt + ' ' + ev.tipoFalla + ' ' + ev.fecha).toLowerCase()}">
+        <input type="checkbox" value="${ev.id}" checked onchange="actualizarPreviewCierre()">
+        <div>
+          <b>${ev.id}</b> · ${icono} ${ev.estado} · <span style="color:#607D8B">${ev.fecha} (${ev.hora})</span><br>
+          <span>${ev.tipoFalla} en <b>${ev.olt}</b></span>
+        </div>
+      </label>
+    `;
+  }).join('');
+
+  filtrarEventosCierre($('buscarEventoCierre').value);
+  actualizarPreviewCierre();
+}
+
+function abrirModalCierre() {
   const d = new Date();
   const dd = String(d.getDate()).padStart(2, '0');
   const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -1619,41 +1677,18 @@ function abrirModalCierre() {
   const hh = String(d.getHours()).padStart(2, '0');
   const min = String(d.getMinutes()).padStart(2, '0');
   const ss = String(d.getSeconds()).padStart(2, '0');
+
+  mostrarTodosEnCierre = false;
+  const btn = $('btnMostrarTodosCierre');
+  if (btn) btn.textContent = '🌐 Mostrar todos';
+
   $('cierreTurno').value = '';
   limpiarAvisoTurno();
   $('cierreFecha').value = `${dd}/${mm}/${yyyy}`;
   $('cierreHora').value = `${hh}:${min}:${ss}`;
   $('buscarEventoCierre').value = '';
 
-  const hoyStr = hoy();
-  const eventosParaCierre = obtenerEventosConsolidados()
-    .filter(ev => {
-      const esPendiente = ev.estado === 'INICIO' || ev.estado === 'ACTUALIZACION';
-      const esFinalizadoHoy = ev.estado === 'FINALIZACION' && normalizarFechaISO(ev.fecha) === hoyStr;
-      return esPendiente || esFinalizadoHoy;
-    })
-    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-
-  const lista = $('listaEventosCierre');
-
-  if (!eventosParaCierre.length) {
-    lista.innerHTML = `<div style="padding:12px; color:#64748B; text-align:center;">No hay eventos pendientes ni finalizados el día de hoy (${hoyStr}).</div>`;
-  } else {
-    lista.innerHTML = eventosParaCierre.map(ev => {
-      const icono = ev.estado === 'INICIO' ? '🟡' : ev.estado === 'ACTUALIZACION' ? '🔵' : '🟢';
-      return `
-        <label class="ev-item" data-search="${(ev.id + ' ' + ev.olt + ' ' + ev.tipoFalla + ' ' + ev.fecha).toLowerCase()}">
-          <input type="checkbox" value="${ev.id}" checked onchange="actualizarPreviewCierre()">
-          <div>
-            <b>${ev.id}</b> · ${icono} ${ev.estado} · <span style="color:#607D8B">${ev.fecha} (${ev.hora})</span><br>
-            <span>${ev.tipoFalla} en <b>${ev.olt}</b></span>
-          </div>
-        </label>
-      `;
-    }).join('');
-  }
-
-  actualizarPreviewCierre();
+  renderListaEventosCierre();
   $('modalCierre').classList.add('show');
 }
 
@@ -1705,7 +1740,6 @@ function generarTextoReporteCierre() {
   const antenas = $('cierreAntenas').value.trim();
   const adicional = $('cierreAdicional').value.trim();
 
-  const hoyStr = hoy();
   const idsSeleccionados = Array.from(document.querySelectorAll('#listaEventosCierre input[type="checkbox"]:checked'))
     .map(cb => cb.value);
 
@@ -1718,7 +1752,8 @@ function generarTextoReporteCierre() {
   );
 
   const eventosFinalizadosTurno = eventosSeleccionados.filter(ev =>
-    ev.estado === 'FINALIZACION' && normalizarFechaISO(ev.fecha) === hoyStr
+    ev.estado === 'FINALIZACION' &&
+    (mostrarTodosEnCierre || esHoyOAyer(ev.fechaAccion) || esHoyOAyer(ev.fecha))
   );
 
   let txt = `*REPORTE DE CIERRE DE JORNADA*\n`;
