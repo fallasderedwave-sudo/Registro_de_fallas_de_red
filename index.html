@@ -61,7 +61,44 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
 .toast{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));background:#15803D;color:#fff;border-radius:10px;padding:13px;font-size:13px;font-weight:700;z-index:60;display:none;text-align:center}
 .toast.show{display:block}
 .empty{text-align:center;color:#64748B;padding:30px 10px;font-size:13px}
-@media(min-width:700px){.page{max-width:760px}nav button{min-height:58px}}
+/* ===== MODO ESCRITORIO / WINDOWS ===== */
+.side{display:none}
+.content{padding:0}
+.group-title{grid-column:1/-1;font-size:12px;font-weight:800;color:#93C5FD;text-transform:uppercase;letter-spacing:.7px;background:#132A4A;border:1px solid #1E3A5F;border-left:4px solid #EF4444;border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.group-title span{color:#8FA8C8;font-weight:600;text-transform:none;letter-spacing:0}
+.group-title.ok{border-left-color:#22C55E}
+.grp{border:1px solid #1E3A5F;border-radius:10px;background:#0D1626;margin-bottom:10px;overflow:hidden}
+.grp summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:800;color:#BFDBFE;list-style:none}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary::before{content:'▸ ';color:#38BDF8}
+.grp[open] summary::before{content:'▾ '}
+.grp .cards{padding:2px 12px 12px}
+@media(min-width:1000px){
+  body{padding:0}
+  header{padding:11px 26px;min-height:62px;display:flex;align-items:center}
+  header h1{font-size:19px}
+  .appwin{display:grid;grid-template-columns:238px 1fr;min-height:calc(100vh - 62px)}
+  .side{display:flex;flex-direction:column;gap:5px;background:#0D1626;border-right:1px solid #1E3A5F;padding:18px 12px;position:sticky;top:62px;height:calc(100vh - 62px)}
+  .side .brand{font-size:10.5px;color:#64748B;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;margin:2px 12px 12px}
+  .side button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 14px;border:1px solid transparent;border-radius:6px;background:transparent;color:#A5B8D6;font-size:14px;font-weight:700;cursor:pointer;text-align:left;font-family:inherit}
+  .side button .ico{font-size:18px}
+  .side button:hover{background:#132A4A}
+  .side button.on{background:#1D4ED8;color:#fff;border-color:#3B82F6}
+  .side .foot{margin-top:auto;border-top:1px solid #1E3A5F;padding:12px;font-size:11px;color:#64748B;line-height:1.7}
+  .content{padding:22px 30px 40px;width:100%;max-width:1560px;margin:0 auto}
+  .page{padding:0;max-width:none}
+  nav{display:none}
+  .bar input{max-width:560px}
+  .chips{max-width:100%}
+  #list .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:12px}
+  .card{margin-bottom:0}
+  #pNew.on{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:start;max-width:1040px}
+  #pNew>textarea,#pNew>.big,#pNew>details{grid-column:1/-1}
+  #pTicket.on{max-width:1100px}
+  .sheet{align-items:center;justify-content:center;padding:20px}
+  .sbox{border-radius:12px;max-width:640px;padding:24px}
+  .toast{left:auto;right:28px;bottom:28px;max-width:420px;text-align:left}
+}
 </style>
 </head>
 <body>
@@ -72,6 +109,16 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
     <div class="live" id="live"><span class="dot"></span><span id="liveTxt">…</span></div>
   </div>
 </header>
+
+<div class="appwin">
+<aside class="side">
+  <div class="brand">NOC · WAVE</div>
+  <button class="on" data-go="live" onclick="go('live',this)"><span class="ico">📊</span> En vivo</button>
+  <button data-go="new" onclick="go('new',this)"><span class="ico">✍️</span> Registrar evento</button>
+  <button data-go="ticket" onclick="go('ticket',this)"><span class="ico">🎫</span> Generar ticket</button>
+  <div class="foot" id="sideFoot">Sincronización automática cada 8 s.<br>Verde = en vivo.</div>
+</aside>
+<div class="content">
 
 <!-- ================= EN VIVO ================= -->
 <div class="page on" id="pLive">
@@ -94,8 +141,8 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
   <label>Tipo de falla</label>
   <select id="nTipo"><option>Falla eléctrica en el HUB</option><option>Falla de energía en sectorial (RF)</option><option>Mtto. de Red óptica</option><option>Avería de Red</option><option>Problemas en NAP</option><option>Afectación OLT</option><option>LOS Parcial-OLT</option><option>LOS Total-OLT</option></select>
   <label>HUB / OLT / Nodo</label>
-  <input id="nOlt" list="olts" placeholder="Toca para ver los equipos usados">
-  <datalist id="olts"></datalist>
+  <select id="nOltSel" onchange="oltOtro()"><option value="">— Elegir equipo —</option></select>
+  <input id="nOltOtro" style="display:none;margin-top:8px" placeholder="Escribir el equipo...">
   <label>Ticket (WM / WS) — opcional</label><input id="nTicket" placeholder="Ej: WM6242">
   <label>Usuarios afectados — opcional</label><input id="nUsu" type="number" inputmode="numeric" placeholder="Ej: 66">
   <label>Observación</label><textarea id="nObs" placeholder="¿Qué está pasando?"></textarea>
@@ -122,10 +169,13 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
   <div id="autoList"></div>
 </div>
 
+</div><!-- /content -->
+</div><!-- /appwin -->
+
 <nav>
-  <button class="on" id="navLive" onclick="go('live',this)"><span class="ico">📊</span>En vivo</button>
-  <button id="navNew" onclick="go('new',this)"><span class="ico">✍️</span>Registrar</button>
-  <button id="navTicket" onclick="go('ticket',this)"><span class="ico">🎫</span>Ticket <span class="badge" id="badge" style="display:none">0</span></button>
+  <button class="on" data-go="live" id="navLive" onclick="go('live',this)"><span class="ico">📊</span>En vivo</button>
+  <button data-go="new" id="navNew" onclick="go('new',this)"><span class="ico">✍️</span>Registrar</button>
+  <button data-go="ticket" id="navTicket" onclick="go('ticket',this)"><span class="ico">🎫</span>Ticket <span class="badge" id="badge" style="display:none">0</span></button>
 </nav>
 
 <div class="sheet" id="sheet" onclick="if(event.target===this)cerrarSheet()">
@@ -148,6 +198,7 @@ const FEED='https://script.google.com/macros/s/AKfycbxVUCnvDyhH9N2Q3HOmCymvOuE1Z
 const MAIL='fallasdered.wave@gmail.com';
 const KEY='nocMovil';
 const $=id=>document.getElementById(id);
+const OLT_BASE=['HUB-PUNTA-DE-PIEDRAS','HUB-VISTA-HERMOSA-CORPOELEC','HUB-CARUPANO','HUB-VILLA-ROSA-CORPOELEC','HUB-CARUPANO-CORPOELEC','HUB-VILLA-ROSA','HUB-ATAMO-CORPOELEC','HUB-ATAMO-ARISMENDI','HUB-BLUESKY','202 - OLT-HUAWEI-CARUPANO(Wavered)','207 - OLT-HUAWEI-MARIÑO-BLUESKY(Wave)','208 - OLT-HUAWEI-ANTOLIN-VISTA-HERMOSA(Wave)','233 - OLT-HUAWEI-MGTA-ARISMENDI(Wave)','257 - OLT-HUAWEI-GARCIA-VILLAROSA(Wave)','267 - OLT-HUAWEI-MARIÑO-BLUESKY-II(Wave)','270 - OLT-HUAWEI-MARGARITA-TUBORES(W','271 - OLT-HUAWEI-CARUPANO-II Wave','OLT1-N5BDPZ-ZONA3','OLT2-N5BDPZ-ZONA3','OLT1-N9-R1-ZONA3-MGTA','OLT6-ZONA1','OLT1-R3-ZONA1','OLT2-R3-ZONA1','OLT3-N4BDR-ZONA3','OLT4-N4BDR-ZONA3','OLT5-N4BDR-ZONA3','OLT4-Z2-VENETUR','OLT2-R2-ZONA1-MGTA','OLT2-Z2-ATAMO','Hub VSol - Boca del Rio','Hub VSol - Boca de Pozo','Hub VSol - La Isleta','Nodo Villamar','Nodo Riomar','Nodo Casa Alta','Nodo Genoves','Nodo La sierra','Nodo Las Guevaras'];
 let atomic=localStorage.getItem(KEY+'_atomic')||'';
 let rows=[],vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=true,filtro='',selCorr=null,editCorr=null;
 $('cfgAtomic').value=atomic;
@@ -184,22 +235,39 @@ function consolidados(){
     h.sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
     const base=h.find(x=>x.tipoRegistro==='INICIO')||h[0],last=h[h.length-1],o={...base,...last,corr:c,n:h.length};
     const dup=h.filter(x=>x.tipoRegistro==='INICIO').length>1||new Set(h.map(x=>x.timestamp)).size!==h.length;
-    return {...o,dup};
-  }).sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+    const fechaFinal=last.estado==='FINALIZACION'?(last.timestamp||'').slice(0,10):'';
+    return {...o,dup,fechaFinal};
+  });
 }
 function pill(e){return e==='INICIO'?'ini':e==='ACTUALIZACION'?'act':e==='MONITOREO'?'mon':'fin'}
-function render(){
-  const q=$('q').value.toLowerCase();
-  const l=consolidados().filter(r=>(!filtro||r.estado===filtro)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
-  $('list').innerHTML=l.length?l.map(r=>`<div class="card ${r.estado==='FINALIZACION'?'ok':Date.now()-new Date(r.timestamp)<15000?'new':''}">
+function tarjeta(r){
+  return `<div class="card ${r.estado==='FINALIZACION'?'ok':Date.now()-new Date(r.timestamp)<15000?'new':''}">
     <div class="top"><span class="id">${r.id}</span><span><span class="pill ${pill(r.estado)}">${r.estado}</span> ${r.dup?'<span class="pill dup">REVISA ID</span>':''}</span></div>
     <div class="ttl">${r.tipoFalla}<br><span style="font-weight:400;color:#9FB3D1;font-size:12.5px">en ${r.olt}</span></div>
     <div class="meta">👤 ${r.analista||'—'} · 🎫 ${r.ticket||'—'} · 👥 ${r.usuarios||0}<br>⏱ ${r.tiempoAfectacion||'—'} · ${new Date(r.timestamp).toLocaleString('es-VE')} · ${r.n} registro(s)</div>
     <div class="acts"><button class="btn sm" onclick="abrirSheet('${r.corr}')">✏️ Actualizar</button><button class="btn sm wa" onclick="ticketDe('${r.corr}')">📱 Ticket</button></div>
-  </div>`).join(''):'<div class="empty">Sin eventos para mostrar.</div>';
+  </div>`;
+}
+function render(){
+  const q=$('q').value.toLowerCase();
+  const l=consolidados().filter(r=>(!filtro||r.estado===filtro)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
+  const activos=l.filter(r=>r.estado!=='FINALIZACION').sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+  const cerrados=l.filter(r=>r.estado==='FINALIZACION');
+  let html='';
+  if(activos.length)html+=`<div class="group-title">🔴 Eventos activos <span>${activos.length} · del más reciente al más antiguo</span></div><div class="cards">${activos.map(tarjeta).join('')}</div>`;
+  if(cerrados.length){
+    const g={};
+    cerrados.forEach(r=>{const f=r.fechaFinal||'Sin fecha de finalización';(g[f]=g[f]||[]).push(r)});
+    Object.keys(g).sort((a,b)=>b.localeCompare(a)).forEach(f=>{
+      const arr=g[f].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+      html+=`<details class="grp" open><summary>📅 ${f} — ${arr.length} evento(s) finalizado(s)</summary><div class="cards">${arr.map(tarjeta).join('')}</div></details>`;
+    });
+  }
+  if(!l.length)html='<div class="empty">Sin eventos para mostrar.</div>';
+  $('list').innerHTML=html;
 }
 function chip(el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');filtro=el.dataset.e;render()}
-function go(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('p'+n[0].toUpperCase()+n.slice(1)).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo(0,0)}
+function go(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('p'+n[0].toUpperCase()+n.slice(1)).classList.add('on');document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('on',x.dataset.go===n));window.scrollTo(0,0)}
 function toast(m){const t=$('toast');t.textContent=m;t.className='toast show';setTimeout(()=>t.className='toast',2800)}
 
 /* ============ TICKET ============ */
@@ -217,8 +285,15 @@ function ticket(r){
   const cierre=r.estado==='FINALIZACION'?'Se finaliza evento. Para su información.':'Se requiere su apoyo para gestionar las acciones necesarias para la atención de la incidencia reportada.';
   return (r.analista?r.analista+'\n':'')+`${saludo(r.horaAccion||r.hora)} estimados,\n\n${frase(r.estado)} ${r.tipoFalla} // ${r.olt}\n\nDatos asociados:\n\n${b}\n\n${cierre}`;
 }
-function llenarSelect(){const s=$('mSel'),v=s.value;s.innerHTML='<option value="">— Elegir evento —</option>'+consolidados().map(r=>`<option value="${r.corr}">${r.id} · ${r.tipoFalla}</option>`).join('');s.value=v;
-  const d=$('olts');d.innerHTML=Array.from(new Set(rows.map(r=>r.olt).filter(Boolean))).sort().map(o=>`<option value="${o.replace(/"/g,'&quot;')}">`).join('')}
+function llenarOlt(){
+  const s=$('nOltSel'),v=s.value;
+  const lista=Array.from(new Set([...OLT_BASE,...rows.map(r=>r.olt).filter(Boolean)])).sort();
+  s.innerHTML='<option value="">— Elegir equipo —</option>'+lista.map(o=>`<option value="${o.replace(/"/g,'&quot;')}">${o}</option>`).join('')+'<option value="__otro__">✍️ Otro (escribir)</option>';
+  s.value=v;
+}
+function oltOtro(){$('nOltOtro').style.display=$('nOltSel').value==='__otro__'?'block':'none';if($('nOltSel').value==='__otro__')$('nOltOtro').focus()}
+function equipoElegido(){return $('nOltSel').value==='__otro__'?$('nOltOtro').value.trim():$('nOltSel').value}
+function llenarSelect(){const s=$('mSel'),v=s.value;s.innerHTML='<option value="">— Elegir evento —</option>'+consolidados().map(r=>`<option value="${r.corr}">${r.id} · ${r.tipoFalla}</option>`).join('');s.value=v;llenarOlt()}
 function ticketDe(corr){const r=consolidados().find(x=>x.corr===corr);if(!r)return;selCorr=corr;$('mSel').value=corr;cargarTicket();go('ticket',document.getElementById('navTicket'));toast('🎫 Ticket listo')}
 function cargarTicket(){const r=consolidados().find(x=>x.corr===$('mSel').value);$('mPrev').textContent=r?ticket(r):'Selecciona un evento para ver el ticket listo para WhatsApp.'}
 function copiarTexto(txt){
@@ -239,14 +314,14 @@ async function nextId(){let m=0;rows.forEach(r=>{const p=r.id.split('-');if(p.le
   if(atomic){try{const res=await fetch(atomic+'?action=nuevoId&maxExisting='+m+'&t='+Date.now());const j=await res.json();if(j.id)return j.id}catch(e){}}
   return 'EV-I-'+String(m+1).padStart(7,'0')}
 async function registrar(){
-  if(!$('nOlt').value.trim()||!$('nObs').value.trim()){toast('⚠️ Falta equipo u observación');return}
+  if(!equipoElegido()||!$('nObs').value.trim()){toast('⚠️ Falta equipo u observación');return}
   const id=await nextId();
-  const d={id,estado:'INICIO',analista:$('nAna').value,fecha:new Date().toISOString().slice(0,10),hora:new Date().toTimeString().slice(0,5),horaAccion:'',tipoFalla:$('nTipo').value,olt:$('nOlt').value,tarjeta:'',pon:'',cajaNap:'',coordenadasNap:'',usuarios:$('nUsu').value,ticket:$('nTicket').value,tiempoAfectacion:'',observacion:$('nObs').value,acciones:'',timestamp:new Date().toISOString(),tipoRegistro:'INICIO'};
+  const d={id,estado:'INICIO',analista:$('nAna').value,fecha:new Date().toISOString().slice(0,10),hora:new Date().toTimeString().slice(0,5),horaAccion:'',tipoFalla:$('nTipo').value,olt:equipoElegido(),tarjeta:'',pon:'',cajaNap:'',coordenadasNap:'',usuarios:$('nUsu').value,ticket:$('nTicket').value,tiempoAfectacion:'',observacion:$('nObs').value,acciones:'',timestamp:new Date().toISOString(),tipoRegistro:'INICIO'};
   propios.add(key(d));await enviar(d);
   rows.push(norm(d));vistos.add(key(d));render();
   bandeja.unshift({id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);
   localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));actualizarBadge();renderAuto();
-  $('nOlt').value='';$('nObs').value='';$('nTicket').value='';$('nUsu').value='';
+  $('nOltSel').value='';$('nOltOtro').value='';$('nOltOtro').style.display='none';$('nObs').value='';$('nTicket').value='';$('nUsu').value='';
   toast('✅ '+id+' registrado');sync(true);go('ticket',document.getElementById('navTicket'));$('mSel').value='';$('mPrev').textContent=ticket(norm(d));
 }
 
@@ -271,7 +346,7 @@ async function guardarCambio(){
 async function enviar(d){try{await fetch(FEED,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)})}catch(e){}}
 
 /* ============ INIT ============ */
-renderAuto();actualizarBadge();sincronizar();setInterval(()=>sync(false),8000);
+renderAuto();actualizarBadge();llenarOlt();sincronizar();setInterval(()=>sync(false),8000);
 function sincronizar(){sync(true)}
 </script>
 </body>
