@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='9';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='10';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -163,24 +163,24 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
 
     <div class="page" id="pNew">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 18px">
-      <div><label>ID EVENTO</label><input id="idEvento" readonly placeholder="Se generar? al guardar..." style="color:var(--cyan-wave);font-weight:700"></div>
+      <div><label>ID EVENTO</label><input id="idEvento" readonly placeholder="Se generará al guardar..." style="color:var(--cyan-wave);font-weight:700"></div>
       <div><label>ESTADO DEL EVENTO <span style="color:#f87171">*</span></label><select id="estado" onchange="cambiarEstado()"><option value="">-- Seleccionar --</option><option>INICIO</option><option>ACTUALIZACION</option><option>FINALIZACION</option></select></div>
-      <div style="grid-column:1/-1"><label>ANALISTA <small>(opcional)</small></label><select id="nAna"><option value="">-- Seleccionar Analista --</option><option>David Moro</option><option>Yunay Carre?o</option><option>Ver?nica Cardona</option><option>Adaylouise Marin</option><option>Juan Valerio</option><option>Andr?s Rodr?guez</option><option>Oscar Ram?rez</option><option>Kailyn Carri?n</option><option>Leonardo Hern?ndez</option><option>Moises G?mez</option><option>Valentina Noriega</option><option>Wuilmer Pulgar</option><option>Luc?a Silva</option><option>Diego Indriago</option><option>S/A</option></select></div>
+      <div style="grid-column:1/-1"><label>ANALISTA <small>(opcional)</small></label><select id="nAna"><option value="">-- Seleccionar Analista --</option><option>David Moro</option><option>Yunay Carreño</option><option>Verónica Cardona</option><option>Adaylouise Marin</option><option>Juan Valerio</option><option>Andrés Rodríguez</option><option>Oscar Ramírez</option><option>Kailyn Carrión</option><option>Leonardo Hernández</option><option>Moises Gómez</option><option>Valentina Noriega</option><option>Wuilmer Pulgar</option><option>Lucía Silva</option><option>Diego Indriago</option><option>S/A</option></select></div>
       <div><label>FECHA DE INICIO <span style="color:#f87171">*</span></label><input type="date" id="fecha" required></div>
       <div><label>HORA DE INICIO <span style="color:#f87171">*</span></label><input type="time" id="hora" required></div>
       <div id="dAcc" style="display:none;grid-column:1/-1;background:rgba(0,229,255,.06);padding:12px;border-radius:10px;border:1px dashed var(--border-subtle)">
-        <label>HORA DE REGISTRO DE LA ACCI?N</label><input type="time" id="horaAcc" onchange="calcularTiempo()">
-        <label>TIEMPO DE AFECTACI?N (calculado)</label><input id="tiempoAfectacion" readonly>
+        <label>HORA DE REGISTRO DE LA ACCIÓN</label><input type="time" id="horaAcc" onchange="calcularTiempo()">
+        <label>TIEMPO DE AFECTACIÓN (calculado)</label><input id="tiempoAfectacion" readonly>
       </div>
-      <div><label>TIPO DE FALLA <span style="color:#f87171">*</span></label><select id="cat" required><option value="">-- Seleccionar --</option><option>Falla el?ctrica en el HUB</option><option>Falla de energ?a en sectorial (RF)</option><option>Mtto. de Red ?ptica</option><option>Aver?a de Red</option><option>Problemas en NAP</option><option>Afectaci?n OLT</option><option>LOS Parcial-OLT</option><option>LOS Total-OLT</option></select></div>
-      <div><label>ORIGEN DE LA FALLA</label><input id="origen" placeholder="Ej: Corte Corpoelec Santiago Mari?o"></div>
+      <div><label>TIPO DE FALLA <span style="color:#f87171">*</span></label><select id="cat" required><option value="">-- Seleccionar --</option><option>Falla eléctrica en el HUB</option><option>Falla de energía en sectorial (RF)</option><option>Mtto. de Red ?ptica</option><option>Avería de Red</option><option>Problemas en NAP</option><option>Afectación OLT</option><option>LOS Parcial-OLT</option><option>LOS Total-OLT</option></select></div>
+      <div><label>ORIGEN DE LA FALLA</label><input id="origen" placeholder="Ej: Corte Corpoelec Santiago Mariño"></div>
       <div style="grid-column:1/-1"><label>HUB / OLT <span style="color:#f87171">*</span> <small>(puedes seleccionar varios)</small></label>
         <div class="ms" id="msOlt">
           <div class="ms-trigger" onclick="toggleMs(event)"><div class="ms-chips" id="msChips"><span class="ms-ph">-- Seleccionar OLT/HUB --</span></div><span class="ms-arrow">?</span></div>
-          <div class="ms-panel"><input class="ms-search" placeholder="?? Buscar..." onclick="event.stopPropagation()" oninput="filtrarMs(this.value)"><div id="msOpts"></div></div>
+          <div class="ms-panel"><input class="ms-search" placeholder="Buscar..." onclick="event.stopPropagation()" oninput="filtrarMs(this.value)"><div id="msOpts"></div></div>
         </div>
         <input id="nOltOtro" style="display:none;margin-top:8px" placeholder="Escribir otro equipo...">
-        <button class="btn ghost" style="margin-top:8px" onclick="toggleOtro()">?? Otro equipo</button>
+        <button class="btn ghost" style="margin-top:8px" onclick="toggleOtro()">✍️ Otro equipo</button>
       </div>
       <div><label>Tarjeta</label><input id="tarjeta" placeholder="Ej: 1"></div>
       <div><label>Pon</label><input id="pon" placeholder="Ej: 5"></div>
@@ -188,15 +188,15 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
       <div><label>Coordenadas de NAP/AFT</label><input id="coord" placeholder="Ej: 10.9983, -63.8030"></div>
       <div><label>USUARIOS ASOCIADOS <small>(opcional)</small></label><input type="number" id="usu" placeholder="Ej: 32"></div>
       <div><label>TICKET <small>(opcional)</small></label><input id="ticket" placeholder="Ej: TK-2026-0042"></div>
-      <div style="grid-column:1/-1"><label>OBSERVACI?N <span style="color:#f87171">*</span></label><textarea id="obs" required placeholder="Detalles del evento, acciones realizadas, etc."></textarea></div>
-      <div id="dAcciones" style="display:none;grid-column:1/-1"><label>ACCIONES IMPLEMENTADAS (Opcional)</label><textarea id="acciones" placeholder="Ej: Se reinici? el equipo, se cambiaron fusibles..."></textarea></div>
+      <div style="grid-column:1/-1"><label>OBSERVACIÓN <span style="color:#f87171">*</span></label><textarea id="obs" required placeholder="Detalles del evento, acciones realizadas, etc."></textarea></div>
+      <div id="dAcciones" style="display:none;grid-column:1/-1"><label>ACCIONES IMPLEMENTADAS (Opcional)</label><textarea id="acciones" placeholder="Ej: Se reinició el equipo, se cambiaron fusibles..."></textarea></div>
     </div>
-    <button class="btn wa big" onclick="registrar()">? REGISTRAR EVENTO</button>
+    <button class="btn wa big" onclick="registrar()">✅ REGISTRAR EVENTO</button>
     <details>
-      <summary>?? Opcional: URL del registro e IDs at?micos</summary>
+      <summary>⚙️ Opcional: URL del registro e IDs atómicos</summary>
       <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-top:8px">Cambia el Drive sin volver a publicar:</p>
       <input id="cfgFeed" placeholder="https://script.google.com/macros/s/.../exec">
-      <input id="cfgAtomic" style="margin-top:8px" placeholder="URL para IDs at?micos (opcional)">
+      <input id="cfgAtomic" style="margin-top:8px" placeholder="URL para IDs atómicos (opcional)">
       <button class="btn ghost" style="margin-top:8px;width:100%" onclick="guardarCfg()">Guardar</button>
     </details>
   </div>
@@ -342,7 +342,7 @@ function ticket(r){
 }
 const OLT_GROUPS={
 'HUBS':['HUB-PUNTA-DE-PIEDRAS','HUB-VISTA-HERMOSA-CORPOELEC','HUB-CARUPANO','HUB-PUNTA-DE-PIEDRA-CORPOELEC','HUB-VILLA-ROSA-CORPOELEC','HUB-CARUPANO-CORPOELEC','HUB-VILLA-ROSA','HUB-ATAMO-CORPOELEC','HUB-ATAMO-ARISMENDI','5261-HUB-VISTA-HERMOSA','HUB-BLUESKY'],
-'OLT HUAWEI':['202 - OLT-HUAWEI-CARUPANO(Wavered)','207 - OLT-HUAWEI-MARI?O-BLUESKY(Wave)','208 - OLT-HUAWEI-ANTOLIN-VISTA-HERMOSA(Wave)','233 - OLT-HUAWEI-MGTA-ARISMENDI(Wave)','257 - OLT-HUAWEI-GARCIA-VILLAROSA(Wave)','267 - OLT-HUAWEI-MARI?O-BLUESKY-II(Wave)','270 - OLT-HUAWEI-MARGARITA-TUBORES(W','271 - OLT-HUAWEI-CARUPANO-II Wave'],
+'OLT HUAWEI':['202 - OLT-HUAWEI-CARUPANO(Wavered)','207 - OLT-HUAWEI-MARIÑO-BLUESKY(Wave)','208 - OLT-HUAWEI-ANTOLIN-VISTA-HERMOSA(Wave)','233 - OLT-HUAWEI-MGTA-ARISMENDI(Wave)','257 - OLT-HUAWEI-GARCIA-VILLAROSA(Wave)','267 - OLT-HUAWEI-MARIÑO-BLUESKY-II(Wave)','270 - OLT-HUAWEI-MARGARITA-TUBORES(W','271 - OLT-HUAWEI-CARUPANO-II Wave'],
 'OLT ZONAS':['OLT3-N4BDR-ZONA3','OLT4-Z2-VENETUR','OLT6-ZONA1','OLT1-N5BDPZ-ZONA3','OLT2-N5BDPZ-ZONA3','OLT1-R3-ZONA1','OLT2-R3-ZONA1','OLT5-N4BDR-ZONA3','OLT2-R2-ZONA1-MGTA','OLT1-N9-R1-ZONA3-MGTA','OLT4-N4BDR-ZONA3'],
 'HUB VSOL':['Hub VSol - Boca del Rio','Hub VSol - Boca de Pozo','Hub VSol - La Isleta'],
 'SERVICIOS DE ANTENA':['Nodo Villamar','Nodo Spartasuits','Nodo Riomar','Nodo Espartacus','Nodo Casa Alta','Nodo Genoves','Nodo Pinamar','Nodo Garden','Nodo La sierra','Nodo Las Guevaras','Nodo Venetur','Nodo Las Olas','Nodo Lomas del Encanto','Nodo Alaqua']};
@@ -361,17 +361,19 @@ function quitarOlts(el){const v=el.parentElement.getAttribute('title');const cb=
 function toggleOtro(){const el=$('nOltOtro');el.style.display=el.style.display==='none'?'block':'none';if(el.style.display==='block')el.focus()}
 function getOlts(){const v=Array.from(document.querySelectorAll('#msOpts input:checked')).map(function(c){return c.value}),o=$('nOltOtro').value.trim();return v.concat(o?[o]:[]).join(' / ')}
 function cambiarEstado(){const e=$('estado').value,ini=!e||e==='INICIO';$('dAcc').style.display=ini?'none':'block';$('dAcciones').style.display=ini?'none':'block';
-  if(ini){$('idEvento').value='';$('idEvento').placeholder='Se generar? al guardar...';$('horaAcc').value='';$('tiempoAfectacion').value=''}
+  if(ini){$('idEvento').value='';$('idEvento').placeholder='Se generará al guardar...';$('horaAcc').value='';$('tiempoAfectacion').value=''}
   else{$('idEvento').value='';$('idEvento').placeholder='Ej: EV-I-0000001';$('horaAcc').value=new Date().toTimeString().slice(0,5);calcularTiempo()}}
 function calcularTiempo(){const f=$('fecha').value,h=$('hora').value,ha=$('horaAcc').value;if(!f||!h||!ha)return;
   let d=new Date(f+'T'+ha+':00')-new Date(f+'T'+h+':00');if(d<0)d+=86400000;
   const m=Math.floor(d/60000),hh=Math.floor(m/60),mm=m%60;$('tiempoAfectacion').value=(hh?hh+' hora(s) ':'')+(mm?mm+' minuto(s)':'')}
 function nextCorrelativo(){let m=0;rows.forEach(function(r){const p=r.id.split('-');if(p.length===3){const n=parseInt(p[2],10);if(!isNaN(n)&&n>m)m=n}});return String(m+1).padStart(7,'0')}
+function guardarCfg(){FEED=$('cfgFeed').value.trim()||DEFAULT_FEED;localStorage.setItem(KEY+'_feed',FEED);atomic=$('cfgAtomic').value.trim();localStorage.setItem(KEY+'_atomic',atomic);toast('✅ Configuración guardada');sincronizar()}
+function llenarFechaHora(){const d=new Date();$('fecha').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('hora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 async function registrar(){
   const est=$('estado').value;
-  if(!est){toast('?? Selecciona el estado del evento');return}
+  if(!est){toast('⚠️ Selecciona el estado del evento');return}
   const olt=getOlts();
-  if(!olt||!$('obs').value.trim()){toast('?? Selecciona HUB/OLT y escribe la observaci?n');return}
+  if(!olt||!$('obs').value.trim()){toast('⚠️ Selecciona HUB/OLT y escribe la observación');return}
   let id=$('idEvento').value.trim(),corr;
   if(est==='INICIO'||!id){corr=nextCorrelativo();id='EV-I-'+corr}
   else{const p=id.split('-');corr=p.length===3?p[2]:nextCorrelativo();id='EV-'+(est==='FINALIZACION'?'F':'A')+'-'+corr;
@@ -382,7 +384,7 @@ async function registrar(){
   propios.add(key(d));await enviar(d);
   rows.push(norm(d));vistos.add(key(d));render();
   bandeja.unshift({id:id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));renderAuto();
-  $('idEvento').value='';$('obs').value='';$('acciones').value='';$('ticket').value='';$('horaAcc').value='';$('tiempoAfectacion').value='';
+  $('idEvento').value='';$('obs').value='';$('acciones').value='';$('ticket').value='';$('horaAcc').value='';$('tiempoAfectacion').value='';llenarFechaHora();
   document.querySelectorAll('#msOpts input').forEach(function(c){c.checked=false});actualizarChips();$('nOltOtro').value='';cambiarEstado();
   toast('? '+id+' registrado');sincronizar();go('ticket',document.querySelector('[data-go=ticket]'));$('mSel').value='';$('mPrev').textContent=ticket(norm(d));
 }
@@ -406,7 +408,7 @@ async function guardarCambio(){
 async function enviar(d){try{await fetch(FEED,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)})}catch(e){}}
 
 /* ===== INIT ===== */
-renderAuto();render();llenarSelect();cambiarEstado();sincronizar();setInterval(()=>sync(false),8000);
+renderAuto();render();llenarSelect();llenarFechaHora();cambiarEstado();sincronizar();setInterval(()=>sync(false),8000);
 </script>
 </body>
 </html>
