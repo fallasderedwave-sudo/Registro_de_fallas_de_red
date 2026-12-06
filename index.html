@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='14';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='15';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -64,8 +64,10 @@ body{background:radial-gradient(circle at top right,#0e224d 0%,var(--bg-main) 55
 .card-node{font-size:13px;color:#cbd5e1;margin-bottom:12px}
 .card-meta{font-size:12px;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .meta-row{display:flex;align-items:center;gap:6px;line-height:1.45}
-.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn-action{padding:8px 12px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;font-family:inherit}
+.card-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn-action{padding:8px 6px;border-radius:10px;font-size:11.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;transition:all .2s;font-family:inherit}
+.btn-final{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.5);color:#34d399}
+.btn-final:hover{background:var(--status-finalizacion);color:#04291b;box-shadow:0 0 12px rgba(16,185,129,.4)}
 .btn-update{background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.45);color:var(--cyan-wave)}
 .btn-update:hover{background:var(--cyan-wave);color:#040914;box-shadow:0 0 12px rgba(0,229,255,.4)}
 .btn-ticket{background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.45);color:#f472b6}
@@ -288,7 +290,7 @@ function tarjeta(r){
         <div class="meta-row">⏱ ${r.tiempoAfectacion||'—'} · ${new Date(r.timestamp).toLocaleString('es-VE')} · ${r.n} registro(s)</div>
       </div>
     </div>
-    <div class="card-actions"><button class="btn-action btn-update" onclick="abrirSheet('${r.corr}')">✏️ Actualizar</button><button class="btn-action btn-ticket" onclick="ticketDe('${r.corr}')">🎫 Ticket</button></div>
+    <div class="card-actions"><button class="btn-action btn-update" onclick="abrirSheet('${r.corr}')">✏️ Actualizar</button>${r.estado!=='FINALIZACION'?'<button class="btn-action btn-final" onclick="abrirFinalizar(\''+r.corr+'\')">✅ Finalizar</button>':''}<button class="btn-action btn-ticket" onclick="ticketDe('${r.corr}')">🎫 Ticket</button></div>
   </div>`;
 }
 function render(){
@@ -398,6 +400,7 @@ async function registrar(){
   document.querySelectorAll('#msOpts input').forEach(function(c){c.checked=false});actualizarChips();$('nOltOtro').value='';cambiarEstado();
   toast('? '+id+' registrado');sincronizar();go('ticket',document.querySelector('[data-go=ticket]'));$('mSel').value='';$('mPrev').textContent=ticket(norm(d));
 }
+function abrirFinalizar(corr){abrirSheet(corr);$('sEstado').value='FINALIZACION'}
 function abrirSheet(corr){const r=consolidados().find(x=>x.corr===corr);if(!r)return;editCorr=corr;
   $('sTitle').textContent='Actualizar '+r.id;$('sBase').textContent=r.tipoFalla+' en '+r.olt+' · '+r.estado+' · inicio '+r.fecha+' '+r.hora;
   $('sEstado').value='ACTUALIZACION';$('sObs').value='';$('sAcc').value='';$('sheet').classList.add('show')}
