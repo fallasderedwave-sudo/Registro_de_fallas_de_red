@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='10';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='11';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -172,7 +172,7 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
         <label>HORA DE REGISTRO DE LA ACCIÓN</label><input type="time" id="horaAcc" onchange="calcularTiempo()">
         <label>TIEMPO DE AFECTACIÓN (calculado)</label><input id="tiempoAfectacion" readonly>
       </div>
-      <div><label>TIPO DE FALLA <span style="color:#f87171">*</span></label><select id="cat" required><option value="">-- Seleccionar --</option><option>Falla eléctrica en el HUB</option><option>Falla de energía en sectorial (RF)</option><option>Mtto. de Red ?ptica</option><option>Avería de Red</option><option>Problemas en NAP</option><option>Afectación OLT</option><option>LOS Parcial-OLT</option><option>LOS Total-OLT</option></select></div>
+      <div><label>TIPO DE FALLA <span style="color:#f87171">*</span></label><select id="cat" required><option value="">-- Seleccionar --</option><option>Falla eléctrica en el HUB</option><option>Falla de energía en sectorial (RF)</option><option>Mtto. de Red óptica</option><option>Avería de Red</option><option>Problemas en NAP</option><option>Afectación OLT</option><option>LOS Parcial-OLT</option><option>LOS Total-OLT</option></select></div>
       <div><label>ORIGEN DE LA FALLA</label><input id="origen" placeholder="Ej: Corte Corpoelec Santiago Mariño"></div>
       <div style="grid-column:1/-1"><label>HUB / OLT <span style="color:#f87171">*</span> <small>(puedes seleccionar varios)</small></label>
         <div class="ms" id="msOlt">
