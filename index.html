@@ -137,7 +137,7 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
 <!-- ================= REGISTRAR ================= -->
 <div class="page" id="pNew">
   <label>Analista</label>
-  <select id="nAna"><option>David Moro</option><option>Yunay Carreño</option><option>Verónica Cardona</option><option>Adaylouise Marin</option><option>Juan Valerio</option><option>Andrés Rodríguez</option><option>Oscar Ramírez</option><option>Kailyn Carrión</option><option>Leonardo Hernández</option><option>Moises Gómez</option><option>Valentina Noriega</option><option>Wuilmer Pulgar</option><option>Lucía Silva</option><option>Diego Indriago</option></select>
+  <select id="nAna"><option>David Moro</option><option>Yunay Carreño</option><option>Verónica Cardona</option><option>Adaylouise Marin</option><option>Juan Valerio</option><option>Andrés Rodríguez</option><option>Oscar Ramírez</option><option>Kailyn Carrión</option><option>Leonardo Hernández</option><option>Moises Gómez</option><option>Valentina Noriega</option><option>Wuilmer Pulgar</option><option>Lucía Silva</option><option>Diego Indriago</option><option>S/A</option></select>
   <label>Tipo de falla</label>
   <select id="nTipo"><option>Falla eléctrica en el HUB</option><option>Falla de energía en sectorial (RF)</option><option>Mtto. de Red óptica</option><option>Avería de Red</option><option>Problemas en NAP</option><option>Afectación OLT</option><option>LOS Parcial-OLT</option><option>LOS Total-OLT</option></select>
   <label>HUB / OLT / Nodo</label>
@@ -200,7 +200,8 @@ const KEY='nocMovil';
 const $=id=>document.getElementById(id);
 const OLT_BASE=['HUB-PUNTA-DE-PIEDRAS','HUB-VISTA-HERMOSA-CORPOELEC','HUB-CARUPANO','HUB-VILLA-ROSA-CORPOELEC','HUB-CARUPANO-CORPOELEC','HUB-VILLA-ROSA','HUB-ATAMO-CORPOELEC','HUB-ATAMO-ARISMENDI','HUB-BLUESKY','202 - OLT-HUAWEI-CARUPANO(Wavered)','207 - OLT-HUAWEI-MARIÑO-BLUESKY(Wave)','208 - OLT-HUAWEI-ANTOLIN-VISTA-HERMOSA(Wave)','233 - OLT-HUAWEI-MGTA-ARISMENDI(Wave)','257 - OLT-HUAWEI-GARCIA-VILLAROSA(Wave)','267 - OLT-HUAWEI-MARIÑO-BLUESKY-II(Wave)','270 - OLT-HUAWEI-MARGARITA-TUBORES(W','271 - OLT-HUAWEI-CARUPANO-II Wave','OLT1-N5BDPZ-ZONA3','OLT2-N5BDPZ-ZONA3','OLT1-N9-R1-ZONA3-MGTA','OLT6-ZONA1','OLT1-R3-ZONA1','OLT2-R3-ZONA1','OLT3-N4BDR-ZONA3','OLT4-N4BDR-ZONA3','OLT5-N4BDR-ZONA3','OLT4-Z2-VENETUR','OLT2-R2-ZONA1-MGTA','OLT2-Z2-ATAMO','Hub VSol - Boca del Rio','Hub VSol - Boca de Pozo','Hub VSol - La Isleta','Nodo Villamar','Nodo Riomar','Nodo Casa Alta','Nodo Genoves','Nodo La sierra','Nodo Las Guevaras'];
 let atomic=localStorage.getItem(KEY+'_atomic')||'';
-let rows=[],vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=true,filtro='',selCorr=null,editCorr=null;
+let rows=[],vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=true,filtro='',selCorr=null,editCorr=null,cerradosCol=new Set(),lastSig='';
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('grp')){if(d.open)cerradosCol.delete(d.dataset.fecha);else cerradosCol.add(d.dataset.fecha)}},true);
 $('cfgAtomic').value=atomic;
 
 /* ============ SINCRONIZACIÓN ============ */
@@ -225,7 +226,9 @@ async function sync(manual){
       $('banner').innerHTML='🆕 <b>'+nuevos.length+' evento(s) nuevo(s)</b> del equipo. Último: <b>'+n.id+'</b> · '+n.tipoFalla+' en '+n.olt+'. <button class="btn sm wa" onclick="go(\'ticket\',document.getElementById(\'navTicket\'))">Ver ticket</button>';
       toast('🆕 '+n.id+' · ticket generado');actualizarBadge();renderAuto();
     }
-    render();llenarSelect();
+    const sig=rows.length+'|'+(rows.length?rows[rows.length-1].timestamp:'');
+    if(sig!==lastSig){lastSig=sig;render()}
+    llenarSelect();
   }catch(e){$('live').className='live off';$('liveTxt').textContent='SIN CONEXIÓN';if(manual)toast('⚠️ No se pudo conectar')}
 }
 function consolidados(){
@@ -260,7 +263,7 @@ function render(){
     cerrados.forEach(r=>{const f=r.fechaFinal||'Sin fecha de finalización';(g[f]=g[f]||[]).push(r)});
     Object.keys(g).sort((a,b)=>b.localeCompare(a)).forEach(f=>{
       const arr=g[f].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
-      html+=`<details class="grp" open><summary>📅 ${f} — ${arr.length} evento(s) finalizado(s)</summary><div class="cards">${arr.map(tarjeta).join('')}</div></details>`;
+      html+=`<details class="grp" data-fecha="${f}" ${cerradosCol.has(f)?'':'open'}><summary>📅 ${f} — ${arr.length} evento(s) finalizado(s)</summary><div class="cards">${arr.map(tarjeta).join('')}</div></details>`;
     });
   }
   if(!l.length)html='<div class="empty">Sin eventos para mostrar.</div>';
