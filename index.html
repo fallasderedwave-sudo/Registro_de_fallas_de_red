@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='17';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='18';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -224,7 +224,7 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
       <div><label>ANALISTA</label><input id="cAna" placeholder="David Moro"></div>
       <div style="grid-column:1/-1"><label>PROVEEDOR DE SERVICIOS (ENLACE)</label><textarea id="cProv" style="min-height:70px" placeholder="Sin novedades."></textarea></div>
       <div style="grid-column:1/-1"><label>AVERÍAS Y/O FALLAS DE RED - ANTENAS</label><textarea id="cAnt" style="min-height:70px" placeholder="Sin novedades."></textarea></div>
-      <div style="grid-column:1/-1"><label>EVENTOS DEL TURNO <small>(marcar los que se incluyen)</small></label><div class="ev-list" id="cList"></div></div>
+      <div style="grid-column:1/-1"><label>EVENTOS ACTIVOS / PENDIENTES POR FINALIZAR <small>(marcar los que se incluyen)</small></label><div class="ev-list" id="cList"></div></div>
       <div style="grid-column:1/-1"><label>ADICIONAL</label><textarea id="cAdd" style="min-height:70px"></textarea></div>
     </div>
     <label style="margin-top:18px">VISTA PREVIA DEL REPORTE</label>
@@ -429,23 +429,20 @@ function prepCierre(){
   $('cFecha').value=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
   $('cHora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
   $('cAna').value=$('nAna').value||'';
-  const hoy=new Date().toISOString().slice(0,10),ayer=new Date(Date.now()-86400000).toISOString().slice(0,10);
-  const evs=consolidados();
+  const evs=consolidados().filter(function(r){return r.estado!=='FINALIZACION'});
   $('cList').innerHTML=evs.map(function(r){
-    const sel=r.estado!=='FINALIZACION'||r.fechaFinal===hoy||r.fechaFinal===ayer;
-    return '<label class="ev-item"><input type="checkbox" value="'+r.corr+'" '+(sel?'checked':'')+' onchange="genCierre()"><span><b>'+r.id+'</b> · '+r.estado+' · '+r.tipoFalla+' en '+r.olt+'</span></label>';
-  }).join('')||'<div class="empty">Sin eventos registrados.</div>';
+    return '<label class="ev-item"><input type="checkbox" value="'+r.corr+'" checked onchange="genCierre()"><span><b>'+r.id+'</b> · '+r.estado+' · '+r.tipoFalla+' en '+r.olt+'</span></label>';
+  }).join('')||'<div class="empty">No hay eventos activos pendientes por finalizar.</div>';
   genCierre();
 }
 function genCierre(){
   const ids=Array.from(document.querySelectorAll('#cList input:checked')).map(function(x){return x.value});
   const evs=consolidados().filter(function(r){return ids.indexOf(r.corr)>=0});
-  const pend=evs.filter(function(r){return r.estado!=='FINALIZACION'}),fin=evs.filter(function(r){return r.estado==='FINALIZACION'});
+  const pend=evs.filter(function(r){return r.estado!=='FINALIZACION'});
   let t='*REPORTE DE CIERRE DE JORNADA*\n*Turno:* '+$('cTurno').value+'\n*Fecha:* '+$('cFecha').value+'\n*Hora:* '+$('cHora').value+'\n\n';
   t+='*PROVEEDOR DE SERVICIOS (ENLACE)*\n'+($('cProv').value.trim()||'Sin novedades.')+'\n\n';
   t+='*AVERÍAS Y/O FALLAS DE RED - ANTENAS*\n'+($('cAnt').value.trim()||'Sin novedades.')+'\n\n';
-  t+='*EVENTOS PENDIENTES:*\n'+(pend.length?pend.map(function(r){return '*'+r.tipoFalla+' en '+r.olt+'*\n🔹 ID EVENTO: '+r.id+'\n🔹 Ticket: '+(r.ticket||'—')+'\n🔹 Usuarios: '+(r.usuarios||0)+'\n🔹 Estatus: '+r.status+'\n🔹 T. Afectación: '+(r.tiempoAfectacion||'—')}).join('\n\n'):'Sin eventos pendientes.')+'\n\n';
-  t+='*LISTA DE EVENTOS FINALIZADOS EN EL TURNO:*\n'+(fin.length?fin.map(function(r){return '*'+r.tipoFalla+' en '+r.olt+'*\n🔹 ID EVENTO: '+r.id+'\n🔹 Ticket: '+(r.ticket||'—')+'\n🔹 Tiempo: '+(r.tiempoAfectacion||'—')}).join('\n\n'):'Sin eventos finalizados seleccionados.');
+  t+='*EVENTOS ACTIVOS / PENDIENTES POR FINALIZAR:*\n'+(pend.length?pend.map(function(r){return '*'+r.tipoFalla+' en '+r.olt+'*\n🔹 ID EVENTO: '+r.id+'\n🔹 Ticket: '+(r.ticket||'—')+'\n🔹 Usuarios: '+(r.usuarios||0)+'\n🔹 Estatus: '+r.status+'\n🔹 T. Afectación: '+(r.tiempoAfectacion||'—')}).join('\n\n'):'Sin eventos activos pendientes por finalizar.');
   if($('cAdd').value.trim())t+='\n\n*Adicional:* '+$('cAdd').value.trim();
   $('cPrev').textContent=t.trim();
 }
