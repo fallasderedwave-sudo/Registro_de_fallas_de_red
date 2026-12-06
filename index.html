@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='12';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='13';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -176,7 +176,7 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
       <div><label>ORIGEN DE LA FALLA</label><input id="origen" placeholder="Ej: Corte Corpoelec Santiago Mariño"></div>
       <div style="grid-column:1/-1"><label>HUB / OLT <span style="color:#f87171">*</span> <small>(puedes seleccionar varios)</small></label>
         <div class="ms" id="msOlt">
-          <div class="ms-trigger" onclick="toggleMs(event)"><div class="ms-chips" id="msChips"><span class="ms-ph">-- Seleccionar OLT/HUB --</span></div><span class="ms-arrow">?</span></div>
+          <div class="ms-trigger" onclick="toggleMs(event)"><div class="ms-chips" id="msChips"><span class="ms-ph">-- Seleccionar OLT/HUB --</span></div><span class="ms-arrow">▾</span></div>
           <div class="ms-panel"><input class="ms-search" placeholder="Buscar..." onclick="event.stopPropagation()" oninput="filtrarMs(this.value)"><div id="msOpts"></div></div>
         </div>
         <input id="nOltOtro" style="display:none;margin-top:8px" placeholder="Escribir otro equipo...">
@@ -356,7 +356,7 @@ function llenarOlt(){
 function toggleMs(e){if(e)e.stopPropagation();$('msOlt').classList.toggle('open')}
 document.addEventListener('click',function(e){const m=$('msOlt');if(m&&!m.contains(e.target))m.classList.remove('open')});
 function filtrarMs(t){const q=t.toLowerCase().trim();document.querySelectorAll('#msOpts .ms-opt').forEach(function(o){o.classList.toggle('hide',q!==''&&(o.dataset.txt||'').indexOf(q)<0)});document.querySelectorAll('#msOpts .ms-group').forEach(function(g){let n=g.nextElementSibling,vis=0;while(n&&!n.classList.contains('ms-group')){if(n.classList.contains('ms-opt')&&!n.classList.contains('hide'))vis++;n=n.nextElementSibling}g.style.display=vis?'':'none'})}
-function actualizarChips(){const vals=Array.from(document.querySelectorAll('#msOpts input:checked')).map(function(c){return c.value});$('msChips').innerHTML=vals.length?vals.map(function(v){return '<span class="ms-chip" title="'+v+'"><span>'+v+'</span><b onclick="quitarOlts(this)">?</b></span>'}).join(''):'<span class="ms-ph">-- Seleccionar OLT/HUB --</span>'}
+function actualizarChips(){const vals=Array.from(document.querySelectorAll('#msOpts input:checked')).map(function(c){return c.value});$('msChips').innerHTML=vals.length?vals.map(function(v){return '<span class="ms-chip" title="'+v+'"><span>'+v+'</span><b onclick="quitarOlts(this)">✕</b></span>'}).join(''):'<span class="ms-ph">-- Seleccionar OLT/HUB --</span>'}
 function quitarOlts(el){const v=el.parentElement.getAttribute('title');const cb=Array.from(document.querySelectorAll('#msOpts input')).find(function(c){return c.value===v});if(cb){cb.checked=false;actualizarChips()}}
 function toggleOtro(){const el=$('nOltOtro');el.style.display=el.style.display==='none'?'block':'none';if(el.style.display==='block')el.focus()}
 function getOlts(){const v=Array.from(document.querySelectorAll('#msOpts input:checked')).map(function(c){return c.value}),o=$('nOltOtro').value.trim();return v.concat(o?[o]:[]).join(' / ')}
@@ -367,6 +367,7 @@ function calcularTiempo(){const f=$('fecha').value,h=$('hora').value,ha=$('horaA
   let d=new Date(f+'T'+ha+':00')-new Date(f+'T'+h+':00');if(d<0)d+=86400000;
   const m=Math.floor(d/60000),hh=Math.floor(m/60),mm=m%60;$('tiempoAfectacion').value=(hh?hh+' hora(s) ':'')+(mm?mm+' minuto(s)':'')}
 function nextCorrelativo(){let m=0;rows.forEach(function(r){const p=r.id.split('-');if(p.length===3){const n=parseInt(p[2],10);if(!isNaN(n)&&n>m)m=n}});return String(m+1).padStart(7,'0')}
+function llenarSelect(){const s=$('mSel'),v=s.value;s.innerHTML='<option value="">— Elegir evento —</option>'+consolidados().map(function(r){return '<option value="'+r.corr+'">'+r.id+' · '+r.tipoFalla+'</option>'}).join('');s.value=v;llenarOlt()}
 function guardarCfg(){FEED=$('cfgFeed').value.trim()||DEFAULT_FEED;localStorage.setItem(KEY+'_feed',FEED);atomic=$('cfgAtomic').value.trim();localStorage.setItem(KEY+'_atomic',atomic);toast('✅ Configuración guardada');sincronizar()}
 function llenarFechaHora(){const d=new Date();$('fecha').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('hora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 async function registrar(){
