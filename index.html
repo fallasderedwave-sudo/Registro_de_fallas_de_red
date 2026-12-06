@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F1B36">
 <title>NOC MÓVIL · WAVE</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>(function(){var V='7';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(1100px 520px at 85% -8%,rgba(37,99,235,.18),transparent 60%),radial-gradient(900px 480px at -12% 100%,rgba(14,165,233,.12),transparent 60%),#0A1122;color:#E6EDF7;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
@@ -33,9 +37,9 @@ label{display:block;font-size:12px;font-weight:700;color:#9FB3D1;margin:12px 0 5
 .chip:nth-child(2) i{background:#F59E0B}.chip:nth-child(3) i{background:#38BDF8}.chip:nth-child(4) i{background:#C084FC}.chip:nth-child(5) i{background:#22C55E}
 .chip:hover{border-color:#3B82F6;box-shadow:0 0 14px rgba(59,130,246,.25)}
 .chip.on{background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border-color:#60A5FA;box-shadow:0 0 16px rgba(37,99,235,.4)}
-.card{background:linear-gradient(180deg,rgba(17,28,49,.96),rgba(10,18,34,.96));border:1px solid rgba(56,189,248,.42);border-left:4px solid #38BDF8;border-radius:12px;padding:13px;margin-bottom:10px;box-shadow:0 0 0 1px rgba(56,189,248,.06),0 0 18px rgba(56,189,248,.10),inset 0 1px 0 rgba(255,255,255,.03);transition:.2s}
-.card:hover{box-shadow:0 0 0 1px rgba(56,189,248,.25),0 0 26px rgba(56,189,248,.22);transform:translateY(-1px)}
-.card.warn{border-left-color:#FBBF24}.card.ok{border-color:rgba(34,197,94,.42);border-left-color:#22C55E;box-shadow:0 0 0 1px rgba(34,197,94,.06),0 0 18px rgba(34,197,94,.10)}.card.new{border-left-color:#F59E0B;animation:fl 2.5s}
+.card{background:linear-gradient(180deg,rgba(17,28,49,.96),rgba(10,18,34,.96));border:1px solid rgba(56,189,248,.36);border-left:4px solid #38BDF8;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 0 0 1px rgba(56,189,248,.05),0 0 12px rgba(56,189,248,.07),inset 0 1px 0 rgba(255,255,255,.03);transition:.2s}
+.card:hover{box-shadow:0 0 0 1px rgba(56,189,248,.2),0 0 20px rgba(56,189,248,.17);transform:translateY(-1px)}
+.card.warn{border-left-color:#FBBF24}.card.ok{border-color:rgba(34,197,94,.36);border-left-color:#22C55E;box-shadow:0 0 0 1px rgba(34,197,94,.05),0 0 12px rgba(34,197,94,.07)}.card.new{border-left-color:#F59E0B;animation:fl 2.5s}
 @keyframes fl{0%,40%{background:rgba(19,59,46,.9)}100%{background:rgba(17,28,49,.96)}}
 .card .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .card .id{font-family:Consolas,monospace;font-weight:800;color:#38BDF8;font-size:13px;text-shadow:0 0 10px rgba(56,189,248,.45)}
@@ -105,7 +109,7 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
   nav{display:none}
   .bar input{max-width:560px}
   .chips{max-width:100%}
-  #list .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:12px}
+  #list .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px}
   .card{margin-bottom:0}
   #pNew.on{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:start;max-width:1040px}
   #pNew>textarea,#pNew>.big,#pNew>details{grid-column:1/-1}
@@ -166,8 +170,10 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
   <details>
     <summary>⚙️ Opcional: IDs 100 % atómicos</summary>
     <p style="font-size:12px;color:#9FB3D1;line-height:1.5">Si desplegaste <b>AppsScript_TiempoReal.gs</b>, pega su URL aquí para que dos analistas nunca reciban el mismo correlativo.</p>
-    <input id="cfgAtomic" placeholder="https://script.google.com/macros/s/.../exec">
-    <button class="btn sm ghost" style="margin-top:8px;width:100%" onclick="guardarAtomic()">Guardar</button>
+    <p style="font-size:12px;color:#9FB3D1;line-height:1.5">URL del registro (cambia al nuevo Drive sin volver a publicar):</p>
+    <input id="cfgFeed" placeholder="https://script.google.com/macros/s/.../exec">
+    <input id="cfgAtomic" style="margin-top:8px" placeholder="URL para IDs atómicos (opcional)">
+    <button class="btn sm ghost" style="margin-top:8px;width:100%" onclick="guardarCfg()">Guardar</button>
   </details>
 </div>
 
@@ -209,25 +215,31 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
 
 <script>
 /* ============ CONFIG (una sola URL) ============ */
-const FEED='https://script.google.com/macros/s/AKfycbxVUCnvDyhH9N2Q3HOmCymvOuE1Z-Q84-dielK5p9DPwbYeLhHm0CutAN4Ixaea8bm4/exec';
+const DEFAULT_FEED='https://script.google.com/macros/s/AKfycbxVUCnvDyhH9N2Q3HOmCymvOuE1Z-Q84-dielK5p9DPwbYeLhHm0CutAN4Ixaea8bm4/exec';
+let FEED=localStorage.getItem(KEY+'_feed')||DEFAULT_FEED;
 const MAIL='fallasdered.wave@gmail.com';
 const KEY='nocMovil';
 const $=id=>document.getElementById(id);
 const OLT_BASE=['HUB-PUNTA-DE-PIEDRAS','HUB-VISTA-HERMOSA-CORPOELEC','HUB-CARUPANO','HUB-VILLA-ROSA-CORPOELEC','HUB-CARUPANO-CORPOELEC','HUB-VILLA-ROSA','HUB-ATAMO-CORPOELEC','HUB-ATAMO-ARISMENDI','HUB-BLUESKY','202 - OLT-HUAWEI-CARUPANO(Wavered)','207 - OLT-HUAWEI-MARIÑO-BLUESKY(Wave)','208 - OLT-HUAWEI-ANTOLIN-VISTA-HERMOSA(Wave)','233 - OLT-HUAWEI-MGTA-ARISMENDI(Wave)','257 - OLT-HUAWEI-GARCIA-VILLAROSA(Wave)','267 - OLT-HUAWEI-MARIÑO-BLUESKY-II(Wave)','270 - OLT-HUAWEI-MARGARITA-TUBORES(W','271 - OLT-HUAWEI-CARUPANO-II Wave','OLT1-N5BDPZ-ZONA3','OLT2-N5BDPZ-ZONA3','OLT1-N9-R1-ZONA3-MGTA','OLT6-ZONA1','OLT1-R3-ZONA1','OLT2-R3-ZONA1','OLT3-N4BDR-ZONA3','OLT4-N4BDR-ZONA3','OLT5-N4BDR-ZONA3','OLT4-Z2-VENETUR','OLT2-R2-ZONA1-MGTA','OLT2-Z2-ATAMO','Hub VSol - Boca del Rio','Hub VSol - Boca de Pozo','Hub VSol - La Isleta','Nodo Villamar','Nodo Riomar','Nodo Casa Alta','Nodo Genoves','Nodo La sierra','Nodo Las Guevaras'];
 let atomic=localStorage.getItem(KEY+'_atomic')||'';
-let rows=[],vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=true,filtro='',selCorr=null,editCorr=null,cerradosCol=new Set(JSON.parse(localStorage.getItem(KEY+'_col')||'[]')),lastSig='';
+let rows=JSON.parse(localStorage.getItem(KEY+'_rows')||'[]'),vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=rows.length===0,filtro='',selCorr=null,editCorr=null,cerradosCol=new Set(JSON.parse(localStorage.getItem(KEY+'_col')||'[]')),lastSig=rows.length+'|'+(rows.length?rows[rows.length-1].timestamp:''),maxGrupos=4;
+rows.forEach(r=>vistos.add(key(r)));
 function toggleGrp(f){if(cerradosCol.has(f))cerradosCol.delete(f);else cerradosCol.add(f);localStorage.setItem(KEY+'_col',JSON.stringify([...cerradosCol]));render()}
-$('cfgAtomic').value=atomic;
+function masGrupos(){maxGrupos+=6;render()}
+$('cfgAtomic').value=atomic;$('cfgFeed').value=FEED;
 
 /* ============ SINCRONIZACIÓN ============ */
 function key(r){return r.id+'|'+r.timestamp}
-function norm(r){return{id:r.id||'',estado:r.estado||'',analista:r.analista||'',fecha:r.fecha||'',hora:r.hora||'',horaAccion:r.horaAccion||'',tipoFalla:r.tipoFalla||'',olt:r.olt||'',ticket:r.ticket||'',usuarios:r.usuarios||'',tiempoAfectacion:r.tiempoAfectacion||'',observacion:r.observacion||'',acciones:r.acciones||'',timestamp:r.timestamp||'',tipoRegistro:r.tipoRegistro||r.estado||''}}
+function norm(r){return{id:r.id||'',estado:r.estado||'',analista:r.analista||'',fecha:r.fecha||'',hora:r.hora||'',horaAccion:r.horaAccion||'',tipoFalla:r.tipoFalla||'',olt:r.olt||'',tarjeta:r.tarjeta||'',pon:r.pon||'',cajaNap:r.cajaNap||'',coordenadasNap:r.coordenadasNap||'',ticket:r.ticket||'',usuarios:r.usuarios||'',tiempoAfectacion:r.tiempoAfectacion||'',observacion:r.observacion||'',acciones:r.acciones||'',timestamp:r.timestamp||'',tipoRegistro:r.tipoRegistro||r.estado||''}}
 async function sync(manual){
   try{
     const res=await fetch(FEED+'?t='+Date.now(),{cache:'no-store'});
     if(!res.ok)throw 0;
     const arr=await res.json();if(!Array.isArray(arr))throw 0;
-    rows=arr.map(norm);
+    const frescos=arr.map(norm),mapa=new Map();
+    rows.forEach(r=>mapa.set(key(r),r));
+    frescos.forEach(r=>mapa.set(key(r),r));
+    rows=Array.from(mapa.values());
     const nuevos=[];
     rows.forEach(r=>{const k=key(r);if(!vistos.has(k)){vistos.add(k);if(!primera&&!propios.has(k))nuevos.push(r)}});
     primera=false;
@@ -242,8 +254,7 @@ async function sync(manual){
       toast('🆕 '+n.id+' · ticket generado');actualizarBadge();renderAuto();
     }
     const sig=rows.length+'|'+(rows.length?rows[rows.length-1].timestamp:'');
-    if(sig!==lastSig){lastSig=sig;render()}
-    llenarSelect();
+    if(sig!==lastSig){lastSig=sig;render();llenarSelect();try{localStorage.setItem(KEY+'_rows',JSON.stringify(rows))}catch(e){}}
   }catch(e){$('live').className='live off';$('liveTxt').textContent='SIN CONEXIÓN';if(manual)toast('⚠️ No se pudo conectar')}
 }
 function consolidados(){
@@ -276,11 +287,13 @@ function render(){
   if(cerrados.length){
     const g={};
     cerrados.forEach(r=>{const f=r.fechaFinal||'Sin fecha de finalización';(g[f]=g[f]||[]).push(r)});
-    Object.keys(g).sort((a,b)=>b.localeCompare(a)).forEach(f=>{
+    const fechas=Object.keys(g).sort((a,b)=>b.localeCompare(a));
+    fechas.slice(0,maxGrupos).forEach(f=>{
       const arr=g[f].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
       const col=cerradosCol.has(f);
-      html+=`<div class="grp"><div class="grp-head" onclick="toggleGrp('${f}')"><span>📅 ${f} — ${arr.length} evento(s) finalizado(s)</span><span class="arr">${col?'▸':'▾'}</span></div><div class="cards" style="${col?'display:none':''}">${arr.map(tarjeta).join('')}</div></div>`;
+      html+=`<div class="grp"><div class="grp-head" onclick="toggleGrp('${f}')"><span>📅 ${f} — ${arr.length} evento(s) finalizado(s)</span><span class="arr">${col?'▸':'▾'}</span></div><div class="cards" style="${col?'display:none':''}">${col?'':arr.map(tarjeta).join('')}</div></div>`;
     });
+    if(fechas.length>maxGrupos)html+=`<button class="btn ghost" style="width:100%" onclick="masGrupos()">Ver más fechas (${fechas.length-maxGrupos})</button>`;
   }
   if(!l.length)html='<div class="empty">Sin eventos para mostrar.</div>';
   $('list').innerHTML=html;
@@ -293,16 +306,24 @@ function toast(m){const t=$('toast');t.textContent=m;t.className='toast show';se
 function saludo(h){const n=parseInt(h,10);return !isNaN(n)?(n>=5&&n<12?'Buenos días':n>=12&&n<19?'Buenas tardes':'Buenas noches'):'Buenas tardes'}
 function frase(e){return e==='ACTUALIZACION'?'se envía estatus actualizado referente a la incidencia:':e==='FINALIZACION'?'la presente tiene como finalidad informar, que se solventó la incidencia:':'la presente tiene como finalidad informar, que estamos presentando la siguiente incidencia:'}
 function ticket(r){
-  const i='🔹';let b=`${i} ID EVENTO ......... ${r.id}\n${i} FECHA DE INICIO ... ${r.fecha}\n${i} HORA DE INICIO .... ${r.hora}\n${i} TIPO DE FALLA ..... ${r.tipoFalla}\n${i} HUB / OLT ......... ${r.olt}`;
-  if(r.horaAccion)b+=`\n${i} HORA ACCIÓN ....... ${r.horaAccion}`;
-  if(r.tiempoAfectacion)b+=`\n${i} T. AFECTACIÓN ..... ${r.tiempoAfectacion}`;
-  if(r.usuarios)b+=`\n${i} USUARIOS AFECTADOS  ${r.usuarios}`;
-  if(r.ticket)b+=`\n${i} TICKET ............ ${r.ticket}`;
-  b+=`\n${i} OBSERVACIÓN ....... ${r.observacion}`;
-  if(r.acciones)b+=`\n${i} ACCIONES .......... ${r.acciones}`;
-  b+=`\n${i} ESTADO ............ ${r.estado}`;
+  const i='🔹';
+  const ico=r.estado==='INICIO'?'🟡':r.estado==='ACTUALIZACION'?'🔵':r.estado==='FINALIZACION'?'🟢':'🟣';
+  const f=frase(r.estado);
+  let t=(r.analista?r.analista+'\n':'')+`*${saludo(r.horaAccion||r.hora)} estimados,*\n\n`;
+  t+=`${f.charAt(0).toUpperCase()+f.slice(1)}\n*${r.tipoFalla}* en *${r.olt}*\n\n*DATOS ASOCIADOS:*\n\n`;
+  let b=`${i} *ID EVENTO:* ${r.id}\n${i} *FECHA DE INICIO:* ${r.fecha}\n${i} *HORA DE INICIO:* ${r.hora}\n${i} *ESTADO:* ${ico} ${r.estado}\n${i} *TIPO DE FALLA:* ${r.tipoFalla}\n${i} *HUB / OLT:* ${r.olt}`;
+  if(r.estado!=='INICIO'&&r.horaAccion)b+=`\n${i} *HORA ${r.estado}:* ${r.horaAccion}`;
+  if(r.tarjeta)b+=`\n${i} *TARJETA:* ${r.tarjeta}`;
+  if(r.pon)b+=`\n${i} *PON:* ${r.pon}`;
+  if(r.cajaNap)b+=`\n${i} *CAJA NAP:* ${r.cajaNap}`;
+  if(r.coordenadasNap)b+=`\n${i} *COORDENADAS NAP/AFT:* ${r.coordenadasNap}`;
+  if(r.tiempoAfectacion)b+=`\n${i} *T. AFECTACIÓN:* ${r.tiempoAfectacion}`;
+  if(r.usuarios!==''&&r.usuarios!==undefined&&r.usuarios!==null)b+=`\n${i} *USUARIOS AFECTADOS:* ${r.usuarios}`;
+  if(r.ticket)b+=`\n${i} *TICKET:* ${r.ticket}`;
+  b+=`\n\n${i} *OBSERVACIÓN:*\n_${r.observacion}_`;
+  if(r.acciones)b+=`\n\n${i} *ACCIONES IMPLEMENTADAS:*\n_${r.acciones}_`;
   const cierre=r.estado==='FINALIZACION'?'Se finaliza evento. Para su información.':'Se requiere su apoyo para gestionar las acciones necesarias para la atención de la incidencia reportada.';
-  return (r.analista?r.analista+'\n':'')+`${saludo(r.horaAccion||r.hora)} estimados,\n\n${frase(r.estado)} ${r.tipoFalla} // ${r.olt}\n\nDatos asociados:\n\n${b}\n\n${cierre}`;
+  return (t+b+`\n\n${cierre}`).trim();
 }
 function llenarOlt(){
   const s=$('nOltSel'),v=s.value;
@@ -328,7 +349,7 @@ function renderAuto(){$('autoList').innerHTML=bandeja.length?bandeja.slice(0,5).
 function copiarAuto(i){copiarTexto(bandeja[i].texto)}
 
 /* ============ REGISTRAR ============ */
-function guardarAtomic(){atomic=$('cfgAtomic').value.trim();localStorage.setItem(KEY+'_atomic',atomic);toast(atomic?'✅ ID atómico activado':'🔢 ID por correlativo local')}
+function guardarCfg(){const f=$('cfgFeed').value.trim();FEED=f||DEFAULT_FEED;localStorage.setItem(KEY+'_feed',FEED);atomic=$('cfgAtomic').value.trim();localStorage.setItem(KEY+'_atomic',atomic);toast('✅ Configuración guardada');sincronizar()}
 async function nextId(){let m=0;rows.forEach(r=>{const p=r.id.split('-');if(p.length===3){const n=parseInt(p[2],10);if(!isNaN(n)&&n>m)m=n}});
   if(atomic){try{const res=await fetch(atomic+'?action=nuevoId&maxExisting='+m+'&t='+Date.now());const j=await res.json();if(j.id)return j.id}catch(e){}}
   return 'EV-I-'+String(m+1).padStart(7,'0')}
@@ -354,8 +375,11 @@ async function guardarCambio(){
   if(!$('sObs').value.trim()){toast('⚠️ Escribe una observación');return}
   const base=consolidados().find(x=>x.corr===editCorr);if(!base)return;
   const est=$('sEstado').value,letra=est==='FINALIZACION'?'F':'A';
-  const ini=new Date(base.fecha+'T'+base.hora+':00'),fin=new Date(),mm=Math.max(0,Math.floor((fin-ini)/60000));
-  const d={id:'EV-'+letra+'-'+String(editCorr).padStart(7,'0'),estado:est,analista:$('nAna').value,fecha:base.fecha,hora:base.hora,horaAccion:new Date().toTimeString().slice(0,5),tipoFalla:base.tipoFalla,olt:base.olt,tarjeta:'',pon:'',cajaNap:'',coordenadasNap:'',usuarios:base.usuarios,ticket:base.ticket,tiempoAfectacion:(Math.floor(mm/60)?Math.floor(mm/60)+' h ':'')+(mm%60)+' min',observacion:$('sObs').value,acciones:$('sAcc').value,timestamp:new Date().toISOString(),tipoRegistro:est};
+  if(base.estado==='FINALIZACION'&&est==='FINALIZACION'){toast('⚠️ Este evento ya está finalizado');return}
+  if(est==='FINALIZACION'&&!confirm('¿Cerrar definitivamente el evento '+base.id+'?'))return;
+  const ini=new Date((base.fecha||new Date().toISOString().slice(0,10))+'T'+(base.hora||'00:00')+':00'),fin=new Date();
+  const mm=isNaN(ini.getTime())?0:Math.max(0,Math.floor((fin-ini)/60000));
+  const d={id:'EV-'+letra+'-'+String(editCorr).padStart(7,'0'),estado:est,analista:base.analista||'S/A',fecha:base.fecha,hora:base.hora,horaAccion:new Date().toTimeString().slice(0,5),tipoFalla:base.tipoFalla,olt:base.olt,tarjeta:base.tarjeta||'',pon:base.pon||'',cajaNap:base.cajaNap||'',coordenadasNap:base.coordenadasNap||'',usuarios:base.usuarios,ticket:base.ticket,tiempoAfectacion:(Math.floor(mm/60)?Math.floor(mm/60)+' h ':'')+(mm%60)+' min',observacion:$('sObs').value,acciones:$('sAcc').value,timestamp:new Date().toISOString(),tipoRegistro:est};
   propios.add(key(d));await enviar(d);
   rows.push(norm(d));vistos.add(key(d));render();cerrarSheet();
   bandeja.unshift({id:d.id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);
@@ -365,7 +389,7 @@ async function guardarCambio(){
 async function enviar(d){try{await fetch(FEED,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)})}catch(e){}}
 
 /* ============ INIT ============ */
-renderAuto();actualizarBadge();llenarOlt();sincronizar();setInterval(()=>sync(false),8000);
+renderAuto();actualizarBadge();llenarOlt();if(rows.length){render();llenarSelect()}sincronizar();setInterval(()=>sync(false),8000);
 function sincronizar(){sync(true)}
 </script>
 </body>
