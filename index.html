@@ -221,7 +221,7 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
       <div><label>TURNO</label><select id="cTurno"><option>Diurno</option><option>Nocturno</option></select></div>
       <div><label>FECHA (DD/MM/YYYY)</label><input id="cFecha" placeholder="06/12/2026"></div>
       <div><label>HORA</label><input id="cHora" placeholder="23:30:00"></div>
-      <div><label>ANALISTA</label><input id="cAna" placeholder="David Moro"></div>
+      <div><label>ANALISTA</label><select id="cAna"><option value="">-- Seleccionar --</option><option>David Moro</option><option>Yunay Carreño</option><option>Verónica Cardona</option><option>Adaylouise Marin</option><option>Juan Valerio</option><option>Andrés Rodríguez</option><option>Oscar Ramírez</option><option>Kailyn Carrión</option><option>Leonardo Hernández</option><option>Moises Gómez</option><option>Valentina Noriega</option><option>Wuilmer Pulgar</option><option>Lucía Silva</option><option>Diego Indriago</option><option>S/A</option></select></div>
       <div style="grid-column:1/-1"><label>PROVEEDOR DE SERVICIOS (ENLACE)</label><textarea id="cProv" style="min-height:70px" placeholder="Sin novedades."></textarea></div>
       <div style="grid-column:1/-1"><label>AVERÍAS Y/O FALLAS DE RED - ANTENAS</label><textarea id="cAnt" style="min-height:70px" placeholder="Sin novedades."></textarea></div>
       <div style="grid-column:1/-1"><label>EVENTOS ACTIVOS / PENDIENTES POR FINALIZAR <small>(marcar los que se incluyen)</small></label><div class="ev-list" id="cList"></div></div>
@@ -241,6 +241,8 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
   <div class="sbox">
     <h3 id="sTitle">Actualizar estatus</h3>
     <div class="hint" id="sBase"></div>
+    <label>Analista que actualiza / finaliza</label>
+    <select id="sAna"><option value="">-- Seleccionar --</option><option>David Moro</option><option>Yunay Carreño</option><option>Verónica Cardona</option><option>Adaylouise Marin</option><option>Juan Valerio</option><option>Andrés Rodríguez</option><option>Oscar Ramírez</option><option>Kailyn Carrión</option><option>Leonardo Hernández</option><option>Moises Gómez</option><option>Valentina Noriega</option><option>Wuilmer Pulgar</option><option>Lucía Silva</option><option>Diego Indriago</option><option>S/A</option></select>
     <label>Nuevo estado</label>
     <select id="sEstado"><option>ACTUALIZACION</option><option>MONITOREO</option><option>FINALIZACION</option></select>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
@@ -462,7 +464,7 @@ function abrirFinalizar(corr){abrirSheet(corr);$('sEstado').value='FINALIZACION'
 function abrirSheet(corr){const r=consolidados().find(x=>x.corr===corr);if(!r)return;editCorr=corr;
   $('sTitle').textContent='Actualizar '+r.id;$('sBase').textContent=r.tipoFalla+' en '+r.olt+' · '+r.estado+' · inicio '+r.fecha+' '+r.hora;
   $('sEstado').value='ACTUALIZACION';$('sObs').value='';$('sAcc').value='';
-  const d=new Date();$('sFecha').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('sHora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  $('sAna').value=r.analista||'';const d=new Date();$('sFecha').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('sHora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   $('sheet').classList.add('show')}
 function cerrarSheet(){$('sheet').classList.remove('show')}
 async function guardarCambio(){
@@ -473,7 +475,7 @@ async function guardarCambio(){
   if(est==='FINALIZACION'&&!confirm('¿Cerrar definitivamente el evento '+base.id+'?'))return;
   const ini=new Date((base.fecha||$('sFecha').value)+'T'+(base.hora||'00:00')+':00'),fin=new Date($('sFecha').value+'T'+$('sHora').value+':00');
   const mm=isNaN(ini.getTime())||isNaN(fin.getTime())?0:Math.max(0,Math.floor((fin-ini)/60000));
-  const d={id:'EV-'+letra+'-'+String(editCorr).padStart(7,'0'),estado:est,analista:base.analista||'S/A',fecha:base.fecha,hora:base.hora,horaAccion:$('sHora').value,fechaAccion:$('sFecha').value,tipoFalla:base.tipoFalla,olt:base.olt,tarjeta:base.tarjeta||'',pon:base.pon||'',cajaNap:base.cajaNap||'',coordenadasNap:base.coordenadasNap||'',usuarios:base.usuarios,ticket:base.ticket,tiempoAfectacion:(Math.floor(mm/60)?Math.floor(mm/60)+' h ':'')+(mm%60)+' min',observacion:$('sObs').value,acciones:$('sAcc').value,timestamp:new Date().toISOString(),tipoRegistro:est};
+  const d={id:'EV-'+letra+'-'+String(editCorr).padStart(7,'0'),estado:est,analista:$('sAna').value||base.analista||'S/A',fecha:base.fecha,hora:base.hora,horaAccion:$('sHora').value,fechaAccion:$('sFecha').value,tipoFalla:base.tipoFalla,olt:base.olt,tarjeta:base.tarjeta||'',pon:base.pon||'',cajaNap:base.cajaNap||'',coordenadasNap:base.coordenadasNap||'',usuarios:base.usuarios,ticket:base.ticket,tiempoAfectacion:(Math.floor(mm/60)?Math.floor(mm/60)+' h ':'')+(mm%60)+' min',observacion:$('sObs').value,acciones:$('sAcc').value,timestamp:new Date().toISOString(),tipoRegistro:est};
   propios.add(key(d));await enviar(d);rows.push(norm(d));vistos.add(key(d));render();cerrarSheet();
   bandeja.unshift({id:d.id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));renderAuto();
   toast('✅ '+d.id+' sincronizado');sincronizar()
