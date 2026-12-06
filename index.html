@@ -293,6 +293,14 @@ async function sync(manual){
       $('banner').innerHTML='🆕 <b>'+nuevas.length+' evento(s) nuevo(s)</b>. Último: <b>'+n.id+'</b> · '+n.tipoFalla+' en '+n.olt+'. <button class="btn-action btn-ticket" style="margin-left:8px" onclick="go(\'ticket\',document.querySelector(\'[data-go=ticket]\'))">Ver ticket</button>';
       toast('🆕 '+n.id+' · ticket generado');actualizarBadge();renderAuto();
     }
+    // Reenviar eventos que fallaron antes
+    const reintentosGuardados=localStorage.getItem(KEY+'_reintentos');
+    if(reintentosGuardados){
+      const reintentos=JSON.parse(reintentosGuardados);
+      reintentos.forEach(function(r){const ok=await enviar(r.d);if(ok){toast('✅ Reenviado evento '+r.d.id)}});
+      // Limpiar la cola después de intentar
+      localStorage.removeItem(KEY+'_reintentos');
+    }
     const sig=rows.length+'|'+(rows.length?rows[rows.length-1].timestamp:'');
     if(sig!==lastSig){lastSig=sig;render();llenarSelect();try{localStorage.setItem(KEY+'_rows',JSON.stringify(rows))}catch(e){}}
   }catch(e){$('live').className='live-pill off';$('liveTxt').textContent='SIN CONEXIÓN';if(manual)toast('⚠️ No se pudo conectar')}
@@ -480,7 +488,16 @@ async function guardarCambio(){
   bandeja.unshift({id:d.id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));renderAuto();
   toast('✅ '+d.id+' sincronizado');sincronizar()
 }
-async function enviar(d){try{await fetch(FEED,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)})}catch(e){}}
+async function enviar(d){try{await fetch(FEED,{method:'POST',body:new URLSearchParams(d)})}catch(e){reintentarEnvio(d)}}
+function reintentarEnvio(d){
+  const fila=localStorage.getItem(KEY+'_reintentos');
+  let reintentos=(fila?JSON.parse(fila):[]);
+  reintentos.push({d:d,ts:Date.now()});
+  if(reintentos.length>12)reintentos=reintentos.slice(reintentos.length-12);
+  localStorage.setItem(KEY+'_reintentos',JSON.stringify(reintentos));
+  // Próximo intento en 30 segundos
+  setTimeout(()=>{const n=d;enviar(n)},30000);
+}
 
 /* ===== INIT ===== */
 renderAuto();render();llenarSelect();llenarFechaHora();cambiarEstado();sincronizar();setInterval(()=>sync(false),8000);
