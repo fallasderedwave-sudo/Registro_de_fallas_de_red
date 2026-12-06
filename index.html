@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='16';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='17';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -103,6 +103,10 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
 .toast{position:fixed;left:14px;right:14px;bottom:18px;background:var(--status-finalizacion);color:#04291b;border-radius:10px;padding:13px;font-size:13px;font-weight:700;z-index:80;display:none;text-align:center;max-width:520px;margin:0 auto}
 .toast.show{display:block}
 .empty{text-align:center;color:var(--text-secondary);padding:32px 12px;font-size:13px}
+.ev-list{border:1px solid var(--border-subtle);border-radius:10px;background:rgba(11,22,48,.7);padding:6px;max-height:230px;overflow:auto;margin-top:6px}
+.ev-item{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px;color:#cbd5e1;cursor:pointer}
+.ev-item:hover{background:rgba(0,229,255,.06)}
+.ev-item input{width:15px;height:15px;accent-color:#00e5ff;flex:0 0 auto;margin-top:1px}
 .ms{position:relative;width:100%}
 .ms-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--border-subtle);border-radius:10px;background:rgba(11,22,48,.85);cursor:pointer}
 .ms-chips{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
@@ -145,6 +149,7 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
     <button class="nav-item active" data-go="live" onclick="go('live',this)">📡 En vivo</button>
     <button class="nav-item" data-go="new" onclick="go('new',this)">📝 Registrar evento</button>
     <button class="nav-item" data-go="ticket" onclick="go('ticket',this)">🎫 Generar ticket</button>
+    <button class="nav-item" data-go="cierre" onclick="go('cierre',this)">📋 Cierre de jornada</button>
   </div>
   <div class="sidebar-footer">Actualización automática cada 8 s.<br>Verde = en vivo.</div>
 </aside>
@@ -210,6 +215,25 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
     <div class="acts"><button class="btn wa big" onclick="copiar('mPrev')">📱 Copiar para WhatsApp</button><button class="btn mail big" onclick="correo('mPrev')">✉️ Enviar por correo</button></div>
     <label style="margin-top:24px">🆕 Tickets generados automáticamente</label>
     <div id="autoList"></div>
+  </div>
+  <div class="page" id="pCierre">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px">
+      <div><label>TURNO</label><select id="cTurno"><option>Diurno</option><option>Nocturno</option></select></div>
+      <div><label>FECHA (DD/MM/YYYY)</label><input id="cFecha" placeholder="06/12/2026"></div>
+      <div><label>HORA</label><input id="cHora" placeholder="23:30:00"></div>
+      <div><label>ANALISTA</label><input id="cAna" placeholder="David Moro"></div>
+      <div style="grid-column:1/-1"><label>PROVEEDOR DE SERVICIOS (ENLACE)</label><textarea id="cProv" style="min-height:70px" placeholder="Sin novedades."></textarea></div>
+      <div style="grid-column:1/-1"><label>AVERÍAS Y/O FALLAS DE RED - ANTENAS</label><textarea id="cAnt" style="min-height:70px" placeholder="Sin novedades."></textarea></div>
+      <div style="grid-column:1/-1"><label>EVENTOS DEL TURNO <small>(marcar los que se incluyen)</small></label><div class="ev-list" id="cList"></div></div>
+      <div style="grid-column:1/-1"><label>ADICIONAL</label><textarea id="cAdd" style="min-height:70px"></textarea></div>
+    </div>
+    <label style="margin-top:18px">VISTA PREVIA DEL REPORTE</label>
+    <div class="ticket" id="cPrev"></div>
+    <div class="acts">
+      <button class="btn ghost big" onclick="guardarCierre()">💾 Generar y guardar en Drive</button>
+      <button class="btn wa big" onclick="copiarCierre()">📱 Copiar WhatsApp</button>
+      <button class="btn mail big" onclick="correoCierre()">✉️ Abrir correo</button>
+    </div>
   </div>
 </main>
 
@@ -316,7 +340,7 @@ function render(){
 function toggleGrp(f){if(cerradosCol.has(f))cerradosCol.delete(f);else cerradosCol.add(f);localStorage.setItem(KEY+'_col',JSON.stringify([...cerradosCol]));render()}
 function masGrupos(){maxGrupos+=6;render()}
 function chip(el){document.querySelectorAll('#chips .filter-btn').forEach(c=>c.classList.remove('active'));el.classList.add('active');filtro=el.dataset.e;render()}
-function go(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('p'+n[0].toUpperCase()+n.slice(1)).classList.add('on');document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x.dataset.go===n));window.scrollTo(0,0)}
+function go(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('p'+n[0].toUpperCase()+n.slice(1)).classList.add('on');document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x.dataset.go===n));if(n==='cierre')prepCierre();window.scrollTo(0,0)}
 function toast(m){const t=$('toast');t.textContent=m;t.className='toast show';setTimeout(()=>t.className='toast',2800)}
 
 /* ===== TICKET: FORMATO ORIGINAL index41.html ===== */
@@ -400,6 +424,38 @@ async function registrar(){
   document.querySelectorAll('#msOpts input').forEach(function(c){c.checked=false});actualizarChips();$('nOltOtro').value='';cambiarEstado();
   toast('? '+id+' registrado');sincronizar();go('ticket',document.querySelector('[data-go=ticket]'));$('mSel').value='';$('mPrev').textContent=ticket(norm(d));
 }
+function prepCierre(){
+  const d=new Date();
+  $('cFecha').value=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  $('cHora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
+  $('cAna').value=$('nAna').value||'';
+  const hoy=new Date().toISOString().slice(0,10),ayer=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  const evs=consolidados();
+  $('cList').innerHTML=evs.map(function(r){
+    const sel=r.estado!=='FINALIZACION'||r.fechaFinal===hoy||r.fechaFinal===ayer;
+    return '<label class="ev-item"><input type="checkbox" value="'+r.corr+'" '+(sel?'checked':'')+' onchange="genCierre()"><span><b>'+r.id+'</b> · '+r.estado+' · '+r.tipoFalla+' en '+r.olt+'</span></label>';
+  }).join('')||'<div class="empty">Sin eventos registrados.</div>';
+  genCierre();
+}
+function genCierre(){
+  const ids=Array.from(document.querySelectorAll('#cList input:checked')).map(function(x){return x.value});
+  const evs=consolidados().filter(function(r){return ids.indexOf(r.corr)>=0});
+  const pend=evs.filter(function(r){return r.estado!=='FINALIZACION'}),fin=evs.filter(function(r){return r.estado==='FINALIZACION'});
+  let t='*REPORTE DE CIERRE DE JORNADA*\n*Turno:* '+$('cTurno').value+'\n*Fecha:* '+$('cFecha').value+'\n*Hora:* '+$('cHora').value+'\n\n';
+  t+='*PROVEEDOR DE SERVICIOS (ENLACE)*\n'+($('cProv').value.trim()||'Sin novedades.')+'\n\n';
+  t+='*AVERÍAS Y/O FALLAS DE RED - ANTENAS*\n'+($('cAnt').value.trim()||'Sin novedades.')+'\n\n';
+  t+='*EVENTOS PENDIENTES:*\n'+(pend.length?pend.map(function(r){return '*'+r.tipoFalla+' en '+r.olt+'*\n🔹 ID EVENTO: '+r.id+'\n🔹 Ticket: '+(r.ticket||'—')+'\n🔹 Usuarios: '+(r.usuarios||0)+'\n🔹 Estatus: '+r.status+'\n🔹 T. Afectación: '+(r.tiempoAfectacion||'—')}).join('\n\n'):'Sin eventos pendientes.')+'\n\n';
+  t+='*LISTA DE EVENTOS FINALIZADOS EN EL TURNO:*\n'+(fin.length?fin.map(function(r){return '*'+r.tipoFalla+' en '+r.olt+'*\n🔹 ID EVENTO: '+r.id+'\n🔹 Ticket: '+(r.ticket||'—')+'\n🔹 Tiempo: '+(r.tiempoAfectacion||'—')}).join('\n\n'):'Sin eventos finalizados seleccionados.');
+  if($('cAdd').value.trim())t+='\n\n*Adicional:* '+$('cAdd').value.trim();
+  $('cPrev').textContent=t.trim();
+}
+async function guardarCierre(){
+  genCierre();
+  await enviar({action:'cierre_jornada',archivoDestino:'Reportes_de_cierre_de_jornadas',turno:$('cTurno').value,fecha:$('cFecha').value,hora:$('cHora').value,analista:$('cAna').value,mensajeCompleto:$('cPrev').textContent});
+  toast('☁️ Reporte de cierre guardado en Drive');
+}
+function copiarCierre(){copiarTexto($('cPrev').textContent)}
+function correoCierre(){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('REPORTE DE CIERRE DE JORNADA')+'&body='+encodeURIComponent($('cPrev').textContent);toast('✉️ Correo abierto')}
 function abrirFinalizar(corr){abrirSheet(corr);$('sEstado').value='FINALIZACION'}
 function abrirSheet(corr){const r=consolidados().find(x=>x.corr===corr);if(!r)return;editCorr=corr;
   $('sTitle').textContent='Actualizar '+r.id;$('sBase').textContent=r.tipoFalla+' en '+r.olt+' · '+r.estado+' · inicio '+r.fecha+' '+r.hora;
