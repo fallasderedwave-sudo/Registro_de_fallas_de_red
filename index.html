@@ -3,201 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0F1B36">
-<title>NOC MÓVIL · WAVE</title>
+<meta name="theme-color" content="#060d1f">
+<title>NOC MÓVIL · WAVE Venezuela</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='7';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='8';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(1100px 520px at 85% -8%,rgba(37,99,235,.18),transparent 60%),radial-gradient(900px 480px at -12% 100%,rgba(14,165,233,.12),transparent 60%),#0A1122;color:#E6EDF7;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,rgba(9,17,34,.98),rgba(15,32,62,.98));padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:2px solid #1E40AF;box-shadow:0 4px 22px rgba(0,0,0,.35)}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand-h{display:flex;align-items:center;gap:9px}
-.logo{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 6px rgba(56,189,248,.7))}
-.logo svg{width:26px;height:26px}
-header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:.3px}
-header .sub{font-size:11px;color:#8FA8C8;margin-top:3px}
-.live{font-size:11px;font-weight:800;color:#86EFAC;background:linear-gradient(90deg,#052E16,#064E3B);border:1px solid #22C55E;border-radius:20px;padding:6px 10px;white-space:nowrap;box-shadow:0 0 16px rgba(34,197,94,.35)}
-.live.off{color:#FCA5A5;background:#450A0A;border-color:#991B1B}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22C55E;margin-right:5px}
-.live.off .dot{background:#EF4444}
-.page{display:none;padding:12px 12px 20px;max-width:720px;margin:0 auto}
-.page.on{display:block}
-.bar{display:flex;gap:8px;margin-bottom:10px}
-input,select,textarea{width:100%;font-size:16px;background:rgba(17,28,49,.92);color:#E6EDF7;border:1.5px solid #2C4A75;border-radius:12px;padding:12px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
-input:focus,select:focus,textarea:focus{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56,189,248,.18),0 0 18px rgba(56,189,248,.12)}
-textarea{min-height:100px;resize:vertical;line-height:1.5}
-label{display:block;font-size:12px;font-weight:700;color:#9FB3D1;margin:12px 0 5px}
-.bar input{border-radius:22px;background:rgba(11,18,34,.85)}
-.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px;margin-bottom:12px}
-.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:20px;border:1px solid #2C4A75;background:rgba(17,28,49,.8);color:#A5B8D6;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s}
-.chip i{width:8px;height:8px;border-radius:50%;background:#60A5FA;box-shadow:0 0 8px currentColor}
-.chip:nth-child(2) i{background:#F59E0B}.chip:nth-child(3) i{background:#38BDF8}.chip:nth-child(4) i{background:#C084FC}.chip:nth-child(5) i{background:#22C55E}
-.chip:hover{border-color:#3B82F6;box-shadow:0 0 14px rgba(59,130,246,.25)}
-.chip.on{background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border-color:#60A5FA;box-shadow:0 0 16px rgba(37,99,235,.4)}
-.card{background:linear-gradient(180deg,rgba(17,28,49,.96),rgba(10,18,34,.96));border:1px solid rgba(56,189,248,.36);border-left:4px solid #38BDF8;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 0 0 1px rgba(56,189,248,.05),0 0 12px rgba(56,189,248,.07),inset 0 1px 0 rgba(255,255,255,.03);transition:.2s}
-.card:hover{box-shadow:0 0 0 1px rgba(56,189,248,.2),0 0 20px rgba(56,189,248,.17);transform:translateY(-1px)}
-.card.warn{border-left-color:#FBBF24}.card.ok{border-color:rgba(34,197,94,.36);border-left-color:#22C55E;box-shadow:0 0 0 1px rgba(34,197,94,.05),0 0 12px rgba(34,197,94,.07)}.card.new{border-left-color:#F59E0B;animation:fl 2.5s}
-@keyframes fl{0%,40%{background:rgba(19,59,46,.9)}100%{background:rgba(17,28,49,.96)}}
-.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-.card .id{font-family:Consolas,monospace;font-weight:800;color:#38BDF8;font-size:13px;text-shadow:0 0 10px rgba(56,189,248,.45)}
-.pill{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:12px;background:linear-gradient(90deg,#1E3A8A,#1D4ED8);color:#fff;box-shadow:0 0 10px rgba(37,99,235,.3)}
-.pill.ini{background:linear-gradient(90deg,#F59E0B,#EA580C);color:#1F2937;box-shadow:0 0 10px rgba(245,158,11,.3)}
-.pill.act{background:linear-gradient(90deg,#0EA5E9,#2563EB);box-shadow:0 0 10px rgba(14,165,233,.3)}
-.pill.mon{background:linear-gradient(90deg,#A855F7,#7C3AED);box-shadow:0 0 10px rgba(168,85,247,.3)}
-.pill.fin{background:linear-gradient(90deg,#22C55E,#15803D);box-shadow:0 0 10px rgba(34,197,94,.3)}
-.pill.dup{background:linear-gradient(90deg,#EF4444,#B91C1C)}
-.card .ttl{font-size:14.5px;font-weight:700;margin:8px 0 4px;line-height:1.35}
-.card .meta{font-size:12px;color:#9FB3D1;line-height:1.7}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:none;border-radius:10px;background:#1D4ED8;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
-.btn.wa{background:#25D366;color:#062e18}.btn.mail{background:#B45309}.btn.ghost{background:transparent;border:1px solid #3B82F6;color:#BFDBFE}.btn.red{background:#B91C1C}
-.btn.sm{min-height:38px;padding:7px 12px;font-size:12.5px}
-.card .acts .btn.sm{background:linear-gradient(135deg,rgba(37,99,235,.45),rgba(29,78,216,.18));border:1px solid #3B82F6;color:#DBEAFE;box-shadow:0 0 12px rgba(59,130,246,.2)}
-.card .acts .btn.wa{background:rgba(15,23,42,.65);border:1px solid #F472B6;color:#FBCFE8;box-shadow:0 0 12px rgba(244,114,182,.18)}
-.card .acts .btn:hover{filter:brightness(1.15);box-shadow:0 0 18px rgba(96,165,250,.35)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.big{width:100%;margin-top:14px;min-height:52px;font-size:15px}
-.banner{background:#422006;border:1px solid #B45309;border-left:5px solid #F59E0B;border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px;color:#FDE68A;display:none}
-.banner.show{display:block}
-.ticket{background:#050B14;border:1px solid #1E3A5F;border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap;line-height:1.6;color:#D7E6FA;max-height:340px;overflow:auto}
-.mini{background:#111C31;border:1px solid #1E3A5F;border-radius:10px;padding:11px;margin-bottom:8px}
-.mini .m1{font-size:12px;color:#9FB3D1}
-.mini .m2{font-family:Consolas,monospace;font-size:11.5px;color:#D7E6FA;white-space:pre-wrap;max-height:90px;overflow:auto;margin-top:5px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;background:#0F1B36;border-top:2px solid #1E40AF;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;min-height:64px;border:none;background:transparent;color:#8FA8C8;font-size:12px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-nav button.on{color:#fff;background:#132A4A}
-nav button .ico{font-size:20px}
-nav button .badge{position:absolute;top:6px;right:22%;background:#F59E0B;color:#1F2937;border-radius:10px;font-size:10px;padding:1px 6px;font-weight:900}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;z-index:50;padding:14px;align-items:flex-end}
-.sheet.show{display:flex}
-.sbox{background:#111C31;border:1px solid #1E40AF;border-radius:16px 16px 0 0;width:100%;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-.sbox h3{margin:0 0 6px;color:#38BDF8;font-size:16px}
-.sbox .hint{font-size:12px;color:#9FB3D1;line-height:1.5;margin-bottom:8px}
-details{margin-top:14px;background:#111C31;border:1px solid #1E3A5F;border-radius:10px;padding:10px}
-summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
-.toast{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));background:#15803D;color:#fff;border-radius:10px;padding:13px;font-size:13px;font-weight:700;z-index:60;display:none;text-align:center}
-.toast.show{display:block}
-.empty{text-align:center;color:#64748B;padding:30px 10px;font-size:13px}
-/* ===== MODO ESCRITORIO / WINDOWS ===== */
-.side{display:none}
-.content{padding:0}
-.group-title{grid-column:1/-1;font-size:12px;font-weight:800;color:#BFDBFE;text-transform:uppercase;letter-spacing:.7px;background:linear-gradient(90deg,rgba(30,58,138,.8),rgba(10,18,34,.6));border:1px solid rgba(59,130,246,.35);border-left:4px solid #EF4444;border-radius:8px;padding:10px 14px;margin-bottom:10px;box-shadow:0 0 16px rgba(59,130,246,.12)}
-.group-title span{color:#8FA8C8;font-weight:600;text-transform:none;letter-spacing:0}
-.group-title.ok{border-left-color:#22C55E}
-.grp{border:1px solid #1E3A5F;border-radius:10px;background:#0D1626;margin-bottom:10px;overflow:hidden}
-.grp-head{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:800;color:#BFDBFE;display:flex;justify-content:space-between;align-items:center;user-select:none;gap:10px}
-.grp-head:hover{background:#132A4A}
-.grp-head .arr{color:#38BDF8;font-size:15px;flex:0 0 auto}
-.grp .cards{padding:2px 12px 12px}
-@media(min-width:1000px){
-  body{padding:0}
-  header{padding:11px 26px;min-height:62px;display:flex;align-items:center}
-  header h1{font-size:19px}
-  .appwin{display:grid;grid-template-columns:238px 1fr;min-height:calc(100vh - 62px)}
-  .side{display:flex;flex-direction:column;gap:5px;background:#0D1626;border-right:1px solid #1E3A5F;padding:18px 12px;position:sticky;top:62px;height:calc(100vh - 62px)}
-  .side .brand{font-size:10.5px;color:#64748B;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;margin:2px 12px 12px}
-  .side button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 14px;border:1px solid transparent;border-radius:6px;background:transparent;color:#A5B8D6;font-size:14px;font-weight:700;cursor:pointer;text-align:left;font-family:inherit}
-  .side button .ico{font-size:16px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:rgba(56,189,248,.10);border-radius:8px}
-  .side button:hover{background:#132A4A}
-  .side button.on{background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border-color:#60A5FA;border-radius:10px;box-shadow:0 0 18px rgba(37,99,235,.4)}
-  .side button.on .ico{background:rgba(255,255,255,.18)}
-  .side .foot{margin-top:auto;border-top:1px solid #1E3A5F;padding:12px;font-size:11px;color:#64748B;line-height:1.7}
-  .content{padding:22px 30px 40px;width:100%;max-width:1560px;margin:0 auto}
-  .page{padding:0;max-width:none}
-  nav{display:none}
-  .bar input{max-width:560px}
-  .chips{max-width:100%}
-  #list .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px}
-  .card{margin-bottom:0}
-  #pNew.on{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:start;max-width:1040px}
-  #pNew>textarea,#pNew>.big,#pNew>details{grid-column:1/-1}
-  #pTicket.on{max-width:1100px}
-  .sheet{align-items:center;justify-content:center;padding:20px}
-  .sbox{border-radius:12px;max-width:640px;padding:24px}
-  .toast{left:auto;right:28px;bottom:28px;max-width:420px;text-align:left}
+:root{
+  --bg-main:#060d1f;--bg-sidebar:#09132b;--bg-card:rgba(15,29,62,.65);--bg-card-hover:rgba(20,38,80,.85);
+  --border-subtle:rgba(0,229,255,.18);--cyan-wave:#00e5ff;--blue-wave:#2979ff;
+  --text-primary:#f1f5f9;--text-secondary:#94a3b8;--status-inicio:#f59e0b;
+  --status-actualizacion:#00e5ff;--status-finalizacion:#10b981;--accent-magenta:#ec4899;
 }
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter','Segoe UI',Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top right,#0e224d 0%,var(--bg-main) 55%);color:var(--text-primary);display:flex;min-height:100vh;overflow-x:auto}
+.sidebar{width:240px;background:var(--bg-sidebar);border-right:1px solid var(--border-subtle);display:flex;flex-direction:column;justify-content:space-between;padding:20px 16px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.brand-logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--cyan-wave),var(--blue-wave));display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(0,229,255,.5);flex:0 0 auto}
+.brand-logo svg{width:19px;height:19px}
+.brand-title{font-size:15px;font-weight:700;letter-spacing:.4px}
+.live-pill{background:rgba(0,229,255,.15);border:1px solid var(--cyan-wave);color:var(--cyan-wave);font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 0 10px rgba(0,229,255,.25);white-space:nowrap}
+.live-pill.off{background:rgba(239,68,68,.15);border-color:#ef4444;color:#fca5a5;box-shadow:none}
+.live-dot{width:6px;height:6px;background:var(--cyan-wave);border-radius:50%;animation:pulse 1.5s infinite}
+.live-pill.off .live-dot{background:#ef4444;animation:none}
+@keyframes pulse{0%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
+.update-info{font-size:11px;color:var(--text-secondary);margin-bottom:24px;padding-left:38px;line-height:1.5}
+.nav-section-title{font-size:11px;font-weight:600;color:var(--text-secondary);letter-spacing:1px;margin-bottom:10px;padding-left:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:var(--text-secondary);font-size:14px;font-weight:500;margin-bottom:6px;transition:all .2s ease;cursor:pointer;width:100%;text-align:left;background:transparent;border:1px solid transparent;font-family:inherit}
+.nav-item:hover{background:rgba(255,255,255,.05);color:var(--text-primary)}
+.nav-item.active{background:linear-gradient(90deg,rgba(41,121,255,.35),rgba(0,229,255,.15));border:1px solid rgba(0,229,255,.4);color:#fff;box-shadow:0 4px 15px rgba(0,229,255,.15)}
+.sidebar-footer{font-size:11px;color:var(--text-secondary);border-top:1px solid rgba(255,255,255,.06);padding-top:12px;line-height:1.6}
+.main{flex:1;padding:24px 32px;max-width:1440px;min-width:0;width:100%}
+.page{display:none}.page.on{display:block}
+.search-bar{width:100%;max-width:680px;background:rgba(11,22,48,.8);border:1px solid var(--border-subtle);border-radius:12px;padding:12px 16px;color:var(--text-primary);font-size:14px;outline:none;margin-bottom:16px;transition:border-color .2s}
+.search-bar:focus{border-color:var(--cyan-wave);box-shadow:0 0 12px rgba(0,229,255,.2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.filter-btn{background:rgba(15,29,62,.7);border:1px solid rgba(255,255,255,.1);color:var(--text-secondary);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:all .2s;font-family:inherit}
+.filter-btn.active{background:linear-gradient(135deg,var(--blue-wave),#00b0ff);color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(41,121,255,.45)}
+.filter-btn .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.section-banner{background:rgba(15,29,62,.55);border:1px solid rgba(255,255,255,.08);border-left:4px solid var(--accent-magenta);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.section-banner.ok{border-left-color:var(--status-finalizacion)}
+.section-banner span{color:var(--text-secondary);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-bottom:24px}
+.card{background:var(--bg-card);backdrop-filter:blur(12px);border-radius:16px;padding:18px;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);background:var(--bg-card-hover)}
+.card.inicio{border-color:rgba(245,158,11,.45);box-shadow:0 4px 20px rgba(245,158,11,.08)}
+.card.actualizacion,.card.monitoreo{border-color:rgba(0,229,255,.45);box-shadow:0 4px 20px rgba(0,229,255,.1)}
+.card.finalizacion{border-color:rgba(16,185,129,.45);box-shadow:0 4px 20px rgba(16,185,129,.08)}
+.card.nuevo{animation:fl 2.5s}
+@keyframes fl{0%,40%{background:rgba(16,185,129,.18)}100%{background:var(--bg-card)}}
+.card-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ticket-id{font-size:12px;font-weight:600;color:var(--cyan-wave);letter-spacing:.5px}
+.badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.badge.inicio{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.5)}
+.badge.actualizacion{background:rgba(0,229,255,.15);color:var(--cyan-wave);border:1px solid rgba(0,229,255,.5)}
+.badge.monitoreo{background:rgba(168,85,247,.15);color:#c084fc;border:1px solid rgba(168,85,247,.5)}
+.badge.finalizacion{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.5)}
+.badge.dup{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.5)}
+.card-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;line-height:1.35}
+.card-node{font-size:13px;color:#cbd5e1;margin-bottom:12px}
+.card-meta{font-size:12px;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.meta-row{display:flex;align-items:center;gap:6px;line-height:1.45}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-action{padding:8px 12px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;font-family:inherit}
+.btn-update{background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.45);color:var(--cyan-wave)}
+.btn-update:hover{background:var(--cyan-wave);color:#040914;box-shadow:0 0 12px rgba(0,229,255,.4)}
+.btn-ticket{background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.45);color:#f472b6}
+.btn-ticket:hover{background:var(--accent-magenta);color:#fff;box-shadow:0 0 12px rgba(236,72,153,.4)}
+.grp{background:rgba(15,29,62,.35);border:1px solid rgba(255,255,255,.08);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.grp-head{cursor:pointer;padding:12px 16px;font-size:13px;font-weight:600;color:#e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none}
+.grp-head:hover{background:rgba(255,255,255,.04)}
+.grp-head .arr{color:var(--cyan-wave);font-size:15px;flex:0 0 auto}
+.grp .grid{padding:2px 16px 16px;margin:0}
+label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin:14px 0 6px}
+input,select,textarea{width:100%;background:rgba(11,22,48,.85);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:10px;padding:11px 12px;font-size:14px;outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan-wave);box-shadow:0 0 12px rgba(0,229,255,.2)}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:none;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;color:#040914;background:linear-gradient(135deg,var(--cyan-wave),var(--blue-wave));font-family:inherit}
+.btn.wa{background:linear-gradient(135deg,#34d399,#10b981);color:#04291b}
+.btn.mail{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.btn.ghost{background:transparent;border:1px solid rgba(0,229,255,.4);color:var(--cyan-wave)}
+.btn.big{width:100%;margin-top:16px;min-height:48px;font-size:14px}
+.ticket{background:rgba(3,8,20,.9);border:1px solid var(--border-subtle);border-radius:12px;padding:14px;font-family:Consolas,'Courier New',monospace;font-size:12px;white-space:pre-wrap;line-height:1.65;color:#dbeafe;max-height:430px;overflow:auto}
+.banner{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);border-left:4px solid #f59e0b;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#fde68a;display:none}
+.banner.show{display:block}
+.mini{background:rgba(15,29,62,.7);border:1px solid var(--border-subtle);border-radius:10px;padding:12px;margin-bottom:8px}
+.mini .m1{font-size:11px;color:var(--text-secondary)}
+.mini .m2{font-family:Consolas,monospace;font-size:11.5px;color:#dbeafe;white-space:pre-wrap;max-height:100px;overflow:auto;margin-top:6px;line-height:1.5}
+details{margin-top:16px;background:rgba(15,29,62,.6);border:1px solid var(--border-subtle);border-radius:10px;padding:12px}
+summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:pointer}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;z-index:60;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.sbox{background:var(--bg-sidebar);border:1px solid rgba(0,229,255,.35);border-radius:16px 16px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
+.sbox h3{margin:0 0 8px;color:var(--cyan-wave);font-size:16px}
+.sbox .hint{font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:8px}
+.toast{position:fixed;left:14px;right:14px;bottom:18px;background:var(--status-finalizacion);color:#04291b;border-radius:10px;padding:13px;font-size:13px;font-weight:700;z-index:80;display:none;text-align:center;max-width:520px;margin:0 auto}
+.toast.show{display:block}
+.empty{text-align:center;color:var(--text-secondary);padding:32px 12px;font-size:13px}
+@media(max-width:768px){
+  body{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--border-subtle);padding:14px}
+  .update-info{margin-bottom:12px}
+  .nav-section-title{display:none}
+  .main{padding:16px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .sheet{align-items:flex-end}
+  .sbox{border-radius:16px 16px 0 0}
+}
+@media(min-width:1100px){.main{margin:0 auto}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="hrow">
-    <div class="brand-h"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l5 12 5-9 5 9 5-12"/></svg></span><div><h1>NOC MÓVIL · WAVE</h1><div class="sub" id="sub">Conectando con el registro…</div></div></div>
-    <div class="live" id="live"><span class="dot"></span><span id="liveTxt">…</span></div>
+<aside class="sidebar">
+  <div>
+    <div class="brand">
+      <div class="brand-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#040914" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l5 12 5-9 5 9 5-12"/></svg></div>
+      <span class="brand-title">NOC MÓVIL · WAVE</span>
+      <span class="live-pill" id="live"><span class="live-dot"></span><span id="liveTxt">…</span></span>
+    </div>
+    <div class="update-info" id="sub">Conectando con el registro…</div>
+    <div class="nav-section-title">NOC - WAVE</div>
+    <button class="nav-item active" data-go="live" onclick="go('live',this)">📡 En vivo</button>
+    <button class="nav-item" data-go="new" onclick="go('new',this)">📝 Registrar evento</button>
+    <button class="nav-item" data-go="ticket" onclick="go('ticket',this)">🎫 Generar ticket</button>
   </div>
-</header>
-
-<div class="appwin">
-<aside class="side">
-  <div class="brand">NOC · WAVE</div>
-  <button class="on" data-go="live" onclick="go('live',this)"><span class="ico">📊</span> En vivo</button>
-  <button data-go="new" onclick="go('new',this)"><span class="ico">✍️</span> Registrar evento</button>
-  <button data-go="ticket" onclick="go('ticket',this)"><span class="ico">🎫</span> Generar ticket</button>
-  <div class="foot" id="sideFoot">Sincronización automática cada 8 s.<br>Verde = en vivo.</div>
+  <div class="sidebar-footer">Actualización automática cada 8 s.<br>Verde = en vivo.</div>
 </aside>
-<div class="content">
 
-<!-- ================= EN VIVO ================= -->
-<div class="page on" id="pLive">
-  <div class="banner" id="banner"></div>
-  <div class="bar"><input id="q" placeholder="🔍 Buscar equipo, ID, ticket o analista" oninput="render()"></div>
-  <div class="chips" id="chips">
-    <button class="chip on" data-e="" onclick="chip(this)"><i></i>Todos</button>
-    <button class="chip" data-e="INICIO" onclick="chip(this)"><i></i>Inicio</button>
-    <button class="chip" data-e="ACTUALIZACION" onclick="chip(this)"><i></i>Actualizando</button>
-    <button class="chip" data-e="MONITOREO" onclick="chip(this)"><i></i>Monitoreo</button>
-    <button class="chip" data-e="FINALIZACION" onclick="chip(this)"><i></i>Finalizados</button>
+<main class="main">
+  <div class="page on" id="pLive">
+    <div class="banner" id="banner"></div>
+    <input id="q" class="search-bar" placeholder="🔍 Buscar equipo, ID, ticket o analista" oninput="render()">
+    <div class="filters" id="chips">
+      <button class="filter-btn active" data-e="" onclick="chip(this)"><span class="dot" style="background:#2979ff"></span>Todos</button>
+      <button class="filter-btn" data-e="INICIO" onclick="chip(this)"><span class="dot" style="background:#f59e0b"></span>Inicio</button>
+      <button class="filter-btn" data-e="ACTUALIZACION" onclick="chip(this)"><span class="dot" style="background:#00e5ff"></span>Actualizando</button>
+      <button class="filter-btn" data-e="MONITOREO" onclick="chip(this)"><span class="dot" style="background:#c084fc"></span>Monitoreo</button>
+      <button class="filter-btn" data-e="FINALIZACION" onclick="chip(this)"><span class="dot" style="background:#10b981"></span>Finalizados</button>
+    </div>
+    <div id="list"></div>
   </div>
-  <div id="list"></div>
-</div>
 
-<!-- ================= REGISTRAR ================= -->
-<div class="page" id="pNew">
-  <label>Analista</label>
-  <select id="nAna"><option>David Moro</option><option>Yunay Carreño</option><option>Verónica Cardona</option><option>Adaylouise Marin</option><option>Juan Valerio</option><option>Andrés Rodríguez</option><option>Oscar Ramírez</option><option>Kailyn Carrión</option><option>Leonardo Hernández</option><option>Moises Gómez</option><option>Valentina Noriega</option><option>Wuilmer Pulgar</option><option>Lucía Silva</option><option>Diego Indriago</option><option>S/A</option></select>
-  <label>Tipo de falla</label>
-  <select id="nTipo"><option>Falla eléctrica en el HUB</option><option>Falla de energía en sectorial (RF)</option><option>Mtto. de Red óptica</option><option>Avería de Red</option><option>Problemas en NAP</option><option>Afectación OLT</option><option>LOS Parcial-OLT</option><option>LOS Total-OLT</option></select>
-  <label>HUB / OLT / Nodo</label>
-  <select id="nOltSel" onchange="oltOtro()"><option value="">— Elegir equipo —</option></select>
-  <input id="nOltOtro" style="display:none;margin-top:8px" placeholder="Escribir el equipo...">
-  <label>Ticket (WM / WS) — opcional</label><input id="nTicket" placeholder="Ej: WM6242">
-  <label>Usuarios afectados — opcional</label><input id="nUsu" type="number" inputmode="numeric" placeholder="Ej: 66">
-  <label>Observación</label><textarea id="nObs" placeholder="¿Qué está pasando?"></textarea>
-  <button class="btn big wa" onclick="registrar()">📱 Registrar y generar ticket</button>
-
-  <details>
-    <summary>⚙️ Opcional: IDs 100 % atómicos</summary>
-    <p style="font-size:12px;color:#9FB3D1;line-height:1.5">Si desplegaste <b>AppsScript_TiempoReal.gs</b>, pega su URL aquí para que dos analistas nunca reciban el mismo correlativo.</p>
-    <p style="font-size:12px;color:#9FB3D1;line-height:1.5">URL del registro (cambia al nuevo Drive sin volver a publicar):</p>
-    <input id="cfgFeed" placeholder="https://script.google.com/macros/s/.../exec">
-    <input id="cfgAtomic" style="margin-top:8px" placeholder="URL para IDs atómicos (opcional)">
-    <button class="btn sm ghost" style="margin-top:8px;width:100%" onclick="guardarCfg()">Guardar</button>
-  </details>
-</div>
-
-<!-- ================= TICKET ================= -->
-<div class="page" id="pTicket">
-  <label>Generar ticket de un evento</label>
-  <select id="mSel" onchange="cargarTicket()"><option value="">— Elegir evento —</option></select>
-  <div class="ticket" id="mPrev" style="margin-top:10px">Selecciona un evento para ver el ticket listo para WhatsApp.</div>
-  <div class="acts">
-    <button class="btn wa big" onclick="copiar('mPrev')">📱 Copiar para WhatsApp</button>
-    <button class="btn mail big" onclick="correo('mPrev')">✉️ Enviar por correo</button>
+  <div class="page" id="pNew">
+    <label>Analista</label>
+    <select id="nAna"><option>David Moro</option><option>Yunay Carreño</option><option>Verónica Cardona</option><option>Adaylouise Marin</option><option>Juan Valerio</option><option>Andrés Rodríguez</option><option>Oscar Ramírez</option><option>Kailyn Carrión</option><option>Leonardo Hernández</option><option>Moises Gómez</option><option>Valentina Noriega</option><option>Wuilmer Pulgar</option><option>Lucía Silva</option><option>Diego Indriago</option><option>S/A</option></select>
+    <label>Tipo de falla</label>
+    <select id="nTipo"><option>Falla eléctrica en el HUB</option><option>Falla de energía en sectorial (RF)</option><option>Mtto. de Red óptica</option><option>Avería de Red</option><option>Problemas en NAP</option><option>Afectación OLT</option><option>LOS Parcial-OLT</option><option>LOS Total-OLT</option></select>
+    <label>HUB / OLT / Nodo</label>
+    <select id="nOltSel" onchange="oltOtro()"><option value="">— Elegir equipo —</option></select>
+    <input id="nOltOtro" style="display:none;margin-top:8px" placeholder="Escribir el equipo...">
+    <label>Ticket (WM / WS) — opcional</label><input id="nTicket" placeholder="Ej: WM6242">
+    <label>Usuarios afectados — opcional</label><input id="nUsu" type="number" inputmode="numeric" placeholder="Ej: 66">
+    <label>Observación</label><textarea id="nObs" placeholder="¿Qué está pasando?"></textarea>
+    <button class="btn wa big" onclick="registrar()">📱 Registrar y generar ticket</button>
+    <details>
+      <summary>⚙️ Opcional: URL del registro e IDs atómicos</summary>
+      <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-top:8px">Cambia el Drive sin volver a publicar:</p>
+      <input id="cfgFeed" placeholder="https://script.google.com/macros/s/.../exec">
+      <input id="cfgAtomic" style="margin-top:8px" placeholder="URL para IDs atómicos (opcional)">
+      <button class="btn ghost" style="margin-top:8px;width:100%" onclick="guardarCfg()">Guardar</button>
+    </details>
   </div>
-  <label style="margin-top:22px">🆕 Tickets generados automáticamente</label>
-  <div id="autoList"></div>
-</div>
 
-</div><!-- /content -->
-</div><!-- /appwin -->
-
-<nav>
-  <button class="on" data-go="live" id="navLive" onclick="go('live',this)"><span class="ico">📊</span>En vivo</button>
-  <button data-go="new" id="navNew" onclick="go('new',this)"><span class="ico">✍️</span>Registrar</button>
-  <button data-go="ticket" id="navTicket" onclick="go('ticket',this)"><span class="ico">🎫</span>Ticket <span class="badge" id="badge" style="display:none">0</span></button>
-</nav>
+  <div class="page" id="pTicket">
+    <label>Generar ticket de un evento</label>
+    <select id="mSel" onchange="cargarTicket()"><option value="">— Elegir evento —</option></select>
+    <div class="ticket" id="mPrev" style="margin-top:12px">Selecciona un evento para ver el ticket listo para WhatsApp.</div>
+    <div class="acts"><button class="btn wa big" onclick="copiar('mPrev')">📱 Copiar para WhatsApp</button><button class="btn mail big" onclick="correo('mPrev')">✉️ Enviar por correo</button></div>
+    <label style="margin-top:24px">🆕 Tickets generados automáticamente</label>
+    <div id="autoList"></div>
+  </div>
+</main>
 
 <div class="sheet" id="sheet" onclick="if(event.target===this)cerrarSheet()">
   <div class="sbox">
@@ -210,53 +189,51 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
     <div class="acts"><button class="btn big" onclick="guardarCambio()">💾 Guardar y sincronizar</button><button class="btn ghost big" onclick="cerrarSheet()">Cancelar</button></div>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============ CONFIG (una sola URL) ============ */
-const DEFAULT_FEED='https://script.google.com/macros/s/AKfycbxVUCnvDyhH9N2Q3HOmCymvOuE1Z-Q84-dielK5p9DPwbYeLhHm0CutAN4Ixaea8bm4/exec';
-let FEED=localStorage.getItem(KEY+'_feed')||DEFAULT_FEED;
-const MAIL='fallasdered.wave@gmail.com';
+/* ===== CONFIG (KEY declarada primero) ===== */
 const KEY='nocMovil';
+const DEFAULT_FEED='https://script.google.com/macros/s/AKfycbxVUCnvDyhH9N2Q3HOmCymvOuE1Z-Q84-dielK5p9DPwbYeLhHm0CutAN4Ixaea8bm4/exec';
 const $=id=>document.getElementById(id);
-const OLT_BASE=['HUB-PUNTA-DE-PIEDRAS','HUB-VISTA-HERMOSA-CORPOELEC','HUB-CARUPANO','HUB-VILLA-ROSA-CORPOELEC','HUB-CARUPANO-CORPOELEC','HUB-VILLA-ROSA','HUB-ATAMO-CORPOELEC','HUB-ATAMO-ARISMENDI','HUB-BLUESKY','202 - OLT-HUAWEI-CARUPANO(Wavered)','207 - OLT-HUAWEI-MARIÑO-BLUESKY(Wave)','208 - OLT-HUAWEI-ANTOLIN-VISTA-HERMOSA(Wave)','233 - OLT-HUAWEI-MGTA-ARISMENDI(Wave)','257 - OLT-HUAWEI-GARCIA-VILLAROSA(Wave)','267 - OLT-HUAWEI-MARIÑO-BLUESKY-II(Wave)','270 - OLT-HUAWEI-MARGARITA-TUBORES(W','271 - OLT-HUAWEI-CARUPANO-II Wave','OLT1-N5BDPZ-ZONA3','OLT2-N5BDPZ-ZONA3','OLT1-N9-R1-ZONA3-MGTA','OLT6-ZONA1','OLT1-R3-ZONA1','OLT2-R3-ZONA1','OLT3-N4BDR-ZONA3','OLT4-N4BDR-ZONA3','OLT5-N4BDR-ZONA3','OLT4-Z2-VENETUR','OLT2-R2-ZONA1-MGTA','OLT2-Z2-ATAMO','Hub VSol - Boca del Rio','Hub VSol - Boca de Pozo','Hub VSol - La Isleta','Nodo Villamar','Nodo Riomar','Nodo Casa Alta','Nodo Genoves','Nodo La sierra','Nodo Las Guevaras'];
+let FEED=localStorage.getItem(KEY+'_feed')||DEFAULT_FEED;
 let atomic=localStorage.getItem(KEY+'_atomic')||'';
+const MAIL='fallasdered.wave@gmail.com';
+const OLT_BASE=['HUB-PUNTA-DE-PIEDRAS','HUB-VISTA-HERMOSA-CORPOELEC','HUB-CARUPANO','HUB-VILLA-ROSA-CORPOELEC','HUB-CARUPANO-CORPOELEC','HUB-VILLA-ROSA','HUB-ATAMO-CORPOELEC','HUB-ATAMO-ARISMENDI','HUB-BLUESKY','202 - OLT-HUAWEI-CARUPANO(Wavered)','207 - OLT-HUAWEI-MARIÑO-BLUESKY(Wave)','208 - OLT-HUAWEI-ANTOLIN-VISTA-HERMOSA(Wave)','233 - OLT-HUAWEI-MGTA-ARISMENDI(Wave)','257 - OLT-HUAWEI-GARCIA-VILLAROSA(Wave)','267 - OLT-HUAWEI-MARIÑO-BLUESKY-II(Wave)','270 - OLT-HUAWEI-MARGARITA-TUBORES(W','271 - OLT-HUAWEI-CARUPANO-II Wave','OLT1-N5BDPZ-ZONA3','OLT2-N5BDPZ-ZONA3','OLT1-N9-R1-ZONA3-MGTA','OLT6-ZONA1','OLT1-R3-ZONA1','OLT2-R3-ZONA1','OLT3-N4BDR-ZONA3','OLT4-N4BDR-ZONA3','OLT5-N4BDR-ZONA3','OLT4-Z2-VENETUR','OLT2-R2-ZONA1-MGTA','OLT2-Z2-ATAMO','Hub VSol - Boca del Rio','Hub VSol - Boca de Pozo','Hub VSol - La Isleta','Nodo Villamar','Nodo Riomar','Nodo Casa Alta','Nodo Genoves','Nodo La sierra','Nodo Las Guevaras'];
+$('cfgFeed').value=FEED;$('cfgAtomic').value=atomic;
+
 let rows=JSON.parse(localStorage.getItem(KEY+'_rows')||'[]'),vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=rows.length===0,filtro='',selCorr=null,editCorr=null,cerradosCol=new Set(JSON.parse(localStorage.getItem(KEY+'_col')||'[]')),lastSig=rows.length+'|'+(rows.length?rows[rows.length-1].timestamp:''),maxGrupos=4;
 rows.forEach(r=>vistos.add(key(r)));
-function toggleGrp(f){if(cerradosCol.has(f))cerradosCol.delete(f);else cerradosCol.add(f);localStorage.setItem(KEY+'_col',JSON.stringify([...cerradosCol]));render()}
-function masGrupos(){maxGrupos+=6;render()}
-$('cfgAtomic').value=atomic;$('cfgFeed').value=FEED;
-
-/* ============ SINCRONIZACIÓN ============ */
 function key(r){return r.id+'|'+r.timestamp}
 function norm(r){return{id:r.id||'',estado:r.estado||'',analista:r.analista||'',fecha:r.fecha||'',hora:r.hora||'',horaAccion:r.horaAccion||'',tipoFalla:r.tipoFalla||'',olt:r.olt||'',tarjeta:r.tarjeta||'',pon:r.pon||'',cajaNap:r.cajaNap||'',coordenadasNap:r.coordenadasNap||'',ticket:r.ticket||'',usuarios:r.usuarios||'',tiempoAfectacion:r.tiempoAfectacion||'',observacion:r.observacion||'',acciones:r.acciones||'',timestamp:r.timestamp||'',tipoRegistro:r.tipoRegistro||r.estado||''}}
+
 async function sync(manual){
   try{
     const res=await fetch(FEED+'?t='+Date.now(),{cache:'no-store'});
     if(!res.ok)throw 0;
     const arr=await res.json();if(!Array.isArray(arr))throw 0;
     const frescos=arr.map(norm),mapa=new Map();
-    rows.forEach(r=>mapa.set(key(r),r));
-    frescos.forEach(r=>mapa.set(key(r),r));
+    rows.forEach(r=>mapa.set(key(r),r));frescos.forEach(r=>mapa.set(key(r),r));
     rows=Array.from(mapa.values());
-    const nuevos=[];
-    rows.forEach(r=>{const k=key(r);if(!vistos.has(k)){vistos.add(k);if(!primera&&!propios.has(k))nuevos.push(r)}});
+    const nuevas=[];
+    rows.forEach(r=>{const k=key(r);if(!vistos.has(k)){vistos.add(k);if(!primera&&!propios.has(k))nuevas.push(r)}});
     primera=false;
-    $('live').className='live';$('liveTxt').textContent='EN VIVO';
+    $('live').className='live-pill';$('liveTxt').textContent='EN VIVO';
     $('sub').textContent='Actualizado '+new Date().toLocaleTimeString('es-VE')+' · '+rows.length+' registros';
-    if(nuevos.length){
-      nuevos.forEach(r=>bandeja.unshift({id:r.id,texto:ticket(r),ts:Date.now()}));
+    if(nuevas.length){
+      nuevas.forEach(r=>bandeja.unshift({id:r.id,texto:ticket(r),ts:Date.now()}));
       bandeja=bandeja.slice(0,12);localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));
-      const n=nuevos[nuevos.length-1];
+      const n=nuevas[nuevas.length-1];
       $('banner').className='banner show';
-      $('banner').innerHTML='🆕 <b>'+nuevos.length+' evento(s) nuevo(s)</b> del equipo. Último: <b>'+n.id+'</b> · '+n.tipoFalla+' en '+n.olt+'. <button class="btn sm wa" onclick="go(\'ticket\',document.getElementById(\'navTicket\'))">Ver ticket</button>';
+      $('banner').innerHTML='🆕 <b>'+nuevas.length+' evento(s) nuevo(s)</b>. Último: <b>'+n.id+'</b> · '+n.tipoFalla+' en '+n.olt+'. <button class="btn-action btn-ticket" style="margin-left:8px" onclick="go(\'ticket\',document.querySelector(\'[data-go=ticket]\'))">Ver ticket</button>';
       toast('🆕 '+n.id+' · ticket generado');actualizarBadge();renderAuto();
     }
     const sig=rows.length+'|'+(rows.length?rows[rows.length-1].timestamp:'');
     if(sig!==lastSig){lastSig=sig;render();llenarSelect();try{localStorage.setItem(KEY+'_rows',JSON.stringify(rows))}catch(e){}}
-  }catch(e){$('live').className='live off';$('liveTxt').textContent='SIN CONEXIÓN';if(manual)toast('⚠️ No se pudo conectar')}
+  }catch(e){$('live').className='live-pill off';$('liveTxt').textContent='SIN CONEXIÓN';if(manual)toast('⚠️ No se pudo conectar')}
 }
+function sincronizar(){sync(true)}
+
 function consolidados(){
   const m=new Map();
   rows.forEach(r=>{const p=r.id.split('-'),c=p.length===3?p[2]:r.id;if(!m.has(c))m.set(c,[]);m.get(c).push(r)});
@@ -268,13 +245,17 @@ function consolidados(){
     return {...o,dup,fechaFinal};
   });
 }
-function pill(e){return e==='INICIO'?'ini':e==='ACTUALIZACION'?'act':e==='MONITOREO'?'mon':'fin'}
+function estadoClase(e){return e==='INICIO'?'inicio':e==='ACTUALIZACION'?'actualizacion':e==='MONITOREO'?'monitoreo':'finalizacion'}
 function tarjeta(r){
-  return `<div class="card ${r.estado==='FINALIZACION'?'ok':Date.now()-new Date(r.timestamp)<15000?'new':''}">
-    <div class="top"><span class="id">${r.id}</span><span><span class="pill ${pill(r.estado)}">${r.estado}</span> ${r.dup?'<span class="pill dup">REVISA ID</span>':''}</span></div>
-    <div class="ttl">${r.tipoFalla}<br><span style="font-weight:400;color:#9FB3D1;font-size:12.5px">en ${r.olt}</span></div>
-    <div class="meta">👤 ${r.analista||'—'} · 🎫 ${r.ticket||'—'} · 👥 ${r.usuarios||0}<br>⏱ ${r.tiempoAfectacion||'—'} · ${new Date(r.timestamp).toLocaleString('es-VE')} · ${r.n} registro(s)</div>
-    <div class="acts"><button class="btn sm" onclick="abrirSheet('${r.corr}')">✏️ Actualizar</button><button class="btn sm wa" onclick="ticketDe('${r.corr}')">📱 Ticket</button></div>
+  return `<div class="card ${estadoClase(r.estado)} ${Date.now()-new Date(r.timestamp)<15000?'nuevo':''}">
+    <div class="card-header"><span class="ticket-id">${r.id}</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap"><span class="badge ${estadoClase(r.estado)}">${r.estado}</span>${r.dup?'<span class="badge dup">Revisa ID</span>':''}</span></div>
+    <div><div class="card-title">${r.tipoFalla}</div><div class="card-node">en ${r.olt}</div>
+      <div class="card-meta">
+        <div class="meta-row">👤 ${r.analista||'—'} &nbsp; 🎫 ${r.ticket||'—'} &nbsp; 👥 ${r.usuarios||0}</div>
+        <div class="meta-row">⏱ ${r.tiempoAfectacion||'—'} · ${new Date(r.timestamp).toLocaleString('es-VE')} · ${r.n} registro(s)</div>
+      </div>
+    </div>
+    <div class="card-actions"><button class="btn-action btn-update" onclick="abrirSheet('${r.corr}')">✏️ Actualizar</button><button class="btn-action btn-ticket" onclick="ticketDe('${r.corr}')">🎫 Ticket</button></div>
   </div>`;
 }
 function render(){
@@ -283,26 +264,27 @@ function render(){
   const activos=l.filter(r=>r.estado!=='FINALIZACION').sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
   const cerrados=l.filter(r=>r.estado==='FINALIZACION');
   let html='';
-  if(activos.length)html+=`<div class="group-title">🔴 Eventos activos <span>${activos.length} · del más reciente al más antiguo</span></div><div class="cards">${activos.map(tarjeta).join('')}</div>`;
+  if(activos.length)html+=`<div class="section-banner">🔴 EVENTOS ACTIVOS <span>${activos.length} · del más reciente al más antiguo</span></div><div class="grid">${activos.map(tarjeta).join('')}</div>`;
   if(cerrados.length){
-    const g={};
-    cerrados.forEach(r=>{const f=r.fechaFinal||'Sin fecha de finalización';(g[f]=g[f]||[]).push(r)});
+    const g={};cerrados.forEach(r=>{const f=r.fechaFinal||'Sin fecha de finalización';(g[f]=g[f]||[]).push(r)});
     const fechas=Object.keys(g).sort((a,b)=>b.localeCompare(a));
+    html+=`<div class="section-banner ok">📁 EVENTOS FINALIZADOS <span>agrupados por fecha de finalización</span></div>`;
     fechas.slice(0,maxGrupos).forEach(f=>{
-      const arr=g[f].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
-      const col=cerradosCol.has(f);
-      html+=`<div class="grp"><div class="grp-head" onclick="toggleGrp('${f}')"><span>📅 ${f} — ${arr.length} evento(s) finalizado(s)</span><span class="arr">${col?'▸':'▾'}</span></div><div class="cards" style="${col?'display:none':''}">${col?'':arr.map(tarjeta).join('')}</div></div>`;
+      const arr=g[f].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp)),col=cerradosCol.has(f);
+      html+=`<div class="grp"><div class="grp-head" onclick="toggleGrp('${f}')"><span>📅 ${f} — ${arr.length} evento(s) finalizado(s)</span><span class="arr">${col?'▸':'▾'}</span></div><div class="grid" style="${col?'display:none':''}">${col?'':arr.map(tarjeta).join('')}</div></div>`;
     });
     if(fechas.length>maxGrupos)html+=`<button class="btn ghost" style="width:100%" onclick="masGrupos()">Ver más fechas (${fechas.length-maxGrupos})</button>`;
   }
   if(!l.length)html='<div class="empty">Sin eventos para mostrar.</div>';
   $('list').innerHTML=html;
 }
-function chip(el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');filtro=el.dataset.e;render()}
-function go(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('p'+n[0].toUpperCase()+n.slice(1)).classList.add('on');document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('on',x.dataset.go===n));window.scrollTo(0,0)}
+function toggleGrp(f){if(cerradosCol.has(f))cerradosCol.delete(f);else cerradosCol.add(f);localStorage.setItem(KEY+'_col',JSON.stringify([...cerradosCol]));render()}
+function masGrupos(){maxGrupos+=6;render()}
+function chip(el){document.querySelectorAll('#chips .filter-btn').forEach(c=>c.classList.remove('active'));el.classList.add('active');filtro=el.dataset.e;render()}
+function go(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('p'+n[0].toUpperCase()+n.slice(1)).classList.add('on');document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x.dataset.go===n));window.scrollTo(0,0)}
 function toast(m){const t=$('toast');t.textContent=m;t.className='toast show';setTimeout(()=>t.className='toast',2800)}
 
-/* ============ TICKET ============ */
+/* ===== TICKET: FORMATO ORIGINAL index41.html ===== */
 function saludo(h){const n=parseInt(h,10);return !isNaN(n)?(n>=5&&n<12?'Buenos días':n>=12&&n<19?'Buenas tardes':'Buenas noches'):'Buenas tardes'}
 function frase(e){return e==='ACTUALIZACION'?'se envía estatus actualizado referente a la incidencia:':e==='FINALIZACION'?'la presente tiene como finalidad informar, que se solventó la incidencia:':'la presente tiene como finalidad informar, que estamos presentando la siguiente incidencia:'}
 function ticket(r){
@@ -325,50 +307,34 @@ function ticket(r){
   const cierre=r.estado==='FINALIZACION'?'Se finaliza evento. Para su información.':'Se requiere su apoyo para gestionar las acciones necesarias para la atención de la incidencia reportada.';
   return (t+b+`\n\n${cierre}`).trim();
 }
-function llenarOlt(){
-  const s=$('nOltSel'),v=s.value;
-  const lista=Array.from(new Set([...OLT_BASE,...rows.map(r=>r.olt).filter(Boolean)])).sort();
-  s.innerHTML='<option value="">— Elegir equipo —</option>'+lista.map(o=>`<option value="${o.replace(/"/g,'&quot;')}">${o}</option>`).join('')+'<option value="__otro__">✍️ Otro (escribir)</option>';
-  s.value=v;
-}
+function llenarOlt(){const s=$('nOltSel'),v=s.value,lista=Array.from(new Set([...OLT_BASE,...rows.map(r=>r.olt).filter(Boolean)])).sort();s.innerHTML='<option value="">— Elegir equipo —</option>'+lista.map(o=>`<option value="${o.replace(/"/g,'&quot;')}">${o}</option>`).join('')+'<option value="__otro__">✍️ Otro (escribir)</option>';s.value=v}
 function oltOtro(){$('nOltOtro').style.display=$('nOltSel').value==='__otro__'?'block':'none';if($('nOltSel').value==='__otro__')$('nOltOtro').focus()}
 function equipoElegido(){return $('nOltSel').value==='__otro__'?$('nOltOtro').value.trim():$('nOltSel').value}
 function llenarSelect(){const s=$('mSel'),v=s.value;s.innerHTML='<option value="">— Elegir evento —</option>'+consolidados().map(r=>`<option value="${r.corr}">${r.id} · ${r.tipoFalla}</option>`).join('');s.value=v;llenarOlt()}
-function ticketDe(corr){const r=consolidados().find(x=>x.corr===corr);if(!r)return;selCorr=corr;$('mSel').value=corr;cargarTicket();go('ticket',document.getElementById('navTicket'));toast('🎫 Ticket listo')}
+function ticketDe(corr){const r=consolidados().find(x=>x.corr===corr);if(!r)return;selCorr=corr;$('mSel').value=corr;cargarTicket();go('ticket',document.querySelector('[data-go=ticket]'));toast('🎫 Ticket listo')}
 function cargarTicket(){const r=consolidados().find(x=>x.corr===$('mSel').value);$('mPrev').textContent=r?ticket(r):'Selecciona un evento para ver el ticket listo para WhatsApp.'}
-function copiarTexto(txt){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(()=>toast('📱 Ticket copiado')).catch(()=>fallbackCopia(txt));
-  }else fallbackCopia(txt);
-}
+function copiarTexto(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('📱 Ticket copiado')).catch(()=>fallbackCopia(txt))}else fallbackCopia(txt)}
 function fallbackCopia(txt){const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('📱 Ticket copiado')}catch(e){toast('⚠️ Copia manual no disponible')}document.body.removeChild(t)}
 function copiar(id){copiarTexto($(id).textContent)}
-function correo(id){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('REPORTE NOC · '+($('mSel').selectedOptions[0]?.textContent||'Evento'))+'&body='+encodeURIComponent($(id).textContent);toast('✉️ Correo abierto')}
-function actualizarBadge(){const b=$('badge');b.style.display=bandeja.length?'inline-block':'none';b.textContent=bandeja.length}
-function renderAuto(){$('autoList').innerHTML=bandeja.length?bandeja.slice(0,5).map((x,i)=>`<div class="mini"><div class="m1">${new Date(x.ts).toLocaleString('es-VE')}</div><div class="m2">${x.texto.replace(/&/g,'&amp;').replace(/</g,'&lt;').slice(0,240)}…</div><button class="btn sm ghost" style="margin-top:6px" onclick="copiarAuto(${i})">📱 Copiar</button></div>`).join(''):'<div class="empty">Aún no hay tickets automáticos.</div>'}
+function correo(){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('REPORTE NOC · '+($('mSel').selectedOptions[0]?.textContent||'Evento'))+'&body='+encodeURIComponent($('mPrev').textContent);toast('✉️ Correo abierto')}
+function actualizarBadge(){}
+function renderAuto(){$('autoList').innerHTML=bandeja.length?bandeja.slice(0,5).map((x,i)=>`<div class="mini"><div class="m1">${new Date(x.ts).toLocaleString('es-VE')}</div><div class="m2">${x.texto.replace(/&/g,'&amp;').replace(/</g,'&lt;').slice(0,240)}…</div><button class="btn-action btn-ticket" style="margin-top:8px" onclick="copiarAuto(${i})">📱 Copiar</button></div>`).join(''):'<div class="empty">Aún no hay tickets automáticos.</div>'}
 function copiarAuto(i){copiarTexto(bandeja[i].texto)}
 
-/* ============ REGISTRAR ============ */
-function guardarCfg(){const f=$('cfgFeed').value.trim();FEED=f||DEFAULT_FEED;localStorage.setItem(KEY+'_feed',FEED);atomic=$('cfgAtomic').value.trim();localStorage.setItem(KEY+'_atomic',atomic);toast('✅ Configuración guardada');sincronizar()}
-async function nextId(){let m=0;rows.forEach(r=>{const p=r.id.split('-');if(p.length===3){const n=parseInt(p[2],10);if(!isNaN(n)&&n>m)m=n}});
-  if(atomic){try{const res=await fetch(atomic+'?action=nuevoId&maxExisting='+m+'&t='+Date.now());const j=await res.json();if(j.id)return j.id}catch(e){}}
-  return 'EV-I-'+String(m+1).padStart(7,'0')}
+/* ===== CONFIG / REGISTRO / EDICION ===== */
+function guardarCfg(){FEED=$('cfgFeed').value.trim()||DEFAULT_FEED;localStorage.setItem(KEY+'_feed',FEED);atomic=$('cfgAtomic').value.trim();localStorage.setItem(KEY+'_atomic',atomic);toast('✅ Configuración guardada');sincronizar()}
+async function nextId(){let m=0;rows.forEach(r=>{const p=r.id.split('-');if(p.length===3){const n=parseInt(p[2],10);if(!isNaN(n)&&n>m)m=n}});if(atomic){try{const res=await fetch(atomic+'?action=nuevoId&maxExisting='+m+'&t='+Date.now(),{cache:'no-store'});const j=await res.json();if(j.id)return j.id}catch(e){}}return 'EV-I-'+String(m+1).padStart(7,'0')}
 async function registrar(){
   if(!equipoElegido()||!$('nObs').value.trim()){toast('⚠️ Falta equipo u observación');return}
   const id=await nextId();
   const d={id,estado:'INICIO',analista:$('nAna').value,fecha:new Date().toISOString().slice(0,10),hora:new Date().toTimeString().slice(0,5),horaAccion:'',tipoFalla:$('nTipo').value,olt:equipoElegido(),tarjeta:'',pon:'',cajaNap:'',coordenadasNap:'',usuarios:$('nUsu').value,ticket:$('nTicket').value,tiempoAfectacion:'',observacion:$('nObs').value,acciones:'',timestamp:new Date().toISOString(),tipoRegistro:'INICIO'};
-  propios.add(key(d));await enviar(d);
-  rows.push(norm(d));vistos.add(key(d));render();
-  bandeja.unshift({id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);
-  localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));actualizarBadge();renderAuto();
+  propios.add(key(d));await enviar(d);rows.push(norm(d));vistos.add(key(d));render();
+  bandeja.unshift({id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));renderAuto();
   $('nOltSel').value='';$('nOltOtro').value='';$('nOltOtro').style.display='none';$('nObs').value='';$('nTicket').value='';$('nUsu').value='';
-  toast('✅ '+id+' registrado');sync(true);go('ticket',document.getElementById('navTicket'));$('mSel').value='';$('mPrev').textContent=ticket(norm(d));
+  toast('✅ '+id+' registrado');sincronizar();go('ticket',document.querySelector('[data-go=ticket]'));$('mSel').value='';$('mPrev').textContent=ticket(norm(d));
 }
-
-/* ============ ACTUALIZAR ============ */
 function abrirSheet(corr){const r=consolidados().find(x=>x.corr===corr);if(!r)return;editCorr=corr;
-  $('sTitle').textContent='Actualizar '+r.id;
-  $('sBase').textContent=r.tipoFalla+' en '+r.olt+' · '+r.estado+' · inicio '+r.fecha+' '+r.hora;
+  $('sTitle').textContent='Actualizar '+r.id;$('sBase').textContent=r.tipoFalla+' en '+r.olt+' · '+r.estado+' · inicio '+r.fecha+' '+r.hora;
   $('sEstado').value='ACTUALIZACION';$('sObs').value='';$('sAcc').value='';$('sheet').classList.add('show')}
 function cerrarSheet(){$('sheet').classList.remove('show')}
 async function guardarCambio(){
@@ -380,17 +346,14 @@ async function guardarCambio(){
   const ini=new Date((base.fecha||new Date().toISOString().slice(0,10))+'T'+(base.hora||'00:00')+':00'),fin=new Date();
   const mm=isNaN(ini.getTime())?0:Math.max(0,Math.floor((fin-ini)/60000));
   const d={id:'EV-'+letra+'-'+String(editCorr).padStart(7,'0'),estado:est,analista:base.analista||'S/A',fecha:base.fecha,hora:base.hora,horaAccion:new Date().toTimeString().slice(0,5),tipoFalla:base.tipoFalla,olt:base.olt,tarjeta:base.tarjeta||'',pon:base.pon||'',cajaNap:base.cajaNap||'',coordenadasNap:base.coordenadasNap||'',usuarios:base.usuarios,ticket:base.ticket,tiempoAfectacion:(Math.floor(mm/60)?Math.floor(mm/60)+' h ':'')+(mm%60)+' min',observacion:$('sObs').value,acciones:$('sAcc').value,timestamp:new Date().toISOString(),tipoRegistro:est};
-  propios.add(key(d));await enviar(d);
-  rows.push(norm(d));vistos.add(key(d));render();cerrarSheet();
-  bandeja.unshift({id:d.id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);
-  localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));actualizarBadge();renderAuto();
-  toast('✅ '+d.id+' sincronizado');sync(true)
+  propios.add(key(d));await enviar(d);rows.push(norm(d));vistos.add(key(d));render();cerrarSheet();
+  bandeja.unshift({id:d.id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));renderAuto();
+  toast('✅ '+d.id+' sincronizado');sincronizar()
 }
 async function enviar(d){try{await fetch(FEED,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)})}catch(e){}}
 
-/* ============ INIT ============ */
-renderAuto();actualizarBadge();llenarOlt();if(rows.length){render();llenarSelect()}sincronizar();setInterval(()=>sync(false),8000);
-function sincronizar(){sync(true)}
+/* ===== INIT ===== */
+renderAuto();render();llenarSelect();sincronizar();setInterval(()=>sync(false),8000);
 </script>
 </body>
 </html>
