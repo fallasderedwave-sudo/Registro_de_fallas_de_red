@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='20';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='21';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -243,6 +243,10 @@ summary{font-size:12.5px;font-weight:600;color:var(--text-secondary);cursor:poin
     <div class="hint" id="sBase"></div>
     <label>Nuevo estado</label>
     <select id="sEstado"><option>ACTUALIZACION</option><option>MONITOREO</option><option>FINALIZACION</option></select>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><label>Fecha de la acción / cierre</label><input type="date" id="sFecha"></div>
+      <div><label>Hora de la acción / cierre</label><input type="time" id="sHora"></div>
+    </div>
     <label>Observación</label><textarea id="sObs" placeholder="¿Qué pasó ahora?"></textarea>
     <label>Acciones implementadas — opcional</label><textarea id="sAcc" style="min-height:70px"></textarea>
     <div class="acts"><button class="btn big" onclick="guardarCambio()">💾 Guardar y sincronizar</button><button class="btn ghost big" onclick="cerrarSheet()">Cancelar</button></div>
@@ -264,7 +268,7 @@ $('cfgFeed').value=FEED;$('cfgAtomic').value=atomic;
 let rows=JSON.parse(localStorage.getItem(KEY+'_rows')||'[]'),vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=rows.length===0,filtro='',selCorr=null,editCorr=null,cerradosCol=new Set(JSON.parse(localStorage.getItem(KEY+'_col')||'[]')),lastSig=rows.length+'|'+(rows.length?rows[rows.length-1].timestamp:''),maxGrupos=4;
 rows.forEach(r=>vistos.add(key(r)));
 function key(r){return r.id+'|'+r.timestamp}
-function norm(r){return{id:r.id||'',estado:r.estado||'',analista:r.analista||'',fecha:r.fecha||'',hora:r.hora||'',horaAccion:r.horaAccion||'',tipoFalla:r.tipoFalla||'',olt:r.olt||'',tarjeta:r.tarjeta||'',pon:r.pon||'',cajaNap:r.cajaNap||'',coordenadasNap:r.coordenadasNap||'',ticket:r.ticket||'',usuarios:r.usuarios||'',tiempoAfectacion:r.tiempoAfectacion||'',observacion:r.observacion||'',acciones:r.acciones||'',timestamp:r.timestamp||'',tipoRegistro:r.tipoRegistro||r.estado||''}}
+function norm(r){return{id:r.id||'',estado:r.estado||'',analista:r.analista||'',fecha:r.fecha||'',hora:r.hora||'',horaAccion:r.horaAccion||'',fechaAccion:r.fechaAccion||'',tipoFalla:r.tipoFalla||'',olt:r.olt||'',tarjeta:r.tarjeta||'',pon:r.pon||'',cajaNap:r.cajaNap||'',coordenadasNap:r.coordenadasNap||'',ticket:r.ticket||'',usuarios:r.usuarios||'',tiempoAfectacion:r.tiempoAfectacion||'',observacion:r.observacion||'',acciones:r.acciones||'',timestamp:r.timestamp||'',tipoRegistro:r.tipoRegistro||r.estado||''}}
 
 async function sync(manual){
   try{
@@ -353,6 +357,7 @@ function ticket(r){
   let t=(r.analista?r.analista+'\n':'')+`*${saludo(r.horaAccion||r.hora)} estimados,*\n\n`;
   t+=`${f.charAt(0).toUpperCase()+f.slice(1)}\n*${r.tipoFalla}* en *${r.olt}*\n\n*DATOS ASOCIADOS:*\n\n`;
   let b=`${i} *ID EVENTO:* ${r.id}\n${i} *FECHA DE INICIO:* ${r.fecha}\n${i} *HORA DE INICIO:* ${r.hora}\n${i} *ESTADO:* ${ico} ${r.estado}\n${i} *TIPO DE FALLA:* ${r.tipoFalla}\n${i} *HUB / OLT:* ${r.olt}`;
+  if(r.estado!=='INICIO'&&r.fechaAccion)b+=`\n${i} *FECHA ${r.estado}:* ${r.fechaAccion}`;
   if(r.estado!=='INICIO'&&r.horaAccion)b+=`\n${i} *HORA ${r.estado}:* ${r.horaAccion}`;
   if(r.tarjeta)b+=`\n${i} *TARJETA:* ${r.tarjeta}`;
   if(r.pon)b+=`\n${i} *PON:* ${r.pon}`;
@@ -456,7 +461,9 @@ function correoCierre(){location.href='mailto:'+MAIL+'?subject='+encodeURICompon
 function abrirFinalizar(corr){abrirSheet(corr);$('sEstado').value='FINALIZACION'}
 function abrirSheet(corr){const r=consolidados().find(x=>x.corr===corr);if(!r)return;editCorr=corr;
   $('sTitle').textContent='Actualizar '+r.id;$('sBase').textContent=r.tipoFalla+' en '+r.olt+' · '+r.estado+' · inicio '+r.fecha+' '+r.hora;
-  $('sEstado').value='ACTUALIZACION';$('sObs').value='';$('sAcc').value='';$('sheet').classList.add('show')}
+  $('sEstado').value='ACTUALIZACION';$('sObs').value='';$('sAcc').value='';
+  const d=new Date();$('sFecha').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('sHora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  $('sheet').classList.add('show')}
 function cerrarSheet(){$('sheet').classList.remove('show')}
 async function guardarCambio(){
   if(!$('sObs').value.trim()){toast('⚠️ Escribe una observación');return}
@@ -464,9 +471,9 @@ async function guardarCambio(){
   const est=$('sEstado').value,letra=est==='FINALIZACION'?'F':'A';
   if(base.estado==='FINALIZACION'&&est==='FINALIZACION'){toast('⚠️ Este evento ya está finalizado');return}
   if(est==='FINALIZACION'&&!confirm('¿Cerrar definitivamente el evento '+base.id+'?'))return;
-  const ini=new Date((base.fecha||new Date().toISOString().slice(0,10))+'T'+(base.hora||'00:00')+':00'),fin=new Date();
-  const mm=isNaN(ini.getTime())?0:Math.max(0,Math.floor((fin-ini)/60000));
-  const d={id:'EV-'+letra+'-'+String(editCorr).padStart(7,'0'),estado:est,analista:base.analista||'S/A',fecha:base.fecha,hora:base.hora,horaAccion:new Date().toTimeString().slice(0,5),tipoFalla:base.tipoFalla,olt:base.olt,tarjeta:base.tarjeta||'',pon:base.pon||'',cajaNap:base.cajaNap||'',coordenadasNap:base.coordenadasNap||'',usuarios:base.usuarios,ticket:base.ticket,tiempoAfectacion:(Math.floor(mm/60)?Math.floor(mm/60)+' h ':'')+(mm%60)+' min',observacion:$('sObs').value,acciones:$('sAcc').value,timestamp:new Date().toISOString(),tipoRegistro:est};
+  const ini=new Date((base.fecha||$('sFecha').value)+'T'+(base.hora||'00:00')+':00'),fin=new Date($('sFecha').value+'T'+$('sHora').value+':00');
+  const mm=isNaN(ini.getTime())||isNaN(fin.getTime())?0:Math.max(0,Math.floor((fin-ini)/60000));
+  const d={id:'EV-'+letra+'-'+String(editCorr).padStart(7,'0'),estado:est,analista:base.analista||'S/A',fecha:base.fecha,hora:base.hora,horaAccion:$('sHora').value,fechaAccion:$('sFecha').value,tipoFalla:base.tipoFalla,olt:base.olt,tarjeta:base.tarjeta||'',pon:base.pon||'',cajaNap:base.cajaNap||'',coordenadasNap:base.coordenadasNap||'',usuarios:base.usuarios,ticket:base.ticket,tiempoAfectacion:(Math.floor(mm/60)?Math.floor(mm/60)+' h ':'')+(mm%60)+' min',observacion:$('sObs').value,acciones:$('sAcc').value,timestamp:new Date().toISOString(),tipoRegistro:est};
   propios.add(key(d));await enviar(d);rows.push(norm(d));vistos.add(key(d));render();cerrarSheet();
   bandeja.unshift({id:d.id,texto:ticket(norm(d)),ts:Date.now()});bandeja=bandeja.slice(0,12);localStorage.setItem(KEY+'_bandeja',JSON.stringify(bandeja));renderAuto();
   toast('✅ '+d.id+' sincronizado');sincronizar()
