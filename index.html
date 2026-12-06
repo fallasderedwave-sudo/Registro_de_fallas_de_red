@@ -68,10 +68,9 @@ summary{font-size:12.5px;font-weight:700;color:#9FB3D1;cursor:pointer}
 .group-title span{color:#8FA8C8;font-weight:600;text-transform:none;letter-spacing:0}
 .group-title.ok{border-left-color:#22C55E}
 .grp{border:1px solid #1E3A5F;border-radius:10px;background:#0D1626;margin-bottom:10px;overflow:hidden}
-.grp summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:800;color:#BFDBFE;list-style:none}
-.grp summary::-webkit-details-marker{display:none}
-.grp summary::before{content:'▸ ';color:#38BDF8}
-.grp[open] summary::before{content:'▾ '}
+.grp-head{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:800;color:#BFDBFE;display:flex;justify-content:space-between;align-items:center;user-select:none;gap:10px}
+.grp-head:hover{background:#132A4A}
+.grp-head .arr{color:#38BDF8;font-size:15px;flex:0 0 auto}
 .grp .cards{padding:2px 12px 12px}
 @media(min-width:1000px){
   body{padding:0}
@@ -200,8 +199,8 @@ const KEY='nocMovil';
 const $=id=>document.getElementById(id);
 const OLT_BASE=['HUB-PUNTA-DE-PIEDRAS','HUB-VISTA-HERMOSA-CORPOELEC','HUB-CARUPANO','HUB-VILLA-ROSA-CORPOELEC','HUB-CARUPANO-CORPOELEC','HUB-VILLA-ROSA','HUB-ATAMO-CORPOELEC','HUB-ATAMO-ARISMENDI','HUB-BLUESKY','202 - OLT-HUAWEI-CARUPANO(Wavered)','207 - OLT-HUAWEI-MARIÑO-BLUESKY(Wave)','208 - OLT-HUAWEI-ANTOLIN-VISTA-HERMOSA(Wave)','233 - OLT-HUAWEI-MGTA-ARISMENDI(Wave)','257 - OLT-HUAWEI-GARCIA-VILLAROSA(Wave)','267 - OLT-HUAWEI-MARIÑO-BLUESKY-II(Wave)','270 - OLT-HUAWEI-MARGARITA-TUBORES(W','271 - OLT-HUAWEI-CARUPANO-II Wave','OLT1-N5BDPZ-ZONA3','OLT2-N5BDPZ-ZONA3','OLT1-N9-R1-ZONA3-MGTA','OLT6-ZONA1','OLT1-R3-ZONA1','OLT2-R3-ZONA1','OLT3-N4BDR-ZONA3','OLT4-N4BDR-ZONA3','OLT5-N4BDR-ZONA3','OLT4-Z2-VENETUR','OLT2-R2-ZONA1-MGTA','OLT2-Z2-ATAMO','Hub VSol - Boca del Rio','Hub VSol - Boca de Pozo','Hub VSol - La Isleta','Nodo Villamar','Nodo Riomar','Nodo Casa Alta','Nodo Genoves','Nodo La sierra','Nodo Las Guevaras'];
 let atomic=localStorage.getItem(KEY+'_atomic')||'';
-let rows=[],vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=true,filtro='',selCorr=null,editCorr=null,cerradosCol=new Set(),lastSig='';
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('grp')){if(d.open)cerradosCol.delete(d.dataset.fecha);else cerradosCol.add(d.dataset.fecha)}},true);
+let rows=[],vistos=new Set(),propios=new Set(),bandeja=JSON.parse(localStorage.getItem(KEY+'_bandeja')||'[]'),primera=true,filtro='',selCorr=null,editCorr=null,cerradosCol=new Set(JSON.parse(localStorage.getItem(KEY+'_col')||'[]')),lastSig='';
+function toggleGrp(f){if(cerradosCol.has(f))cerradosCol.delete(f);else cerradosCol.add(f);localStorage.setItem(KEY+'_col',JSON.stringify([...cerradosCol]));render()}
 $('cfgAtomic').value=atomic;
 
 /* ============ SINCRONIZACIÓN ============ */
@@ -263,7 +262,8 @@ function render(){
     cerrados.forEach(r=>{const f=r.fechaFinal||'Sin fecha de finalización';(g[f]=g[f]||[]).push(r)});
     Object.keys(g).sort((a,b)=>b.localeCompare(a)).forEach(f=>{
       const arr=g[f].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
-      html+=`<details class="grp" data-fecha="${f}" ${cerradosCol.has(f)?'':'open'}><summary>📅 ${f} — ${arr.length} evento(s) finalizado(s)</summary><div class="cards">${arr.map(tarjeta).join('')}</div></details>`;
+      const col=cerradosCol.has(f);
+      html+=`<div class="grp"><div class="grp-head" onclick="toggleGrp('${f}')"><span>📅 ${f} — ${arr.length} evento(s) finalizado(s)</span><span class="arr">${col?'▸':'▾'}</span></div><div class="cards" style="${col?'display:none':''}">${arr.map(tarjeta).join('')}</div></div>`;
     });
   }
   if(!l.length)html='<div class="empty">Sin eventos para mostrar.</div>';
