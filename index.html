@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var V='13';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
+<script>(function(){var V='14';if(location.search.indexOf('v='+V)<0){location.replace(location.pathname+'?v='+V+location.hash)}})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -367,6 +367,15 @@ function calcularTiempo(){const f=$('fecha').value,h=$('hora').value,ha=$('horaA
   let d=new Date(f+'T'+ha+':00')-new Date(f+'T'+h+':00');if(d<0)d+=86400000;
   const m=Math.floor(d/60000),hh=Math.floor(m/60),mm=m%60;$('tiempoAfectacion').value=(hh?hh+' hora(s) ':'')+(mm?mm+' minuto(s)':'')}
 function nextCorrelativo(){let m=0;rows.forEach(function(r){const p=r.id.split('-');if(p.length===3){const n=parseInt(p[2],10);if(!isNaN(n)&&n>m)m=n}});return String(m+1).padStart(7,'0')}
+function ticketDe(corr){const r=consolidados().find(function(x){return x.corr===corr});if(!r)return;selCorr=corr;$('mSel').value=corr;cargarTicket();go('ticket',document.querySelector('[data-go=ticket]'));toast('🎫 Ticket listo')}
+function cargarTicket(){const r=consolidados().find(function(x){return x.corr===$('mSel').value});$('mPrev').textContent=r?ticket(r):'Selecciona un evento para ver el ticket listo para WhatsApp.'}
+function copiarTexto(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('📱 Ticket copiado')}).catch(function(){fallbackCopia(txt)})}else fallbackCopia(txt)}
+function fallbackCopia(txt){const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('📱 Ticket copiado')}catch(e){toast('⚠️ Copia manual no disponible')}document.body.removeChild(t)}
+function copiar(id){copiarTexto($(id).textContent)}
+function correo(){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('REPORTE NOC · '+($('mSel').selectedOptions[0]?$('mSel').selectedOptions[0].textContent:'Evento'))+'&body='+encodeURIComponent($('mPrev').textContent);toast('✉️ Correo abierto')}
+function actualizarBadge(){}
+function renderAuto(){$('autoList').innerHTML=bandeja.length?bandeja.slice(0,5).map(function(x,i){return '<div class="mini"><div class="m1">'+new Date(x.ts).toLocaleString('es-VE')+'</div><div class="m2">'+x.texto.replace(/&/g,'&amp;').replace(/</g,'&lt;').slice(0,240)+'…</div><button class="btn-action btn-ticket" style="margin-top:8px" onclick="copiarAuto('+i+')">📱 Copiar</button></div>'}).join(''):'<div class="empty">Aún no hay tickets automáticos.</div>'}
+function copiarAuto(i){copiarTexto(bandeja[i].texto)}
 function llenarSelect(){const s=$('mSel'),v=s.value;s.innerHTML='<option value="">— Elegir evento —</option>'+consolidados().map(function(r){return '<option value="'+r.corr+'">'+r.id+' · '+r.tipoFalla+'</option>'}).join('');s.value=v;llenarOlt()}
 function guardarCfg(){FEED=$('cfgFeed').value.trim()||DEFAULT_FEED;localStorage.setItem(KEY+'_feed',FEED);atomic=$('cfgAtomic').value.trim();localStorage.setItem(KEY+'_atomic',atomic);toast('✅ Configuración guardada');sincronizar()}
 function llenarFechaHora(){const d=new Date();$('fecha').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('hora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
